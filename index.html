@@ -1181,7 +1181,7 @@ R(19,10,`問9のメソッドは、どんな情報をもとに UpdateCommand を�
   公開ページ（github.io）では version.json を見て、新しい版があれば
   問題を解いていないタイミングでローディング画面を出して自動で読み直す。
   版を上げるときは APP_VER と version.json を同じ値にする。 */
-const APP_VER='2026-12-13.3';
+const APP_VER='2026-12-13.4';
 let UPD=null;
 const SAFE_VIEWS=['home','lessons','lesson','gram','test','record','setup'];
 const isPages=/\.github\.io$/.test(location.hostname);
@@ -1208,6 +1208,7 @@ setInterval(checkUpdate,5*60*1000);
 
 /* ===== お知らせ（アップデート内容）。新しいものを上に足す ===== */
 const NEWS=[
+ {v:'2026-12-13.4',d:'12月13日',t:'効果音を増やしました',items:['問題を始めるとき・タブを切りかえるとき・お知らせが出るときに音が鳴ります','3問・5問・10問連続で正解すると、お祝いの音が鳴ります','「わからない」を押したときは、やさしい音になりました','問題の半分まで来たとき、最後の問題のあと（結果発表の前）にも音があります','右上のスピーカーで、音のオン・オフを切りかえられます']},
  {v:'2026-12-13.3',d:'12月13日',t:'色を色相環にもとづいて作り直しました',items:['藍紫を主役に、青・青緑とつながる類似色の配色にしました。目立たせたい所だけ金色を使っています','正解の緑・不正解の赤も、全体の明るさにそろえました','すべての文字が読みやすい濃さ（コントラスト）になるようにしました']},
  {v:'2026-12-13.2',d:'12月13日',t:'授業回を「ノート → カルテ」の2ステップにしました',items:['わかりにくかった「チェック問題」（ノートの要点の4択）をなくしました','ノートを読み終わったら、そのままカルテに進めます']},
  {v:'2026-12-13.1',d:'12月13日',t:'データベース技術4（DB4）用になりました',items:['12月15日(火) 11:00〜の履修判定に合わせて、中身をデータベース技術4に入れかえました（DB3の問題はなくなりました）','第2回〜第19回の授業シートのキーポイントを全部ノートに入れました','カルテ180問を全部、選択式で解けます（第2回問9は F5、第4回問1は「データテーブルとコントロールをバインドする」が正解です）','C#のコードとSQLを書く問題、コードの穴埋め、用語辞典（Fill・RowFilter・ExecuteNonQuery など）もあります','模擬テストは本番と同じ分野別の問題数（50問、記述5問・単語3問）です']}
@@ -1228,7 +1229,7 @@ function toast(msg,btn,fn){
   const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');
   const stack=document.querySelectorAll('.toast:not(.hide)').length;if(stack)t.style.bottom=`calc(env(safe-area-inset-bottom,0px) + ${84+stack*54}px)`;
   t.innerHTML=`<span>${esc(msg)}</span>${btn?`<button type="button">${esc(btn)}</button>`:''}`;
-  document.body.appendChild(t);
+  document.body.appendChild(t);sfx('notify');
   const close=()=>{t.classList.add('hide');setTimeout(()=>t.remove(),400)};
   if(btn)t.querySelector('button').onclick=()=>{close();fn&&fn()};
   setTimeout(close,4500);
@@ -1393,16 +1394,27 @@ const SND={
   good:()=>[659,784,988].forEach((f,i)=>tone(f,i*.1,i===2?.4:.18,'triangle',.12)),
   soft:()=>[523,440].forEach((f,i)=>tone(f,i*.14,.3,'sine',.1)),
   open:()=>tone(520,0,.1,'sine',.06,880),
-  close:()=>tone(700,0,.08,'sine',.05,450)
+  close:()=>tone(700,0,.08,'sine',.05,450),
+  /* 2026-12-13.4 で追加した音 */
+  start:()=>{tone(392,0,.09,'triangle',.09);tone(523,.07,.09,'triangle',.09);tone(784,.14,.22,'triangle',.11)},
+  tab:()=>tone(620,0,.06,'sine',.07,820),
+  skip:()=>tone(440,0,.22,'sine',.08,300),
+  fix:()=>{tone(880,0,.08,'sine',.1);tone(1319,.07,.2,'sine',.1)},
+  combo:n=>{const big=n>=10,ns=big?[1047,1319,1568,2093,2637]:[1175,1568,2093];ns.forEach((f,i)=>tone(f,i*.06,i===ns.length-1?.35:.12,'triangle',big?.11:.09));if(big)tone(523,0,.5,'sine',.08)},
+  half:()=>{tone(988,0,.1,'sine',.08);tone(1319,.1,.25,'sine',.08)},
+  roll:()=>{for(let i=0;i<8;i++)tone(180+i*12,i*.055,.04,'square',.025+i*.003)},
+  notify:()=>{tone(1319,0,.09,'sine',.06);tone(1047,.09,.16,'sine',.06)},
+  modal:()=>tone(480,0,.12,'sine',.06,720),
+  on:()=>[659,880,1175].forEach((f,i)=>tone(f,i*.06,i===2?.22:.08,'triangle',.08))
 };
-function sfx(k){if(!S.snd)return;try{SND[k]()}catch(e){}}
+function sfx(k,a){if(!S.snd)return;try{SND[k](a)}catch(e){}}
 /* ボタン類を押したときの軽い音（答え合わせ・正誤など専用の音があるものは除く） */
-document.addEventListener('click',e=>{const b=e.target.closest('button,summary');if(!b||b.disabled||b.closest('[data-nosnd]')||b.matches('.opt,#chk,#next,#snd'))return;
-  if(b.matches('summary'))sfx(b.parentElement.open?'close':'open');else sfx('tap')},true);
+document.addEventListener('click',e=>{const b=e.target.closest('button,summary');if(!b||b.disabled||b.closest('[data-nosnd]')||b.matches('.opt,#chk,#next,#snd,#skip,#ov'))return;
+  if(b.matches('[data-tab]'))sfx('tab');else if(b.matches('summary'))sfx(b.parentElement.open?'close':'open');else sfx('tap')},true);
 function sndIcon(){const b=document.getElementById('snd');if(!b)return;b.setAttribute('aria-pressed',S.snd?'true':'false');b.setAttribute('aria-label',S.snd?'効果音：オン':'効果音：オフ');
   b.innerHTML=S.snd?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>'
   :'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></svg>'}
-document.getElementById('snd').onclick=()=>{S.snd=S.snd?0:1;save();sndIcon();sfx('check')};
+document.getElementById('snd').onclick=()=>{S.snd=S.snd?0:1;save();sndIcon();sfx('on')};
 sndIcon();
 
 /* ===== 採点 ===== */
@@ -1695,7 +1707,7 @@ function render(){
 }
 
 /* ===== モーダル ===== */
-function modal(html,bind){const m=document.getElementById('modal');m.innerHTML=`<div class="ov" id="ovl"><div class="sheetm" role="dialog" aria-modal="true">${html}</div></div>`;document.getElementById('ovl').onclick=e=>{if(e.target.id==='ovl')closeModal()};bind&&bind()}
+function modal(html,bind){const m=document.getElementById('modal');if(!m.innerHTML)sfx('modal');m.innerHTML=`<div class="ov" id="ovl"><div class="sheetm" role="dialog" aria-modal="true">${html}</div></div>`;document.getElementById('ovl').onclick=e=>{if(e.target.id==='ovl')closeModal()};bind&&bind()}
 function closeModal(){const m=document.getElementById('modal');if(m)m.innerHTML='';if(typeof UPD!=='undefined'&&UPD)setTimeout(tryUpdate,300)}
 const INTRO=[
   {t:'ようこそ！',b:`<p>DB4（データベース技術4）の試験勉強アプリです。履修判定は<b>12月15日(火) 11:00〜</b>（全50問：選択42・単語の記述3・コードとSQLの記述5）。</p><p>授業の回ごとに<b>決まった順番で進めるだけ</b>でOK。次に何をやればいいかは、ホームの<b>「つぎにやること」</b>がいつも教えてくれます。</p>`},
@@ -2148,7 +2160,7 @@ function confetti(){
 }
 
 /* ===== 問題を解く ===== */
-function startQuiz(list,title,o={}){if(!list.length)return;Z={list,i:0,res:[],title,ctx:o.ctx||null};prep();go('quiz',{replace:view==='result'||view==='quiz'})}
+function startQuiz(list,title,o={}){if(!list.length)return;sfx('start');Z={list,i:0,res:[],title,ctx:o.ctx||null};prep();go('quiz',{replace:view==='result'||view==='quiz'})}
 function prep(){const q=Z.list[Z.i];Z.cur={done:false,sel:new Set(),order:q.t==='c'?shuffle(q.o.map((_,i)=>i)):null}}
 
 function renderQuiz(){
@@ -2202,12 +2214,13 @@ function renderQuiz(){
     }
   }else{
     const nx=document.getElementById('next');nx.onclick=next;if(matchMedia('(hover:hover)').matches)nx.focus();
-    const ov=document.getElementById('ov');if(ov)ov.onclick=()=>{const r=S.r[q.id];r[1]--;r[0]++;r[2]=1;save();Z.res[Z.i].ok=true;cur.ok=true;cur.over=true;renderQuiz()};
+    const ov=document.getElementById('ov');if(ov)ov.onclick=()=>{const r=S.r[q.id];r[1]--;r[0]++;r[2]=1;save();Z.res[Z.i].ok=true;cur.ok=true;cur.over=true;sfx('fix');renderQuiz()};
   }
 }
-function judge(ok){const q=Z.list[Z.i];Z.cur.done=true;Z.cur.ok=ok;record(q,ok);markToday();Z.cur.gain=gainXP(ok);Z.cur.anim=true;sfx(ok?'ok':'ng');Z.res[Z.i]={q,ok,given:Z.cur.given};Z.cur.badges=badgeCheck({combo:Z.combo});renderQuiz();
+function judge(ok){const q=Z.list[Z.i];Z.cur.done=true;Z.cur.ok=ok;record(q,ok);markToday();Z.cur.gain=gainXP(ok);Z.cur.anim=true;sfx(ok?'ok':Z.cur.skipped?'skip':'ng');if(ok&&(Z.combo===3||Z.combo===5||Z.combo%10===0)){const c=Z.combo;setTimeout(()=>sfx('combo',c),260)}
+  if(Z.list.length>=10&&Z.i+1===Math.ceil(Z.list.length/2))setTimeout(()=>sfx('half'),ok?520:420);Z.res[Z.i]={q,ok,given:Z.cur.given};Z.cur.badges=badgeCheck({combo:Z.combo});renderQuiz();
   const fb=document.querySelector('.fb');if(fb&&fb.getBoundingClientRect().bottom>window.innerHeight-80)fb.scrollIntoView({block:'end',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
-function next(){sfx('page');if(Z.i+1<Z.list.length){Z.i++;prep();renderQuiz();window.scrollTo(0,0)}else go('result',{replace:true})}
+function next(){if(Z.i+1<Z.list.length){sfx('page');Z.i++;prep();renderQuiz();window.scrollTo(0,0)}else{sfx('roll');go('result',{replace:true})}}
 function answerText(q){
   if(q.t==='c')return q.o.slice(0,q.n).map(o=>`<div>${optHTML(o)}</div>`).join('');
   if(q.t==='w')return `<code>${esc(q.a[0])}</code>${q.a.length>1?`<span class="small muted">（${q.a.slice(1).map(esc).join('・')} もOK）</span>`:''}`;
@@ -2318,8 +2331,8 @@ function renderResult(){
   const wrong=res.filter(r=>!r.ok),ctx=Z.ctx;
   const perfect=n>=10&&ok===n,lessonFin=!!(Z.ctx&&!lessonProg(Z.ctx.l).next);
   let first=false;
-  if(!Z.played){first=true;rkPush().catch(()=>{});Z.played=1;setTimeout(()=>sfx(lessonFin||pct>=90?'done':pct>=60?'good':'soft'),150);
-    if(lessonFin||pct>=90||perfect)setTimeout(confetti,250);
+  if(!Z.played){first=true;rkPush().catch(()=>{});Z.played=1;setTimeout(()=>sfx(lessonFin||pct>=90?'done':pct>=60?'good':'soft'),520);
+    if(lessonFin||pct>=90||perfect)setTimeout(confetti,560);
     badgeCheck({perfect,mock80:/模擬テスト/.test(Z.title)&&n>=40&&pct>=80})}
   const msg=pct>=90?'すばらしい！':pct>=70?'いい調子！':pct>=50?'あと少し！':'間違えたところを見直そう';
   const C=2*Math.PI*42;

@@ -83,6 +83,42 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var
 .seg{display:flex;flex-wrap:wrap;gap:8px}
 .seg .chip{min-height:44px;font-size:14px;padding:8px 16px}
 :root.calm *,:root.calm *::before,:root.calm *::after{animation:none!important;transition:none!important}
+/* ゲーム（タイムアタック） */
+body[data-view="game"] .tabs{display:none}
+.ghero{background:linear-gradient(135deg,var(--hero-start),var(--hero-mid) 55%,var(--hero-end));color:var(--hero-ink);border-radius:var(--radius-card);padding:24px 20px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
+.ghero h2{font-size:28px;line-height:1.15;margin:0}
+.ghero p{margin:0;color:var(--hero-muted)}
+.ghero .gbest{display:flex;gap:10px;flex-wrap:wrap}
+.ghero .gbest span{background:var(--hero-pill);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700}
+.ghero .btn.primary{background:var(--hero-button);color:var(--hero-button-ink);border:0;font-size:18px;min-height:56px}
+.grules{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.ghud{position:sticky;top:calc(env(safe-area-inset-top,0px) + 52px);z-index:3;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:8px 0;display:flex;flex-direction:column;gap:6px}
+.ghud .gr{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.glife{font-size:20px;letter-spacing:2px;color:var(--ng);white-space:nowrap}
+.glife .off{color:var(--line)}
+.gscore{font-family:var(--f-code);font-weight:700;font-size:22px;color:var(--ink)}
+.gtime{font-family:var(--f-code);font-weight:700;font-size:16px;color:var(--sub);min-width:3.2em;text-align:right}
+.gtime.low{color:var(--ng)}
+.gbar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.gbar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--sub-teal));border-radius:99px}
+.gbar.low i{background:var(--ng)}
+.gq{display:flex;flex-direction:column;gap:12px;position:relative}
+.gq .opt[disabled]{opacity:1}
+.gpop{position:absolute;right:8px;top:-6px;font-family:var(--f-code);font-weight:700;font-size:22px;color:var(--ok);pointer-events:none;animation:gpop .7s ease-out forwards}
+@keyframes gpop{from{transform:translateY(8px);opacity:0}25%{opacity:1}to{transform:translateY(-18px);opacity:0}}
+.gcount{display:grid;place-items:center;min-height:50vh;font-family:var(--f-code);font-weight:700;font-size:88px;color:var(--accent)}
+.gcount.go{font-size:52px;color:var(--gold)}
+.gcount span{animation:pop .45s ease}
+.gend{text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
+.gend .big{font-family:var(--f-code);font-weight:700;font-size:56px;line-height:1.1;color:var(--ink)}
+.gnew{background:var(--gold-soft);color:var(--gold-ink);border:1px solid var(--badge-border);border-radius:999px;padding:4px 14px;font-weight:700;font-size:15px}
+.gstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
+.gstats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 6px;display:flex;flex-direction:column;align-items:center}
+.gstats b{font-family:var(--f-code);font-size:22px}
+.gstats span{font-size:13px;color:var(--sub)}
+.gmiss{display:flex;flex-direction:column;gap:10px;margin:8px 0 0;padding:0;list-style:none}
+.gmiss li{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.gmiss .a{color:var(--ok);font-weight:700}
 .ttl{text-align:center;font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .iconbtn{width:40px;height:40px;border:0;background:transparent;border-radius:10px;display:grid;place-items:center;color:var(--accent)}
 .iconbtn:hover{background:var(--accent-soft)}
@@ -1188,7 +1224,7 @@ R(19,10,`問9のメソッドは、どんな情報をもとに UpdateCommand を�
   公開ページ（github.io）では version.json を見て、新しい版があれば
   問題を解いていないタイミングでローディング画面を出して自動で読み直す。
   版を上げるときは APP_VER と version.json を同じ値にする。 */
-const APP_VER='2026-12-13.5';
+const APP_VER='2026-12-13.6';
 let UPD=null;
 const SAFE_VIEWS=['home','lessons','lesson','gram','test','record','setup'];
 const isPages=/\.github\.io$/.test(location.hostname);
@@ -1215,6 +1251,7 @@ setInterval(checkUpdate,5*60*1000);
 
 /* ===== お知らせ（アップデート内容）。新しいものを上に足す ===== */
 const NEWS=[
+ {v:'2026-12-13.6',d:'12月13日',t:'ゲームモード「60秒タイムアタック」ができました',items:['ホームか「テスト」タブの「ゲーム」から遊べます','60秒で選択問題をどんどん解きます。正解すると+2秒、まちがえるとライフ（♥）が1つへります','連続で正解すると点がふえます。ベスト記録をこえよう','出題する分野をえらべます。まちがえた問題は最後に答えといっしょに見られます']},
  {v:'2026-12-13.5',d:'12月13日',t:'設定ボタンができました',items:['右上の歯車ボタンで設定を開けます','効果音のオン・オフ、音の大きさ（小・ふつう・大）を選べます','画面の色を「自動・ライト・ダーク」から選べます','ノートの赤シートを最初からオンにするか、動き（アニメーション・紙吹雪）をへらすかも選べます']},
  {v:'2026-12-13.4',d:'12月13日',t:'効果音を増やしました',items:['問題を始めるとき・タブを切りかえるとき・お知らせが出るときに音が鳴ります','3問・5問・10問連続で正解すると、お祝いの音が鳴ります','「わからない」を押したときは、やさしい音になりました','問題の半分まで来たとき、最後の問題のあと（結果発表の前）にも音があります','右上のスピーカーで、音のオン・オフを切りかえられます']},
  {v:'2026-12-13.3',d:'12月13日',t:'色を色相環にもとづいて作り直しました',items:['藍紫を主役に、青・青緑とつながる類似色の配色にしました。目立たせたい所だけ金色を使っています','正解の緑・不正解の赤も、全体の明るさにそろえました','すべての文字が読みやすい濃さ（コントラスト）になるようにしました']},
@@ -1391,7 +1428,7 @@ function tone(f,t0,d,type,v,f2){const c=ac();if(!c)return;
 const SND={
   tap:()=>tone(700,0,.045,'triangle',.06),
   pick:()=>tone(560,0,.07,'triangle',.08,760),
-  ok:()=>{const k=Math.pow(2,Math.min(((typeof Z!=='undefined'&&Z&&Z.combo)||1)-1,8)/12);tone(784*k,0,.13,'sine',.16);tone(1175*k,.09,.28,'sine',.16)},
+  ok:n=>{const k=Math.pow(2,Math.min((n||(typeof Z!=='undefined'&&Z&&Z.combo)||1)-1,8)/12);tone(784*k,0,.13,'sine',.16);tone(1175*k,.09,.28,'sine',.16)},
   levelup:()=>[523,659,784,1047,1319].forEach((f,i)=>tone(f,i*.09,i===4?.6:.18,'triangle',.14)),
   badge:()=>[1319,1568,2093].forEach((f,i)=>tone(f,i*.07,.22,'sine',.09)),
   ng:()=>{tone(233,0,.16,'square',.05);tone(175,.13,.28,'square',.05)},
@@ -1413,7 +1450,12 @@ const SND={
   roll:()=>{for(let i=0;i<8;i++)tone(180+i*12,i*.055,.04,'square',.025+i*.003)},
   notify:()=>{tone(1319,0,.09,'sine',.06);tone(1047,.09,.16,'sine',.06)},
   modal:()=>tone(480,0,.12,'sine',.06,720),
-  on:()=>[659,880,1175].forEach((f,i)=>tone(f,i*.06,i===2?.22:.08,'triangle',.08))
+  on:()=>[659,880,1175].forEach((f,i)=>tone(f,i*.06,i===2?.22:.08,'triangle',.08)),
+  /* ゲーム用 */
+  tick:()=>tone(880,0,.08,'square',.05),
+  go:()=>{tone(1319,0,.12,'square',.06);tone(1760,.1,.3,'triangle',.1)},
+  warn:()=>tone(1568,0,.05,'square',.035),
+  over:()=>[784,659,523,392].forEach((f,i)=>tone(f,i*.12,i===3?.5:.14,'triangle',.11))
 };
 function sfx(k,a){if(!S.snd)return;try{SND[k](a)}catch(e){}}
 /* ボタン類を押したときの軽い音（答え合わせ・正誤など専用の音があるものは除く） */
@@ -1517,6 +1559,7 @@ const LESSONS=Object.keys(NOTES).map(Number).sort((a,b)=>a-b);
 const lname=l=>l>90?`基礎${l-90}`:`第${l}回`;
 const chev='<span class="chev" aria-hidden="true">›</span>';
 const ICON={
+  game:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h10a4 4 0 0 1 4 4v1.5a3 3 0 0 1-5.4 1.8L14.5 14h-5l-1.1 1.3A3 3 0 0 1 3 13.5V12a4 4 0 0 1 4-4z"/><path d="M7.5 10.5v3M6 12h3M15.5 11.5h.01M17.5 13h.01"/></svg>',
   weak:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg>',
   mock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2.5h4"/></svg>',
   list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg>',
@@ -1697,7 +1740,7 @@ function startStep(l,id){
 
 /* ===== 画面の切りかえ（ブラウザの「戻る」にも対応） ===== */
 let GI=0,view='home',Z=null,CUR=S.note in NOTES?S.note:2,SET={kinds:['r','s','k','d'],cats:[1,2,3,4,5,6,7],count:10,weak:false};
-const TAB={gram:'gram',home:'home',lessons:'lessons',lesson:'lessons',note:'lessons',guide:'lessons',test:'test',setup:'test',record:'record',quiz:'',result:''};
+const TAB={game:'test',gram:'gram',home:'home',lessons:'lessons',lesson:'lessons',note:'lessons',guide:'lessons',test:'test',setup:'test',record:'record',quiz:'',result:''};
 function go(v,o={}){
   if(o.l!=null){CUR=o.l;S.note=o.l;save()}
   view=v;closeModal();
@@ -1713,6 +1756,7 @@ document.getElementById('help').onclick=()=>showIntro(0);
 document.getElementById('bell').onclick=showNews;
 document.getElementById('back').onclick=()=>{
   if(view==='quiz')return confirmQuit();
+  if(view==='game'){if(G&&G.phase==='play')return gameQuit();if(G&&G.phase==='end'){G.phase='start';renderGame();window.scrollTo(0,0);return}return go('test')}
   const p={lesson:'lessons',note:'lesson',guide:'lesson',setup:'test',result:Z&&Z.ctx?'lesson':'home'}[view];
   if(p)go(p);
 };
@@ -1720,16 +1764,16 @@ document.getElementById('back').onclick=()=>{
 function render(){
   document.body.dataset.view=view;
   document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===TAB[view]?'page':'false'));
-  const T={home:'DB4 試験ドリル',lessons:'授業ごとに学ぶ',gram:'用語辞典',lesson:lname(CUR),note:`${lname(CUR)} ノート`,guide:`${lname(CUR)} 解説`,test:'テスト',setup:'条件を決めて解く',record:'記録',quiz:Z?Z.title:'',result:'結果'};
+  const T={home:'DB4 試験ドリル',lessons:'授業ごとに学ぶ',gram:'用語辞典',lesson:lname(CUR),note:`${lname(CUR)} ノート`,guide:`${lname(CUR)} 解説`,test:'テスト',game:'ゲーム',setup:'条件を決めて解く',record:'記録',quiz:Z?Z.title:'',result:'結果'};
   document.getElementById('ttl').textContent=T[view]||'';
   const back=document.getElementById('back');
-  back.hidden=!['lesson','note','guide','setup','quiz','result'].includes(view);
+  back.hidden=!['lesson','note','guide','setup','quiz','result','game'].includes(view);
   document.getElementById('bell').hidden=!back.hidden;setBadge();
   back.setAttribute('aria-label',view==='quiz'?'やめる':'戻る');
   back.innerHTML=view==='quiz'
     ?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>'
     :'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
-  ({gram:renderGram,home:renderHome,lessons:renderLessons,lesson:renderLesson,note:renderNote,test:renderTest,setup:renderSetup,record:renderRecord,quiz:renderQuiz,result:renderResult})[view]();
+  ({game:renderGame,gram:renderGram,home:renderHome,lessons:renderLessons,lesson:renderLesson,note:renderNote,test:renderTest,setup:renderSetup,record:renderRecord,quiz:renderQuiz,result:renderResult})[view]();
 }
 
 /* ===== モーダル ===== */
@@ -1792,6 +1836,7 @@ function renderHome(){
   <p class="sec-t">ほかにできること</p>
   <section class="list">
     <button class="nrow" id="h-weak" ${weakN?'':'disabled'}><span class="ic">${ICON.weak}</span><span class="tx"><b>苦手を復習${weakN?` ${weakN}問`:''}</b><span>${weakN?'最後に間違えた問題だけをもう一度':'間違えた問題があるとここに出ます'}</span></span>${chev}</button>
+    <button class="nrow" id="h-game"><span class="ic">${ICON.game}</span><span class="tx"><b>ゲーム：60秒タイムアタック</b><span>${S.game&&S.game.best?`ベスト ${S.game.best}点 ・ 記録をこえよう`:'時間内に何問とけるかな？'}</span></span>${chev}</button>
     <button class="nrow" id="h-mock"><span class="ic">${ICON.mock}</span><span class="tx"><b>模擬テスト 50問</b><span>本番と同じ分野の配分</span></span>${chev}</button>
     <button class="nrow" id="h-gram"><span class="ic">${ICON.code}</span><span class="tx"><b>用語辞典（Fill・RowFilter・SQL など）</b><span>単語の読み方・使い方と、コードを書く順番</span></span>${chev}</button>
     <button class="nrow" id="h-ls"><span class="ic">${ICON.list}</span><span class="tx"><b>授業の回をえらぶ</b><span>好きな回から始めたいとき</span></span>${chev}</button>
@@ -1800,7 +1845,7 @@ function renderHome(){
   const $=id=>document.getElementById(id);
   if(nx){$('go').onclick=()=>startStep(nx.l,nx.step.id);$('openL').onclick=()=>go('lesson',{l:nx.l})}
   else $('mock1').onclick=()=>quick('mock');
-  $('h-weak').onclick=()=>quick('weak');$('h-mock').onclick=()=>quick('mock');
+  $('h-weak').onclick=()=>quick('weak');$('h-mock').onclick=()=>quick('mock');$('h-game').onclick=()=>{G=null;go('game')};
   rankCard($('rankmini'),true);
   $('h-ls').onclick=()=>go('lessons');$('h-gram').onclick=()=>go('gram');$('h-help').onclick=()=>showIntro(0);
 }
@@ -2025,6 +2070,10 @@ function catStats(cid){
 function renderTest(){
   const weakN=QS.filter(isWeak).length,cnt=k=>QS.filter(q=>q.k===k).length;
   app.innerHTML=`
+  <p class="sec-t">あそんで覚える</p>
+  <section class="list">
+    <button class="nrow" id="t-game"><span class="ic">${ICON.game}</span><span class="tx"><b>ゲーム：60秒タイムアタック</b><span>${S.game&&S.game.best?`ベスト ${S.game.best}点`:'選択問題を時間内にどんどん解こう'}</span></span>${chev}</button>
+  </section>
   <p class="sec-t">本番の練習</p>
   <section class="list">
     <button class="nrow" data-q="mock"><span class="ic">${ICON.mock}</span><span class="tx"><b>模擬テスト 50問</b><span>本番と同じ分野別の問題数（選択・単語・SQL記述）</span></span>${chev}</button>
@@ -2047,6 +2096,7 @@ function renderTest(){
     <button class="nrow" id="t-set"><span class="ic">${ICON.set}</span><span class="tx"><b>細かく条件を決めて解く</b><span>形式・分野・問題数を自分でえらぶ</span></span>${chev}</button>
   </section>`;
   app.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>quick(b.dataset.q));
+  document.getElementById('t-game').onclick=()=>{G=null;go('game')};
   app.querySelectorAll('[data-sql]').forEach(b=>b.onclick=()=>{const c=+b.dataset.sql;
     if(!c)startQuiz(shuffle(QS.filter(q=>q.k==='d')).slice(0,10),'コード・SQL書き込み 10問');
     else{const L=QS.filter(q=>q.k==='d'&&q.c===c);startQuiz([...L.filter(q=>q.ex).sort((a,b)=>a.ex-b.ex),...shuffle(L.filter(q=>!q.ex))],`コード・SQL書き込み：${catName(c)}`)}});
@@ -2126,6 +2176,144 @@ function renderRecord(){
     document.getElementById('ry').onclick=()=>{S.r={};S.m={};S.nr={};S.xp=0;S.badges={};S.days=[];S.maxCombo=0;save();closeModal();renderRecord()};
   });
 }
+
+/* ===== ゲーム：60秒タイムアタック =====
+  選択問題（正解が1つのもの）を時間内にどんどん解く。ライフ3つ、正解で+2秒、連続正解でボーナス。
+  記録は S.game（best・plays）。答えた結果はふだんの記録（S.r）にも入る。 */
+let G=null;
+const GAME_SEC=60,GAME_LIFE=3;
+function gamePool(){const c=S.gcat||0;return QS.filter(q=>q.t==='c'&&q.n===1&&q.o.length>=2&&(!c||q.c===c))}
+function renderGame(){
+  if(!G)G={phase:'start'};
+  if(G.phase==='start')return gameStart();
+  if(G.phase==='count')return;
+  if(G.phase==='play')return gameDraw();
+  gameEnd();
+}
+function gameStart(){
+  const g=S.game||{},c=S.gcat||0,n=gamePool().length;
+  app.innerHTML=`
+  <section class="ghero">
+    <h2>60秒<br>タイムアタック</h2>
+    <p>選択問題を、時間内に何問とけるかな？</p>
+    <div class="gbest"><span>ベスト ${g.best||0}点</span><span>あそんだ回数 ${g.plays||0}回</span></div>
+    <button class="btn primary" id="gstart" ${n?'':'disabled'}>スタート ›</button>
+  </section>
+  <section class="card">
+    <h2 style="font-size:17px;margin:0 0 8px">ルール</h2>
+    <ul class="grules">
+      <li>時間は <b>60秒</b>。正解すると <b>+2秒</b></li>
+      <li>ライフは <b>♥3つ</b>。まちがえると1つへる</li>
+      <li>連続で正解すると、もらえる点がふえる（1問 100点〜300点）</li>
+      <li>正解した数 × 5 XP がもらえる</li>
+    </ul>
+  </section>
+  <section class="card">
+    <h2 style="font-size:17px;margin:0 0 8px">出題する分野</h2>
+    <div class="seg">${[[0,'全部']].concat(CATS.filter(x=>x.id).map(x=>[x.id,x.name])).map(([v,t])=>`<button type="button" class="chip" data-gc="${v}" aria-pressed="${c===v}">${esc(t)}</button>`).join('')}</div>
+    <p class="small muted" style="margin:8px 0 0">${n}問から出ます</p>
+  </section>`;
+  app.querySelectorAll('[data-gc]').forEach(b=>b.onclick=()=>{S.gcat=+b.dataset.gc;save();gameStart()});
+  document.getElementById('gstart').onclick=gameCountdown;
+}
+function gameCountdown(){
+  const pool=shuffle(gamePool());if(!pool.length)return;
+  G={phase:'count',pool,pi:0,score:0,life:GAME_LIFE,combo:0,max:0,ok:0,ng:0,t:GAME_SEC,miss:[],lock:false,paused:false,cur:null,last:0,warned:99};
+  const steps=['3','2','1','スタート！'];let i=0;
+  const show=()=>{if(view!=='game'||!G||G.phase!=='count')return;
+    if(i<steps.length){const go=i===3;app.innerHTML=`<div class="gcount${go?' go':''}" aria-live="assertive"><span>${steps[i]}</span></div>`;sfx(go?'go':'tick');i++;setTimeout(show,go?500:650)}
+    else{G.phase='play';gameNext();G.last=performance.now();G.iv=setInterval(gameTick,100)}};
+  window.scrollTo(0,0);show();
+}
+function gameTick(){
+  if(view!=='game'||!G||G.phase!=='play'){if(G&&G.iv)clearInterval(G.iv);return}
+  const now=performance.now(),dt=Math.min(now-G.last,250)/1000;G.last=now;
+  if(G.paused||document.hidden)return;
+  G.t=Math.max(0,G.t-dt);
+  const s=Math.ceil(G.t);if(s<=5&&s>0&&s<G.warned){G.warned=s;sfx('warn')}
+  gameHud();
+  if(G.t<=0&&!G.lock)gameFinish('time');
+}
+function gameNext(){
+  if(G.pi>=G.pool.length){G.pool=shuffle(G.pool);G.pi=0}
+  const q=G.pool[G.pi++];G.cur={q,order:shuffle(q.o.map((_,i)=>i)),pick:null};G.lock=false;gameDraw();
+}
+function gameHud(){
+  const t=document.getElementById('gtime'),b=document.getElementById('gbar');if(!t||!b)return;
+  const low=G.t<=10;t.textContent=Math.ceil(G.t)+'秒';t.classList.toggle('low',low);
+  b.classList.toggle('low',low);b.firstElementChild.style.width=Math.min(100,G.t/GAME_SEC*100)+'%';
+}
+function gameDraw(){
+  const c=G.cur,q=c.q;
+  app.innerHTML=`
+  <div class="ghud" aria-label="ゲームの状態">
+    <div class="gr"><span class="glife" aria-label="ライフ ${G.life}">${Array.from({length:GAME_LIFE},(_,i)=>`<span class="${i<G.life?'':'off'}">♥</span>`).join('')}</span>
+      ${G.combo>=2?`<span class="combo">🔥 ${G.combo}連続</span>`:''}
+      <span class="gscore num" aria-label="得点">${G.score}</span></div>
+    <div class="gr"><div class="gbar" id="gbar" style="flex:1"><i></i></div><span class="gtime" id="gtime"></span></div>
+  </div>
+  <section class="card gq" id="gq">
+    <div class="row"><span class="pill">${q.k==='g'?'用語':esc(catName(q.c))}</span></div>
+    <div class="qtext">${qHTML(q.q)}</div>
+    ${q.code?`<pre class="code">${esc(q.code).replace(/___/g,'<span class="blank">？</span>')}</pre>`:''}
+    <div class="opts">${c.order.map((oi,j)=>{let cls='';if(c.pick!=null){if(oi===0)cls='right'+(c.pick===0?' anim':'');else if(oi===c.pick)cls='wrong anim'}
+      return `<button class="opt ${cls}" data-go="${oi}" data-nosnd ${c.pick!=null?'disabled':''}><span class="k">${'アイウエオカ'[j]}</span><span>${optHTML(q.o[oi])}</span></button>`}).join('')}</div>
+  </section>`;
+  gameHud();
+  if(c.pick==null)app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>gameAnswer(+b.dataset.go));
+}
+function gameAnswer(oi){
+  if(G.lock||G.phase!=='play')return;G.lock=true;
+  const c=G.cur,q=c.q,ok=oi<q.n;c.pick=oi;record(q,ok);markToday();
+  let pop='';
+  if(ok){G.combo++;G.max=Math.max(G.max,G.combo);G.ok++;const pts=100+Math.min(G.combo-1,10)*20;G.score+=pts;G.t=Math.min(G.t+2,99);pop=`+${pts}`;sfx('ok',G.combo);
+    if(G.combo===5||G.combo%10===0){const n=G.combo;setTimeout(()=>sfx('combo',n),220)}}
+  else{G.combo=0;G.ng++;G.life--;G.miss.push(q);sfx('ng')}
+  gameDraw();
+  if(pop&&!RM()){const e=document.createElement('span');e.className='gpop';e.textContent=pop;document.getElementById('gq').appendChild(e)}
+  setTimeout(()=>{if(view!=='game'||!G||G.phase!=='play')return;
+    if(G.life<=0)return gameFinish('life');
+    if(G.t<=0)return gameFinish('time');
+    gameNext();window.scrollTo(0,0)},ok?450:1300);
+}
+function gameQuit(){
+  G.paused=true;
+  modal(`<h2>ゲームをやめますか？</h2><p class="muted">ここまでの点で終わりにします。</p><div class="row end"><button class="btn" id="gc">続ける</button><button class="btn primary" id="gq2">やめる</button></div>`,()=>{
+    const resume=()=>{closeModal();if(G){G.paused=false;G.last=performance.now()}};
+    document.getElementById('gc').onclick=resume;
+    document.getElementById('ovl').onclick=e=>{if(e.target.id==='ovl')resume()};
+    document.getElementById('gq2').onclick=()=>{closeModal();gameFinish('quit')};
+  });
+}
+function gameFinish(why){
+  if(!G||G.phase!=='play')return;
+  clearInterval(G.iv);G.phase='end';G.why=why;
+  const g=S.game||(S.game={best:0,plays:0});g.plays=(g.plays||0)+1;
+  G.isBest=G.score>0&&G.score>(g.best||0);G.prevBest=g.best||0;if(G.isBest)g.best=G.score;
+  const before=levelOf(S.xp).lv;G.xp=G.ok*5;S.xp=(S.xp||0)+G.xp;const after=levelOf(S.xp).lv;G.lvUp=after>before?after:0;
+  save();gameEnd();window.scrollTo(0,0);
+  sfx(G.isBest?'done':'over');
+  if(G.isBest)setTimeout(confetti,200);
+  if(G.lvUp)setTimeout(()=>sfx('levelup'),900);
+}
+function gameEnd(){
+  const g=S.game||{};
+  app.innerHTML=`
+  <section class="card gend">
+    <p class="muted" style="margin:0;font-weight:700">${G.why==='time'?'タイムアップ！':G.why==='life'?'ゲームオーバー':'おつかれさま'}</p>
+    <div class="big num">${G.score}<small style="font-size:20px">点</small></div>
+    ${G.isBest?`<span class="gnew">🏆 ベスト更新！</span>`:`<p class="small muted" style="margin:0">ベスト ${g.best||0}点${g.best&&G.score<g.best?` ・ あと ${g.best-G.score}点`:''}</p>`}
+    <div class="gstats"><div><b class="num">${G.ok}</b><span>正解</span></div><div><b class="num">${G.max}</b><span>最大連続</span></div><div><b class="num">+${G.xp}</b><span>XP</span></div></div>
+    ${G.lvUp?`<p style="margin:0;font-weight:700">レベルアップ！ Lv.${G.lvUp}</p>`:''}
+    <div class="row" style="width:100%;gap:8px"><button class="btn" id="gtop" style="flex:1">もどる</button><button class="btn primary" id="gagain" style="flex:2">もう一度 ›</button></div>
+  </section>
+  ${G.miss.length?`<section class="card"><h2 style="font-size:17px;margin:0">まちがえた問題（${G.miss.length}問）</h2><ul class="gmiss">${G.miss.map(q=>`<li><div>${qHTML(q.q)}</div><div class="a">答え：${optHTML(q.o[0])}</div>${q.e?`<div class="small muted">${esc(q.e)}</div>`:''}</li>`).join('')}</ul></section>`:''}`;
+  document.getElementById('gagain').onclick=gameCountdown;
+  document.getElementById('gtop').onclick=()=>{G={phase:'start'};gameStart();window.scrollTo(0,0)};
+}
+/* PC ではキーボードの 1〜4 でも答えられる */
+document.addEventListener('keydown',e=>{if(view!=='game'||!G||G.phase!=='play'||G.lock||document.querySelector('.ov'))return;
+  const k=+e.key;if(k>=1&&k<=G.cur.order.length){e.preventDefault();gameAnswer(G.cur.order[k-1])}});
 
 /* ===== たのしい演出：XP・レベル・コンボ・連続学習日数・バッジ・紙吹雪 =====
   文字の読みやすさを優先し、動きは短く、文字の上には重ねない。

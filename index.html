@@ -483,6 +483,62 @@ pre.code code,.qsql code,.code.tk code,.points .a code.nb code{color:inherit!imp
 .gchip code,.ob code,.gs-tabs .chip code{background:transparent!important;color:inherit!important;padding:0}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) code:not(pre code){color:var(--ink)!important;background:var(--accent-soft)!important}}
 :root[data-theme="dark"] code:not(pre code){color:var(--ink)!important;background:var(--accent-soft)!important}
+</style><style>
+/* Color wheel tokens: analogous indigo-violet → blue → teal, gold accent */
+:root{
+  --paper:hsl(252 32% 97%);--card:hsl(252 25% 99%);--ink:hsl(252 36% 13%);--sub:hsl(252 16% 39%);--line:hsl(252 22% 86%);
+  --accent:hsl(252 55% 41%);--accent-ink:hsl(0 0% 100%);--accent-soft:hsl(252 58% 94%);--quiet-surface:hsl(252 25% 92%);
+  --sub-blue:hsl(222 55% 33%);--sub-teal:hsl(192 58% 31%);--hero-ink:hsl(0 0% 100%);--hero-muted:hsl(0 0% 100%);--hero-start:hsl(252 46% 19%);--hero-mid:hsl(252 55% 41%);--hero-end:hsl(192 58% 31%);--hero-pill:hsla(0,0%,100%,.16);--hero-button:hsl(0 0% 100%);--hero-button-ink:hsl(252 50% 20%);
+  --gold:hsl(42 88% 49%);--gold-soft:hsl(42 88% 94%);--gold-ink:hsl(252 40% 13%);--badge-border:hsl(42 69% 59%);
+  --ok:hsl(142 56% 30%);--ok-soft:hsl(142 42% 92%);--ok-ink:hsl(0 0% 100%);
+  --ng:hsl(8 62% 40%);--ng-soft:hsl(8 60% 95%);--ng-ink:hsl(0 0% 100%);
+  --sheet:hsl(8 74% 50%);--code-bg:hsl(252 32% 12%);--code-ink:hsl(252 28% 96%);
+  --shadow:0 2px 5px hsla(252,40%,20%,.06),0 14px 36px hsla(252,45%,25%,.09);--scrim:hsla(252,35%,8%,.62);
+  --f-ui:"BIZ UDPGothic","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",sans-serif;--f-code:"BIZ UDGothic","SFMono-Regular","Cascadia Code","Consolas",monospace;--radius-card:22px;--radius-control:15px
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:hsl(252 32% 8%);--card:hsl(252 30% 13%);--ink:hsl(252 25% 95%);--sub:hsl(252 17% 74%);--line:hsl(252 23% 27%);
+  --accent:hsl(252 90% 78%);--accent-ink:hsl(252 55% 10%);--accent-soft:hsl(252 35% 24%);--quiet-surface:hsl(252 28% 22%);
+  --sub-blue:hsl(222 58% 38%);--sub-teal:hsl(192 58% 34%);--hero-ink:hsl(252 25% 97%);--hero-muted:hsl(252 25% 97%);--hero-start:hsl(252 46% 13%);--hero-mid:hsl(222 45% 20%);--hero-end:hsl(192 45% 20%);--hero-pill:hsla(0,0%,100%,.16);--hero-button:hsl(252 25% 95%);--hero-button-ink:hsl(252 55% 12%);
+  --gold:hsl(42 90% 72%);--gold-soft:hsl(42 35% 23%);--gold-ink:hsl(252 25% 95%);--badge-border:hsl(42 82% 66%);
+  --ok:hsl(142 58% 72%);--ok-soft:hsl(142 37% 19%);--ok-ink:hsl(142 40% 10%);
+  --ng:hsl(8 82% 76%);--ng-soft:hsl(8 42% 20%);--ng-ink:hsl(8 45% 10%);
+  --sheet:hsl(8 76% 66%);--code-bg:hsl(252 32% 5%);--code-ink:hsl(252 28% 96%);
+  --shadow:0 14px 36px hsla(252,45%,3%,.4);--scrim:hsla(252,40%,3%,.78);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:hsl(252 32% 8%);--card:hsl(252 30% 13%);--ink:hsl(252 25% 95%);--sub:hsl(252 17% 74%);--line:hsl(252 23% 27%);
+  --accent:hsl(252 90% 78%);--accent-ink:hsl(252 55% 10%);--accent-soft:hsl(252 35% 24%);--quiet-surface:hsl(252 28% 22%);
+  --sub-blue:hsl(222 58% 38%);--sub-teal:hsl(192 58% 34%);--hero-ink:hsl(252 25% 97%);--hero-muted:hsl(252 25% 97%);--hero-start:hsl(252 46% 13%);--hero-mid:hsl(222 45% 20%);--hero-end:hsl(192 45% 20%);--hero-pill:hsla(0,0%,100%,.16);--hero-button:hsl(252 25% 95%);--hero-button-ink:hsl(252 55% 12%);
+  --gold:hsl(42 90% 72%);--gold-soft:hsl(42 35% 23%);--gold-ink:hsl(252 25% 95%);--badge-border:hsl(42 82% 66%);
+  --ok:hsl(142 58% 72%);--ok-soft:hsl(142 37% 19%);--ok-ink:hsl(142 40% 10%);
+  --ng:hsl(8 82% 76%);--ng-soft:hsl(8 42% 20%);--ng-ink:hsl(8 45% 10%);
+  --sheet:hsl(8 76% 66%);--code-bg:hsl(252 32% 5%);--code-ink:hsl(252 28% 96%);
+  --shadow:0 14px 36px hsla(252,45%,3%,.4);--scrim:hsla(252,40%,3%,.78);color-scheme:dark}
+</style><style>
+/* Route component colors through the hue-role tokens */
+#splash{background:linear-gradient(135deg,var(--hero-start),var(--hero-mid));color:var(--hero-ink)}
+.sp-logo span{color:var(--gold)}.sp-msg{color:var(--hero-muted)}.sp-spin{border-color:hsla(0,0%,100%,.28);border-top-color:var(--hero-ink)}
+.badge{color:var(--ng-ink)}.nrow .ic.done,.step.done .n{background:var(--ok);color:var(--ok-ink)}
+.next{background:linear-gradient(138deg,var(--hero-start) 0%,var(--hero-mid) 58%,var(--hero-end) 125%);color:var(--hero-ink);box-shadow:0 18px 38px hsla(252,45%,18%,.24)}
+.next:after{border-color:hsla(0,0%,100%,.23);box-shadow:0 0 0 24px hsla(0,0%,100%,.05),0 0 0 48px hsla(0,0%,100%,.035)}
+.next .label,.next .small,.next .muted{color:var(--hero-muted)!important}.next .pill{background:var(--hero-pill);border-color:hsla(0,0%,100%,.26);color:var(--hero-ink)}.next .btn.primary{background:var(--hero-button);color:var(--hero-button-ink);border-color:var(--hero-button)}.next .btn.ghost{color:var(--hero-ink);background:hsla(0,0%,100%,.1);border-color:hsla(0,0%,100%,.28)}
+.lv-bar i,.phead .bar2 i{background:linear-gradient(90deg,var(--accent),var(--sub-blue),var(--sub-teal))}.progress i{background:linear-gradient(90deg,var(--accent),var(--sub-blue),var(--sub-teal))}.bar2 i{background:linear-gradient(90deg,var(--accent),var(--sub-teal))}.bar2.ok i{background:var(--ok)}
+.combo{color:var(--gold-ink);background:var(--gold-soft);border-color:var(--badge-border)}.got,.bdg.on{border-color:var(--badge-border)}.bdg.on{background:var(--gold-soft)}
+.opt.right .k{background:var(--ok);color:var(--ok-ink)}.opt.wrong .k{background:var(--ng);color:var(--ng-ink)}
+.qtext pre.qsql,.qbody>pre.code,pre.code,.code.tk,.points .a code.nb{background:var(--code-bg);color:var(--code-ink)}
+.red .a.hide{background:linear-gradient(105deg,var(--sheet),hsl(8 68% 43%))}
+</style>
+<style>
+/* Muted surfaces must stay lighter than the code editor surface */
+.pill.plain{background:var(--quiet-surface)!important;color:var(--sub)!important;font-size:13px}
+.hint,.step .n,.ob .oi,.gain,.bdg,.ilist li{background:var(--quiet-surface)}
+.step .n{color:var(--accent)}.ob .oi{color:var(--sub)}.gain{color:var(--sub)}.bdg{background:var(--quiet-surface)}
+</style><style>
+/* Readability floor: keep all requested UI labels at 13px without widening mobile rows */
+.gy,.qex .qtag,.pill,.lv-r span:last-child,.gchip code{font-size:13px!important}
+.pill{white-space:normal;max-width:100%;overflow-wrap:anywhere;line-height:1.35}
+.lv-r span:last-child{overflow-wrap:anywhere;line-height:1.4}
+.gchip{max-width:100%;min-width:0}.gchip code{overflow-wrap:anywhere;word-break:normal}
 </style><div id="splash" role="status" aria-live="polite"><div class="sp-in"><div class="sp-logo">DB4<span>ドリル</span></div><div class="sp-spin" aria-hidden="true"></div><p class="sp-msg">読み込み中…</p></div></div>
 <header><div class="wrap bar">
   <div class="lbtns"><button class="iconbtn" id="back" type="button" aria-label="戻る"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -1125,7 +1181,7 @@ R(19,10,`問9のメソッドは、どんな情報をもとに UpdateCommand を�
   公開ページ（github.io）では version.json を見て、新しい版があれば
   問題を解いていないタイミングでローディング画面を出して自動で読み直す。
   版を上げるときは APP_VER と version.json を同じ値にする。 */
-const APP_VER='2026-12-13.2';
+const APP_VER='2026-12-13.3';
 let UPD=null;
 const SAFE_VIEWS=['home','lessons','lesson','gram','test','record','setup'];
 const isPages=/\.github\.io$/.test(location.hostname);
@@ -1152,6 +1208,7 @@ setInterval(checkUpdate,5*60*1000);
 
 /* ===== お知らせ（アップデート内容）。新しいものを上に足す ===== */
 const NEWS=[
+ {v:'2026-12-13.3',d:'12月13日',t:'色を色相環にもとづいて作り直しました',items:['藍紫を主役に、青・青緑とつながる類似色の配色にしました。目立たせたい所だけ金色を使っています','正解の緑・不正解の赤も、全体の明るさにそろえました','すべての文字が読みやすい濃さ（コントラスト）になるようにしました']},
  {v:'2026-12-13.2',d:'12月13日',t:'授業回を「ノート → カルテ」の2ステップにしました',items:['わかりにくかった「チェック問題」（ノートの要点の4択）をなくしました','ノートを読み終わったら、そのままカルテに進めます']},
  {v:'2026-12-13.1',d:'12月13日',t:'データベース技術4（DB4）用になりました',items:['12月15日(火) 11:00〜の履修判定に合わせて、中身をデータベース技術4に入れかえました（DB3の問題はなくなりました）','第2回〜第19回の授業シートのキーポイントを全部ノートに入れました','カルテ180問を全部、選択式で解けます（第2回問9は F5、第4回問1は「データテーブルとコントロールをバインドする」が正解です）','C#のコードとSQLを書く問題、コードの穴埋め、用語辞典（Fill・RowFilter・ExecuteNonQuery など）もあります','模擬テストは本番と同じ分野別の問題数（50問、記述5問・単語3問）です']}
 ];

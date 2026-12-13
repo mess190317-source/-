@@ -75,7 +75,14 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var
 .news .nd{font-size:12px;color:var(--sub);font-weight:700}
 .news .nt{font-weight:700;font-size:15px}
 .news ul{margin:0;padding-left:1.2em;font-size:14px;line-height:1.7}
-#snd[aria-pressed="false"]{color:var(--sub)}
+/* 設定 */
+.setlist{display:flex;flex-direction:column;gap:16px}
+.setrow{display:flex;flex-direction:column;gap:8px}
+.setrow>b{font-size:15px}
+.setrow .small{margin:-4px 0 0}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg .chip{min-height:44px;font-size:14px;padding:8px 16px}
+:root.calm *,:root.calm *::before,:root.calm *::after{animation:none!important;transition:none!important}
 .ttl{text-align:center;font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .iconbtn{width:40px;height:40px;border:0;background:transparent;border-radius:10px;display:grid;place-items:center;color:var(--accent)}
 .iconbtn:hover{background:var(--accent-soft)}
@@ -544,7 +551,7 @@ pre.code code,.qsql code,.code.tk code,.points .a code.nb code{color:inherit!imp
   <div class="lbtns"><button class="iconbtn" id="back" type="button" aria-label="戻る"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
   <button class="iconbtn" id="bell" type="button" aria-label="お知らせ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span class="badge" id="badge" hidden></span></button></div>
   <div class="ttl" id="ttl">DB4 試験ドリル</div>
-  <div class="rbtns"><button class="iconbtn" id="snd" type="button" aria-label="効果音" aria-pressed="true"></button>
+  <div class="rbtns"><button class="iconbtn" id="set" type="button" aria-label="設定"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   <button class="iconbtn" id="help" type="button" aria-label="使い方"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.6 9.2a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6"/><path d="M12 17h.01"/></svg></button></div>
 </div></header>
 <main><div class="wrap" id="app"></div></main>
@@ -1181,7 +1188,7 @@ R(19,10,`問9のメソッドは、どんな情報をもとに UpdateCommand を�
   公開ページ（github.io）では version.json を見て、新しい版があれば
   問題を解いていないタイミングでローディング画面を出して自動で読み直す。
   版を上げるときは APP_VER と version.json を同じ値にする。 */
-const APP_VER='2026-12-13.4';
+const APP_VER='2026-12-13.5';
 let UPD=null;
 const SAFE_VIEWS=['home','lessons','lesson','gram','test','record','setup'];
 const isPages=/\.github\.io$/.test(location.hostname);
@@ -1208,6 +1215,7 @@ setInterval(checkUpdate,5*60*1000);
 
 /* ===== お知らせ（アップデート内容）。新しいものを上に足す ===== */
 const NEWS=[
+ {v:'2026-12-13.5',d:'12月13日',t:'設定ボタンができました',items:['右上の歯車ボタンで設定を開けます','効果音のオン・オフ、音の大きさ（小・ふつう・大）を選べます','画面の色を「自動・ライト・ダーク」から選べます','ノートの赤シートを最初からオンにするか、動き（アニメーション・紙吹雪）をへらすかも選べます']},
  {v:'2026-12-13.4',d:'12月13日',t:'効果音を増やしました',items:['問題を始めるとき・タブを切りかえるとき・お知らせが出るときに音が鳴ります','3問・5問・10問連続で正解すると、お祝いの音が鳴ります','「わからない」を押したときは、やさしい音になりました','問題の半分まで来たとき、最後の問題のあと（結果発表の前）にも音があります','右上のスピーカーで、音のオン・オフを切りかえられます']},
  {v:'2026-12-13.3',d:'12月13日',t:'色を色相環にもとづいて作り直しました',items:['藍紫を主役に、青・青緑とつながる類似色の配色にしました。目立たせたい所だけ金色を使っています','正解の緑・不正解の赤も、全体の明るさにそろえました','すべての文字が読みやすい濃さ（コントラスト）になるようにしました']},
  {v:'2026-12-13.2',d:'12月13日',t:'授業回を「ノート → カルテ」の2ステップにしました',items:['わかりにくかった「チェック問題」（ノートの要点の4択）をなくしました','ノートを読み終わったら、そのままカルテに進めます']},
@@ -1375,7 +1383,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 function tone(f,t0,d,type,v,f2){const c=ac();if(!c)return;
   const play=()=>{const t=c.currentTime+t0,o=c.createOscillator(),g=c.createGain();
     o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
-    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v||.12,t+.012);g.gain.exponentialRampToValueAtTime(0.0001,t+d);
+    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime((v||.12)*([.45,1,1.7][S.vol==null?1:S.vol]||1),t+.012);g.gain.exponentialRampToValueAtTime(0.0001,t+d);
     o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.03)};
   /* 止まっているときは捨てずに、動き出してから鳴らす */
   if(c.state==='running')play();else{try{c.resume().then(()=>{if(c.state==='running')play()}).catch(()=>{})}catch(e){}}
@@ -1409,13 +1417,31 @@ const SND={
 };
 function sfx(k,a){if(!S.snd)return;try{SND[k](a)}catch(e){}}
 /* ボタン類を押したときの軽い音（答え合わせ・正誤など専用の音があるものは除く） */
-document.addEventListener('click',e=>{const b=e.target.closest('button,summary');if(!b||b.disabled||b.closest('[data-nosnd]')||b.matches('.opt,#chk,#next,#snd,#skip,#ov'))return;
+document.addEventListener('click',e=>{const b=e.target.closest('button,summary');if(!b||b.disabled||b.closest('[data-nosnd]')||b.matches('.opt,#chk,#next,#skip,#ov'))return;
   if(b.matches('[data-tab]'))sfx('tab');else if(b.matches('summary'))sfx(b.parentElement.open?'close':'open');else sfx('tap')},true);
-function sndIcon(){const b=document.getElementById('snd');if(!b)return;b.setAttribute('aria-pressed',S.snd?'true':'false');b.setAttribute('aria-label',S.snd?'効果音：オン':'効果音：オフ');
-  b.innerHTML=S.snd?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>'
-  :'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></svg>'}
-document.getElementById('snd').onclick=()=>{S.snd=S.snd?0:1;save();sndIcon();sfx('on')};
-sndIcon();
+/* ===== 設定（右上の歯車） ===== */
+function applyLook(){const r=document.documentElement;if(S.theme)r.setAttribute('data-theme',S.theme);else r.removeAttribute('data-theme');r.classList.toggle('calm',!!S.calm)}
+applyLook();
+function showSettings(){
+  const seg=(id,val,opts)=>`<div class="seg" role="group">${opts.map(([v,t])=>`<button type="button" class="chip" data-nosnd data-k="${id}" data-v="${v}" aria-pressed="${String(val)===String(v)}">${t}</button>`).join('')}</div>`;
+  const vol=S.vol==null?1:S.vol,focus=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.k+'|'+document.activeElement.dataset.v:'';
+  modal(`<h2>設定</h2><div class="setlist">
+    <div class="setrow"><b>効果音</b>${seg('snd',S.snd?1:0,[[1,'オン'],[0,'オフ']])}</div>
+    <div class="setrow"><b>音の大きさ</b>${seg('vol',vol,[[0,'小'],[1,'ふつう'],[2,'大']])}</div>
+    <div class="setrow"><b>画面の色</b>${seg('theme',S.theme||'',[['','自動'],['light','ライト'],['dark','ダーク']])}<p class="small muted">「自動」は iPhone の設定（ライト／ダーク）に合わせます。</p></div>
+    <div class="setrow"><b>ノートの赤シート</b>${seg('red',S.red?1:0,[[1,'最初からオン'],[0,'最初はオフ']])}</div>
+    <div class="setrow"><b>動き（アニメーション・紙吹雪）</b>${seg('calm',S.calm?1:0,[[0,'あり'],[1,'へらす']])}</div>
+    <p class="small muted">版 ${APP_VER}</p>
+  </div><div class="row end"><button class="btn primary" id="sclose">とじる</button></div>`,()=>{
+    document.getElementById('sclose').onclick=closeModal;
+    document.querySelectorAll('.seg .chip').forEach(b=>b.onclick=()=>{const k=b.dataset.k,v=b.dataset.v;
+      if(k==='theme')S.theme=v||'';else S[k]=+v;save();applyLook();
+      if(k==='snd'&&S.snd)acWake();
+      sfx(k==='snd'||k==='vol'?'on':'tap');showSettings();
+      const f=document.querySelector(`.seg .chip[data-k="${k}"][data-v="${v}"]`);if(f)f.focus()});
+  });
+}
+document.getElementById('set').onclick=showSettings;
 
 /* ===== 採点 ===== */
 function normW(s){
@@ -2104,7 +2130,7 @@ function renderRecord(){
 /* ===== たのしい演出：XP・レベル・コンボ・連続学習日数・バッジ・紙吹雪 =====
   文字の読みやすさを優先し、動きは短く、文字の上には重ねない。
   「視差効果を減らす」設定のときは動きを出さない。 */
-const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const RM=()=>!!S.calm||matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmtD=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const today=()=>fmtD(new Date());
 if(!S.days)S.days=[];if(!S.badges)S.badges={};if(!S.maxCombo)S.maxCombo=0;

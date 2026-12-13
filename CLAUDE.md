@@ -35,6 +35,6 @@
 5. 1分ほどで公開ページに出る。`https://mess190317-source.github.io/-/version.json` が新しい値になったか確かめる。
 
 ## ほかにあるもの
-- Claude（claude.ai）にも同じアプリの公開リンクがある：https://claude.ai/artifact/AXXnxKub75cNFL25fgmMod 。このリポジトリを直しても自動では変わらない（パソコンの Claude Code から更新している）。
+- Claude（claude.ai）にも同じアプリの公開リンクがある（https://claude.ai/artifact/AXXnxKub75cNFL25fgmMod）が、**もう更新しない**。ユーザーは GitHub Pages（github.io）だけで使う（2026-12-13 にユーザーが決めた）。
 - ランキング（「記録」タブ）は github.io のときだけ動く。Firebase の `ranking` コレクションを DB3 と共用していて、DB4 を始めた 2026-12-13 より前の記録は表示しない（`DB4_START`）。
 - 新しい科目のアプリを最初から作るときは、パソコンの Claude Code で作る（先生の資料を読む・Codex に見た目を頼むのはパソコン側の作業）。

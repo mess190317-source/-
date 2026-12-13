@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>DB4 試験ドリル</title>
-<meta name="description" content="データベース技術4（C#・ODP.NET・Oracle）の試験対策アプリ。授業ごとの3ステップ学習、カルテ180問、用語辞典、模擬テスト50問。">
+<meta name="description" content="データベース技術4（C#・ODP.NET・Oracle）の試験対策アプリ。授業ごとの2ステップ学習、カルテ180問、用語辞典、模擬テスト50問。">
 <meta name="theme-color" content="#5647C8">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DB4 試験ドリル">
 <meta property="og:title" content="DB4 試験ドリル">
-<meta property="og:description" content="授業ごとに進めるだけの試験対策アプリ。3ステップ学習・用語辞典・模擬テスト50問。">
+<meta property="og:description" content="授業ごとに進めるだけの試験対策アプリ。2ステップ学習・用語辞典・模擬テスト50問。">
 <meta property="og:url" content="https://mess190317-source.github.io/-/">
-<meta property="og:image" content="https://mess190317-source.github.io/-/og.png?v=3">
+<meta property="og:image" content="https://mess190317-source.github.io/-/og.png?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="DB4 試験ドリル">
 <meta name="twitter:description" content="授業ごとに進めるだけの試験対策アプリ。">
-<meta name="twitter:image" content="https://mess190317-source.github.io/-/og.png?v=3">
+<meta name="twitter:image" content="https://mess190317-source.github.io/-/og.png?v=4">
 <link rel="icon" type="image/png" href="icon-512.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="DB4ドリル">
@@ -514,7 +514,7 @@ const CATS=[
 ];
 const LT={2:'ソリューション、プロジェクトとフォーム',3:'データベースへの接続',4:'コントロールへのバインド',5:'レコードの移動',6:'Dockプロパティとパネルの利用',7:'DataViewオブジェクト',8:'データベースへの接続とデータの表示',9:'RowFilterプロパティの設定',10:'選択項目の変更イベントとエラー源の特定',11:'検索のSELECT文',12:'コマンドオブジェクトとレコードの追加',13:'主キーと順序オブジェクト',14:'画像登録とファイルダイアログ',15:'SELECT文の実行',16:'画像データのDBへの登録',17:'データベースオブジェクトの作成(復習)',18:'DBからのデータの取得と、画像の表示',19:'データの変更'};
 const L2C={};CATS.forEach(c=>c.ls.forEach(l=>L2C[l]=c.id));
-const KINDS={p:'シート内容チェック',r:'カルテ',s:'授業シート問題',k:'コードの単語',d:'記述'};
+const KINDS={r:'カルテ',s:'授業シート問題',k:'コードの単語',d:'記述'};
 const CIRC='①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮';
 
 /* ===== 復習ノート（授業シートのキーポイント） ===== */
@@ -1125,7 +1125,7 @@ R(19,10,`問9のメソッドは、どんな情報をもとに UpdateCommand を�
   公開ページ（github.io）では version.json を見て、新しい版があれば
   問題を解いていないタイミングでローディング画面を出して自動で読み直す。
   版を上げるときは APP_VER と version.json を同じ値にする。 */
-const APP_VER='2026-12-13.1';
+const APP_VER='2026-12-13.2';
 let UPD=null;
 const SAFE_VIEWS=['home','lessons','lesson','gram','test','record','setup'];
 const isPages=/\.github\.io$/.test(location.hostname);
@@ -1152,6 +1152,7 @@ setInterval(checkUpdate,5*60*1000);
 
 /* ===== お知らせ（アップデート内容）。新しいものを上に足す ===== */
 const NEWS=[
+ {v:'2026-12-13.2',d:'12月13日',t:'授業回を「ノート → カルテ」の2ステップにしました',items:['わかりにくかった「チェック問題」（ノートの要点の4択）をなくしました','ノートを読み終わったら、そのままカルテに進めます']},
  {v:'2026-12-13.1',d:'12月13日',t:'データベース技術4（DB4）用になりました',items:['12月15日(火) 11:00〜の履修判定に合わせて、中身をデータベース技術4に入れかえました（DB3の問題はなくなりました）','第2回〜第19回の授業シートのキーポイントを全部ノートに入れました','カルテ180問を全部、選択式で解けます（第2回問9は F5、第4回問1は「データテーブルとコントロールをバインドする」が正解です）','C#のコードとSQLを書く問題、コードの穴埋め、用語辞典（Fill・RowFilter・ExecuteNonQuery など）もあります','模擬テストは本番と同じ分野別の問題数（50問、記述5問・単語3問）です']}
 ];
 /* 版番号は「2026-11-05.10」のような形。文字のまま比べると .10 が .9 より小さくなるので、数字として比べる */
@@ -1411,11 +1412,6 @@ const app=document.getElementById('app');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const br=s=>esc(s).replace(/\n/g,'<br>');
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-/* 授業シートの全キーポイントを「内容チェック」問題に（まちがいの選択肢は同じ回の別のポイント） */
-Object.keys(NOTES).forEach(k=>{const l=+k,pts=NOTES[l];pts.forEach((p,i)=>add({l,k:'p',t:'c',src:CIRC[i]||String(i+1),pi:i,n:1,
-  q:`${l>90?`基礎${l-90}`:`第${l}回`}「${LT[l]}」\n【${p[0]}】の内容として正しいものはどれですか？`,
-  o:[p[1],...shuffle(pts.filter((_,j)=>j!==i)).slice(0,3).map(x=>x[1])],
-  e:`授業シートのキーポイントです。ノートで前後のポイントも確認しよう。`}))});
 /* ノートの要点問題も、項目名を直したものは前と同じIDにする（記録を引き継ぐため） */
 QS.forEach(q=>{if(q.k==='p'&&IDFIX[q.id])q.id=IDFIX[q.id]});
 const srcLabel=q=>q.k==='g'?'用語辞典':q.k==='r'?`第${q.l}回 カルテ 問${q.src}`:q.c===0?`基礎${q.l-90}「${LT[q.l]}」`:q.src==='T'?`第${q.l}回 テキスト`:q.src==='K'?`第${q.l}回 カルテ（応用）`:(q.k==='s'||q.k==='p')?`第${q.l}回 授業シート ${q.src}`:`第${q.l}回の内容`;
@@ -1574,10 +1570,9 @@ const ORDERS=[
 ];
 
 
-/* ===== 授業回の3ステップ ===== */
+/* ===== 授業回の2ステップ ===== */
 const STEPS=[
   {id:'note',name:'ノートで覚える',desc:'授業シートの要点を赤シートでかくして暗記します。'},
-  {id:'check',name:'チェック問題',desc:'ノートの要点が覚えられたか、4択でたしかめます。'},
   {id:'karte',name:'カルテ',desc:'授業のカルテを問1から順番に解きます。'}
 ];
 function stepQs(l,id){
@@ -1606,7 +1601,7 @@ function startStep(l,id){
 }
 
 /* ===== 画面の切りかえ（ブラウザの「戻る」にも対応） ===== */
-let GI=0,view='home',Z=null,CUR=S.note in NOTES?S.note:2,SET={kinds:['p','r','s','k','d'],cats:[1,2,3,4,5,6,7],count:10,weak:false};
+let GI=0,view='home',Z=null,CUR=S.note in NOTES?S.note:2,SET={kinds:['r','s','k','d'],cats:[1,2,3,4,5,6,7],count:10,weak:false};
 const TAB={gram:'gram',home:'home',lessons:'lessons',lesson:'lessons',note:'lessons',guide:'lessons',test:'test',setup:'test',record:'record',quiz:'',result:''};
 function go(v,o={}){
   if(o.l!=null){CUR=o.l;S.note=o.l;save()}
@@ -1647,7 +1642,7 @@ function modal(html,bind){const m=document.getElementById('modal');m.innerHTML=`
 function closeModal(){const m=document.getElementById('modal');if(m)m.innerHTML='';if(typeof UPD!=='undefined'&&UPD)setTimeout(tryUpdate,300)}
 const INTRO=[
   {t:'ようこそ！',b:`<p>DB4（データベース技術4）の試験勉強アプリです。履修判定は<b>12月15日(火) 11:00〜</b>（全50問：選択42・単語の記述3・コードとSQLの記述5）。</p><p>授業の回ごとに<b>決まった順番で進めるだけ</b>でOK。次に何をやればいいかは、ホームの<b>「つぎにやること」</b>がいつも教えてくれます。</p>`},
-  {t:'1回分は3ステップ',b:`<ol class="ilist">${STEPS.map(s=>`<li><b>${s.name}</b><span>${s.desc}</span></li>`).join('')}</ol><p class="small muted">1つ終わると、次のステップに進むボタンが出ます。</p>`},
+  {t:'1回分は2ステップ',b:`<ol class="ilist">${STEPS.map(s=>`<li><b>${s.name}</b><span>${s.desc}</span></li>`).join('')}</ol><p class="small muted">1つ終わると、次のステップに進むボタンが出ます。</p>`},
   {t:'問題の答え方',b:`<ul class="ilist"><li><b>ふつうの選択問題</b><span>選んだ瞬間に答え合わせされます</span></li><li><b>「2つ選びなさい」など</b><span>全部選んでから、画面下の「答え合わせ」</span></li><li><b>書く問題</b><span>入力して「答え合わせ」。わからなければ「わからない」で答えが見られます</span></li></ul><p class="small muted">答え合わせのあとは、画面下の「次へ」で進みます。左上の × でいつでもやめられます。</p>`},
   {t:'テスト前は「テスト」タブ',b:`<p>本番と同じ配分の<b>模擬テスト50問</b>や、間違えた問題だけの<b>苦手復習</b>ができます。</p><p>Fill・RowFilter・ExecuteNonQuery などの使い方は、<b>「用語」タブ</b>の辞典でいつでも調べられます。</p><p class="small muted">記録はこの端末のブラウザに保存されます（別の端末には引き継がれません）。使い方は右上の <b>?</b>、効果音のオン/オフは右上のスピーカーで切りかえられます。</p>`}
 ];
@@ -1717,7 +1712,7 @@ function renderHome(){
 
 /* ===== 授業の一覧 ===== */
 function renderLessons(){
-  app.innerHTML=`<p class="muted small">回をえらぶと、その回の3ステップが出ます。緑の点が終わったステップです。</p>`+
+  app.innerHTML=`<p class="muted small">回をえらぶと、その回の2ステップが出ます。緑の点が終わったステップです。</p>`+
   CATS.map(c=>`<p class="sec-t">${c.id?c.name:'基礎編（DB1・2）：データベースが初めての人はここから'}</p><section class="list">${c.ls.map(l=>{const p=lessonProg(l),done=!p.next;
     return `<button class="nrow" data-l="${l}"><span class="ic ${done?'done':''}">${done?'✓':(l>90?'基'+(l-90):l)}</span><span class="tx"><b>${LT[l]}</b><span class="meta">${lname(l)} ${dotsOf(l)} ${p.d}/${p.n}</span></span>${chev}</button>`}).join('')}</section>`).join('');
   app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>go('lesson',{l:+b.dataset.l}));
@@ -1756,13 +1751,13 @@ function renderNote(){
       <span class="no">${CIRC[i]||i+1}</span>
       <div class="qa"><span class="q">${esc(p[0])}</span><div class="a hide" data-a="${i}">${fmtA(p[1])}</div></div></li>`).join('')}</ol>
   </section>
-  <div class="actbar"><div class="wrap"><button class="btn primary grow" id="fin">読み終わった → チェック問題へ ›</button></div></div>`;
+  <div class="actbar"><div class="wrap"><button class="btn primary grow" id="fin">読み終わった → カルテへ ›</button></div></div>`;
   const sheet=document.getElementById('sheet'),hint=document.getElementById('rhint');
   const setHint=()=>hint.textContent=S.red?'赤い帯をタップすると答えが見えます。覚えたら左の□にチェック。':'赤シートをオンにすると答えをかくせます。';setHint();
   document.getElementById('red').onchange=e=>{sfx('tap');S.red=e.target.checked;save();sheet.classList.toggle('red',S.red);setHint()};
   app.querySelectorAll('[data-a]').forEach(a=>a.onclick=()=>{sfx(a.classList.contains('hide')?'open':'close');a.classList.toggle('hide')});
   app.querySelectorAll('.points input').forEach(cb=>cb.onchange=()=>{sfx(cb.checked?'check':'uncheck');const m=S.m[l]||(S.m[l]={});m[cb.dataset.i]=cb.checked;save();cb.closest('li').classList.toggle('done',cb.checked);document.getElementById('cnt').textContent=cnt()});
-  document.getElementById('fin').onclick=()=>{S.nr[l]=1;save();startStep(l,'check')};
+  document.getElementById('fin').onclick=()=>{S.nr[l]=1;save();startStep(l,'karte')};
 }
 /* ===== 解説スライド（基礎編のステップ1） ===== */
 const cell=v=>v===null?'<span class="nul">NULL</span>':esc(v);
@@ -1998,7 +1993,7 @@ function renderSetup(){
   app.innerHTML=`
   <section class="card" style="display:flex;flex-direction:column;gap:20px">
     <fieldset><legend class="label">① 形式（いくつでも）</legend><div class="row">${Object.entries(KINDS).map(([k,n])=>`<button class="chip" data-k="${k}" aria-pressed="${SET.kinds.includes(k)}">${n}（${QS.filter(q=>q.k===k).length}）</button>`).join('')}</div>
-      <ul class="klist"><li><b>シート内容チェック</b>ノートの要点の4択</li><li><b>カルテ</b>授業のカルテ</li><li><b>授業シート問題</b>選択・単語を書く</li><li><b>コードの単語</b>コード・SQLの穴埋め</li><li><b>記述</b>コード・SQLを書く</li></ul></fieldset>
+      <ul class="klist"><li><b>カルテ</b>授業のカルテ</li><li><b>授業シート問題</b>選択・単語を書く</li><li><b>コードの単語</b>コード・SQLの穴埋め</li><li><b>記述</b>コード・SQLを書く</li></ul></fieldset>
     <fieldset><legend class="label">② 分野（いくつでも）</legend><div class="row">${CATS.map(c=>`<button class="chip" data-c="${c.id}" aria-pressed="${SET.cats.includes(c.id)}">${c.name}</button>`).join('')}</div>
       <div class="row"><button class="mini" id="allc">すべて</button><button class="mini" id="nonec">試験範囲だけ</button></div></fieldset>
     <fieldset><legend class="label">③ 問題数</legend><div class="row">${[10,20,30,0].map(n=>`<button class="chip" data-n="${n}" aria-pressed="${SET.count===n}">${n?n+'問':'全部'}</button>`).join('')}</div></fieldset>

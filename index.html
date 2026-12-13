@@ -83,32 +83,69 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var
 .seg{display:flex;flex-wrap:wrap;gap:8px}
 .seg .chip{min-height:44px;font-size:14px;padding:8px 16px}
 :root.calm *,:root.calm *::before,:root.calm *::after{animation:none!important;transition:none!important}
-/* ゲーム（タイムアタック） */
+/* ゲーム（DB4 クエスト）。バトル画面はライト・ダークどちらでも夜のダンジョン（白い文字） */
 body[data-view="game"] .tabs{display:none}
-.ghero{background:linear-gradient(135deg,var(--hero-start),var(--hero-mid) 55%,var(--hero-end));color:var(--hero-ink);border-radius:var(--radius-card);padding:24px 20px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
-.ghero h2{font-size:28px;line-height:1.15;margin:0}
-.ghero p{margin:0;color:var(--hero-muted)}
-.ghero .gbest{display:flex;gap:10px;flex-wrap:wrap}
-.ghero .gbest span{background:var(--hero-pill);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700}
-.ghero .btn.primary{background:var(--hero-button);color:var(--hero-button-ink);border:0;font-size:18px;min-height:56px}
+.qtitle{background:radial-gradient(ellipse at 50% 120%,var(--hero-mid),var(--hero-start) 70%);color:#fff;border-radius:var(--radius-card);padding:22px 20px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow);text-align:center;align-items:center}
+.qtitle h2{font-size:32px;line-height:1.1;margin:0;letter-spacing:.04em}
+.qtitle p{margin:0;color:#fff}
+.qt-mons{display:flex;justify-content:center;align-items:flex-end;gap:4px}
+.qt-mons svg{width:84px;height:84px}.qt-mons svg:nth-child(2){width:116px;height:116px}
+.qt-mons.small svg{width:96px;height:96px}
+.gbest{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.gbest span{background:hsla(0,0%,100%,.16);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700}
+.qtitle .btn.primary{background:var(--gold);color:hsl(252 40% 13%);border:0;font-size:18px;min-height:56px;width:100%}
 .grules{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px;font-size:14px}
-.ghud{position:sticky;top:calc(env(safe-area-inset-top,0px) + 52px);z-index:3;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:8px 0;display:flex;flex-direction:column;gap:6px}
-.ghud .gr{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.glife{font-size:20px;letter-spacing:2px;color:var(--ng);white-space:nowrap}
-.glife .off{color:var(--line)}
-.gscore{font-family:var(--f-code);font-weight:700;font-size:22px;color:var(--ink)}
-.gtime{font-family:var(--f-code);font-weight:700;font-size:16px;color:var(--sub);min-width:3.2em;text-align:right}
-.gtime.low{color:var(--ng)}
-.gbar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
-.gbar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--sub-teal));border-radius:99px}
-.gbar.low i{background:var(--ng)}
-.gq{display:flex;flex-direction:column;gap:12px;position:relative}
+.qscene{position:relative;border-radius:var(--radius-card);overflow:hidden;color:#fff;background:radial-gradient(ellipse at 50% 78%,hsl(252 38% 30%),hsl(252 46% 11%) 72%);padding:12px 14px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--shadow)}
+.qscene.boss{background:radial-gradient(ellipse at 50% 78%,hsl(8 45% 28%),hsl(252 46% 9%) 72%)}
+.qscene::after{content:"";position:absolute;inset:0;background:hsl(8 90% 55%);opacity:0;pointer-events:none}
+.qscene.hurt{animation:shake .38s ease}.qscene.hurt::after{animation:qflash .45s ease}
+@keyframes qflash{0%{opacity:.45}100%{opacity:0}}
+.qs-top{display:flex;align-items:center;gap:8px}
+.qs-floor{background:var(--gold);color:hsl(252 40% 13%);font-weight:700;border-radius:999px;padding:1px 10px;font-size:13px;white-space:nowrap}
+.qs-name{font-weight:700;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qs-mhp,.qs-hp,.qs-tm{height:9px;border-radius:99px;background:hsla(0,0%,100%,.16);overflow:hidden}
+.qs-mhp i,.qs-hp i,.qs-tm i{display:block;height:100%;border-radius:99px;transition:width .35s ease}
+.qs-mhp i{background:hsl(8 85% 62%)}
+.qs-hp i{background:hsl(142 60% 55%)}
+.qs-tm{height:6px}.qs-tm i{background:hsl(192 70% 62%);transition:width .1s linear}.qs-tm i.low{background:hsl(42 95% 60%)}
+.qs-stage{position:relative;height:150px;display:grid;place-items:center}
+.qmon{width:136px;height:136px;animation:qidle 2.4s ease-in-out infinite}
+.qscene.boss .qmon{width:156px;height:156px}
+.qmon svg{width:100%;height:100%;overflow:visible}
+@keyframes qidle{50%{transform:translateY(-6px)}}
+.qmon.hit{animation:qhit .4s ease}
+@keyframes qhit{0%,100%{transform:none;filter:none}20%{transform:translateX(10px);filter:brightness(2.2)}45%{transform:translateX(-8px)}70%{transform:translateX(4px)}}
+.qmon.atk{animation:qatk .45s ease}
+@keyframes qatk{40%{transform:scale(1.25) translateY(14px)}}
+.qmon.die{animation:qdie .9s ease forwards}
+@keyframes qdie{0%{filter:brightness(2.5)}100%{transform:translateY(20px) scale(.6);opacity:0;filter:brightness(3) blur(2px)}}
+#qfx{position:absolute;inset:0;pointer-events:none}
+.qslash{position:absolute;left:50%;top:50%;width:150px;height:150px;transform:translate(-50%,-50%)}
+.qslash svg{width:100%;height:100%}.qslash path{stroke:#fff;stroke-width:6;stroke-linecap:round;fill:none;stroke-dasharray:120;stroke-dashoffset:120;animation:qcut .3s ease-out forwards}
+.qslash path+path{animation-delay:.08s}.qslash.crit path{stroke:hsl(42 100% 65%);stroke-width:9}
+@keyframes qcut{to{stroke-dashoffset:0;opacity:.2}}
+.qdmg{position:absolute;left:50%;top:38%;transform:translateX(-50%);font-family:var(--f-code);font-weight:700;font-size:34px;color:#fff;text-shadow:0 2px 0 hsl(252 46% 11%),0 0 12px hsla(42,100%,60%,.8);display:flex;flex-direction:column;align-items:center;white-space:nowrap;animation:qpop 1s ease-out forwards}
+.qdmg small{font-size:15px;color:hsl(42 100% 70%)}
+.qdmg.me{top:auto;bottom:6px;color:hsl(8 100% 80%);text-shadow:0 2px 0 hsl(252 46% 11%)}
+.qdmg.win{font-size:24px;color:hsl(42 100% 70%);animation-duration:1.4s}.qdmg.win small{color:#fff}
+@keyframes qpop{0%{transform:translate(-50%,10px) scale(.6);opacity:0}20%{transform:translate(-50%,0) scale(1.15);opacity:1}70%{opacity:1}100%{transform:translate(-50%,-22px);opacity:0}}
+.qs-intro{position:absolute;inset:auto 0 40%;text-align:center;font-weight:700;font-size:26px;color:hsl(42 100% 70%);text-shadow:0 2px 8px #000;animation:qintro 1.4s ease forwards;pointer-events:none}
+@keyframes qintro{0%{opacity:0;transform:scale(1.6)}20%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0}}
+.qs-me{display:flex;flex-direction:column;gap:5px}
+.qs-row{display:flex;align-items:center;gap:8px;font-size:14px}.qs-row .num{color:#fff}
+.qs-row .combo{margin-left:auto}
+.gq{display:flex;flex-direction:column;gap:12px}
 .gq .opt[disabled]{opacity:1}
-.gpop{position:absolute;right:8px;top:-6px;font-family:var(--f-code);font-weight:700;font-size:22px;color:var(--ok);pointer-events:none;animation:gpop .7s ease-out forwards}
-@keyframes gpop{from{transform:translateY(8px);opacity:0}25%{opacity:1}to{transform:translateY(-18px);opacity:0}}
-.gcount{display:grid;place-items:center;min-height:50vh;font-family:var(--f-code);font-weight:700;font-size:88px;color:var(--accent)}
-.gcount.go{font-size:52px;color:var(--gold)}
-.gcount span{animation:pop .45s ease}
+.qmiss{background:var(--ng-soft);border:1px solid var(--ng);border-radius:12px;padding:10px 12px;font-size:14px}
+.qmiss b{color:var(--ng)}.qmiss p{margin:6px 0 0}
+#qafter{display:flex;flex-direction:column;gap:10px}#qafter:empty{display:none}
+.qs-clear{display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px 0}
+.qs-clear span{font-size:26px;font-weight:700;color:hsl(42 100% 70%)}.qs-clear small{font-size:14px;color:#fff}
+.qrw{display:flex;flex-direction:column;gap:10px}
+.qrw-b{display:flex;align-items:center;gap:14px;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:14px 16px;min-height:64px;box-shadow:var(--shadow)}
+.qrw-b:hover,.qrw-b:focus-visible{border-color:var(--accent)}
+.qrw-b .ri{font-size:30px;line-height:1}
+.qrw-b .tx{display:flex;flex-direction:column}.qrw-b b{font-size:16px}.qrw-b .tx span{font-size:14px;color:var(--sub)}
 .gend{text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
 .gend .big{font-family:var(--f-code);font-weight:700;font-size:56px;line-height:1.1;color:var(--ink)}
 .gnew{background:var(--gold-soft);color:var(--gold-ink);border:1px solid var(--badge-border);border-radius:999px;padding:4px 14px;font-weight:700;font-size:15px}
@@ -119,6 +156,7 @@ body[data-view="game"] .tabs{display:none}
 .gmiss{display:flex;flex-direction:column;gap:10px;margin:8px 0 0;padding:0;list-style:none}
 .gmiss li{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:14px}
 .gmiss .a{color:var(--ok);font-weight:700}
+@media (prefers-reduced-motion:reduce){.qmon,.qmon.hit,.qmon.atk,.qscene.hurt{animation:none}}
 .ttl{text-align:center;font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .iconbtn{width:40px;height:40px;border:0;background:transparent;border-radius:10px;display:grid;place-items:center;color:var(--accent)}
 .iconbtn:hover{background:var(--accent-soft)}
@@ -1224,7 +1262,7 @@ R(19,10,`問9のメソッドは、どんな情報をもとに UpdateCommand を�
   公開ページ（github.io）では version.json を見て、新しい版があれば
   問題を解いていないタイミングでローディング画面を出して自動で読み直す。
   版を上げるときは APP_VER と version.json を同じ値にする。 */
-const APP_VER='2026-12-13.6';
+const APP_VER='2026-12-13.7';
 let UPD=null;
 const SAFE_VIEWS=['home','lessons','lesson','gram','test','record','setup'];
 const isPages=/\.github\.io$/.test(location.hostname);
@@ -1251,7 +1289,7 @@ setInterval(checkUpdate,5*60*1000);
 
 /* ===== お知らせ（アップデート内容）。新しいものを上に足す ===== */
 const NEWS=[
- {v:'2026-12-13.6',d:'12月13日',t:'ゲームモード「60秒タイムアタック」ができました',items:['ホームか「テスト」タブの「ゲーム」から遊べます','60秒で選択問題をどんどん解きます。正解すると+2秒、まちがえるとライフ（♥）が1つへります','連続で正解すると点がふえます。ベスト記録をこえよう','出題する分野をえらべます。まちがえた問題は最後に答えといっしょに見られます']},
+ {v:'2026-12-13.7',d:'12月13日',t:'ゲーム「DB4 クエスト」ができました',items:['問題に正解するとモンスターに攻撃、まちがえると攻撃されるダンジョンRPGです（ホームか「テスト」タブから）','連続で正解すると強くなり、会心の一撃も出ます','5階ごとにボスが出ます。たおすたびに剣・盾・薬などのパワーアップを1つえらべます','まちがえたときは答えと解説が出るので、遊びながら覚えられます','前のゲーム（60秒タイムアタック）はなくなりました']},
  {v:'2026-12-13.5',d:'12月13日',t:'設定ボタンができました',items:['右上の歯車ボタンで設定を開けます','効果音のオン・オフ、音の大きさ（小・ふつう・大）を選べます','画面の色を「自動・ライト・ダーク」から選べます','ノートの赤シートを最初からオンにするか、動き（アニメーション・紙吹雪）をへらすかも選べます']},
  {v:'2026-12-13.4',d:'12月13日',t:'効果音を増やしました',items:['問題を始めるとき・タブを切りかえるとき・お知らせが出るときに音が鳴ります','3問・5問・10問連続で正解すると、お祝いの音が鳴ります','「わからない」を押したときは、やさしい音になりました','問題の半分まで来たとき、最後の問題のあと（結果発表の前）にも音があります','右上のスピーカーで、音のオン・オフを切りかえられます']},
  {v:'2026-12-13.3',d:'12月13日',t:'色を色相環にもとづいて作り直しました',items:['藍紫を主役に、青・青緑とつながる類似色の配色にしました。目立たせたい所だけ金色を使っています','正解の緑・不正解の赤も、全体の明るさにそろえました','すべての文字が読みやすい濃さ（コントラスト）になるようにしました']},
@@ -1455,7 +1493,13 @@ const SND={
   tick:()=>tone(880,0,.08,'square',.05),
   go:()=>{tone(1319,0,.12,'square',.06);tone(1760,.1,.3,'triangle',.1)},
   warn:()=>tone(1568,0,.05,'square',.035),
-  over:()=>[784,659,523,392].forEach((f,i)=>tone(f,i*.12,i===3?.5:.14,'triangle',.11))
+  over:()=>[784,659,523,392].forEach((f,i)=>tone(f,i*.12,i===3?.5:.14,'triangle',.11)),
+  hit:()=>{tone(320,0,.12,'sawtooth',.07,90);tone(1400,0,.05,'square',.04,500)},
+  crit:()=>{tone(260,0,.18,'sawtooth',.09,70);tone(1760,0,.08,'square',.05,600);tone(2093,.1,.25,'triangle',.08)},
+  hurt:()=>{tone(150,0,.25,'square',.08,60);tone(90,.05,.3,'sawtooth',.06,50)},
+  win:()=>[523,784,1047,1568].forEach((f,i)=>tone(f,i*.08,i===3?.4:.12,'square',.05)),
+  boss:()=>[196,185,175,165].forEach((f,i)=>tone(f,i*.22,.26,'sawtooth',.06)),
+  heal:()=>[784,988,1175,1568].forEach((f,i)=>tone(f,i*.07,.2,'sine',.08))
 };
 function sfx(k,a){if(!S.snd)return;try{SND[k](a)}catch(e){}}
 /* ボタン類を押したときの軽い音（答え合わせ・正誤など専用の音があるものは除く） */
@@ -1756,7 +1800,7 @@ document.getElementById('help').onclick=()=>showIntro(0);
 document.getElementById('bell').onclick=showNews;
 document.getElementById('back').onclick=()=>{
   if(view==='quiz')return confirmQuit();
-  if(view==='game'){if(G&&G.phase==='play')return gameQuit();if(G&&G.phase==='end'){G.phase='start';renderGame();window.scrollTo(0,0);return}return go('test')}
+  if(view==='game'){if(G&&(G.phase==='play'||G.phase==='reward'))return gameQuit();if(G&&G.phase==='end'){G.phase='start';renderGame();window.scrollTo(0,0);return}return go('test')}
   const p={lesson:'lessons',note:'lesson',guide:'lesson',setup:'test',result:Z&&Z.ctx?'lesson':'home'}[view];
   if(p)go(p);
 };
@@ -1836,7 +1880,7 @@ function renderHome(){
   <p class="sec-t">ほかにできること</p>
   <section class="list">
     <button class="nrow" id="h-weak" ${weakN?'':'disabled'}><span class="ic">${ICON.weak}</span><span class="tx"><b>苦手を復習${weakN?` ${weakN}問`:''}</b><span>${weakN?'最後に間違えた問題だけをもう一度':'間違えた問題があるとここに出ます'}</span></span>${chev}</button>
-    <button class="nrow" id="h-game"><span class="ic">${ICON.game}</span><span class="tx"><b>ゲーム：60秒タイムアタック</b><span>${S.game&&S.game.best?`ベスト ${S.game.best}点 ・ 記録をこえよう`:'時間内に何問とけるかな？'}</span></span>${chev}</button>
+    <button class="nrow" id="h-game"><span class="ic">${ICON.game}</span><span class="tx"><b>ゲーム：DB4 クエスト</b><span>${S.quest&&S.quest.best?`最高 ${S.quest.best}階 ・ もっと奥へ！`:'問題に答えてモンスターをたおすRPG'}</span></span>${chev}</button>
     <button class="nrow" id="h-mock"><span class="ic">${ICON.mock}</span><span class="tx"><b>模擬テスト 50問</b><span>本番と同じ分野の配分</span></span>${chev}</button>
     <button class="nrow" id="h-gram"><span class="ic">${ICON.code}</span><span class="tx"><b>用語辞典（Fill・RowFilter・SQL など）</b><span>単語の読み方・使い方と、コードを書く順番</span></span>${chev}</button>
     <button class="nrow" id="h-ls"><span class="ic">${ICON.list}</span><span class="tx"><b>授業の回をえらぶ</b><span>好きな回から始めたいとき</span></span>${chev}</button>
@@ -2072,7 +2116,7 @@ function renderTest(){
   app.innerHTML=`
   <p class="sec-t">あそんで覚える</p>
   <section class="list">
-    <button class="nrow" id="t-game"><span class="ic">${ICON.game}</span><span class="tx"><b>ゲーム：60秒タイムアタック</b><span>${S.game&&S.game.best?`ベスト ${S.game.best}点`:'選択問題を時間内にどんどん解こう'}</span></span>${chev}</button>
+    <button class="nrow" id="t-game"><span class="ic">${ICON.game}</span><span class="tx"><b>ゲーム：DB4 クエスト</b><span>${S.quest&&S.quest.best?`最高 ${S.quest.best}階 ・ もっと奥へ！`:'問題に答えてモンスターをたおすRPG'}</span></span>${chev}</button>
   </section>
   <p class="sec-t">本番の練習</p>
   <section class="list">
@@ -2177,35 +2221,58 @@ function renderRecord(){
   });
 }
 
-/* ===== ゲーム：60秒タイムアタック =====
-  選択問題（正解が1つのもの）を時間内にどんどん解く。ライフ3つ、正解で+2秒、連続正解でボーナス。
-  記録は S.game（best・plays）。答えた結果はふだんの記録（S.r）にも入る。 */
+/* ===== ゲーム：DB4 クエスト（ダンジョンRPG） =====
+  選択問題に正解するとモンスターに攻撃、まちがえる・時間切れだと攻撃される。
+  モンスターをたおすと次の階へ。5階ごとにボス。たおしたらパワーアップを1つえらぶ。
+  記録は S.quest（best＝最高到達階・plays・kills）。答えた結果はふだんの記録（S.r）にも入る。 */
 let G=null;
-const GAME_SEC=60,GAME_LIFE=3;
+const QHP=100,QTIME=20;
+const MONS=[
+ {n:'ヌル・スライム',h:200,f:'slime'},{n:'バグ・ビートル',h:130,f:'bug'},{n:'ロック・ゴースト',h:262,f:'ghost'},{n:'デッドロック・ゴーレム',h:30,f:'golem'},
+ {n:'ミス・スライム',h:330,f:'slime'},{n:'例外ビートル',h:20,f:'bug'},{n:'コミット忘れゴースト',h:170,f:'ghost'},{n:'インデックス・ゴーレム',h:100,f:'golem'}];
+const BOSSES=['テーブル・ドラゴン','トランザクション竜王','コミット大魔王','データベース魔神'];
+const SPR={
+ slime:h=>`<path d="M18 102C18 62 38 26 60 20c22 6 42 42 42 82z" fill="hsl(${h} 70% 56%)"/><path d="M32 62c4-16 14-28 24-32" stroke="hsla(0,0%,100%,.55)" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="46" cy="68" r="10" fill="#fff"/><circle cx="74" cy="68" r="10" fill="#fff"/><circle cx="48" cy="70" r="5" fill="#1a1530"/><circle cx="76" cy="70" r="5" fill="#1a1530"/><path d="M48 86q12 9 24 0" stroke="#1a1530" stroke-width="3.5" fill="none" stroke-linecap="round"/><text x="60" y="50" text-anchor="middle" font-size="11" font-family="monospace" font-weight="700" fill="hsla(0,0%,100%,.85)">null</text>`,
+ bug:h=>`<g stroke="hsl(${h} 45% 22%)" stroke-width="4.5" stroke-linecap="round" fill="none"><path d="M38 64 18 52M37 78 14 80M40 92 20 106M82 64l20-12M83 78l23 2M80 92l20 14M52 30 42 12M68 30l10-18"/></g><ellipse cx="60" cy="78" rx="29" ry="31" fill="hsl(${h} 68% 46%)"/><path d="M60 50v58" stroke="hsl(${h} 45% 22%)" stroke-width="3"/><circle cx="47" cy="74" r="5" fill="hsl(${h} 45% 25%)"/><circle cx="73" cy="88" r="6" fill="hsl(${h} 45% 25%)"/><circle cx="72" cy="66" r="3.5" fill="hsl(${h} 45% 25%)"/><circle cx="60" cy="40" r="17" fill="hsl(${h} 40% 28%)"/><circle cx="53" cy="38" r="4.5" fill="#ff5b5b"/><circle cx="67" cy="38" r="4.5" fill="#ff5b5b"/><path d="M54 48h12" stroke="#ffd3d3" stroke-width="2.5" stroke-linecap="round"/>`,
+ ghost:h=>`<path d="M26 104V56a34 34 0 0 1 68 0v48l-8.5-8-8.5 8-8.5-8-8.5 8-8.5-8-8.5 8-8.5-8z" fill="hsl(${h} 55% 86%)"/><ellipse cx="47" cy="56" rx="6" ry="9" fill="#1a1530"/><ellipse cx="73" cy="56" rx="6" ry="9" fill="#1a1530"/><ellipse cx="60" cy="76" rx="6" ry="7" fill="#1a1530"/><g fill="none" stroke="hsl(42 30% 60%)" stroke-width="3.5"><circle cx="20" cy="86" r="5"/><circle cx="30" cy="92" r="5"/><circle cx="100" cy="86" r="5"/><circle cx="90" cy="92" r="5"/></g><rect x="50" y="88" width="20" height="15" rx="3" fill="hsl(42 85% 55%)"/><path d="M54 88v-5a6 6 0 0 1 12 0v5" stroke="hsl(42 85% 55%)" stroke-width="3.5" fill="none"/><circle cx="60" cy="95" r="2.5" fill="#3a2a00"/>`,
+ golem:h=>`<rect x="14" y="58" width="18" height="36" rx="5" fill="hsl(${h} 20% 42%)"/><rect x="88" y="58" width="18" height="36" rx="5" fill="hsl(${h} 20% 42%)"/><rect x="30" y="50" width="60" height="56" rx="8" fill="hsl(${h} 22% 52%)"/><rect x="38" y="18" width="44" height="36" rx="7" fill="hsl(${h} 22% 60%)"/><rect x="46" y="30" width="10" height="7" rx="2" fill="hsl(42 95% 62%)"/><rect x="64" y="30" width="10" height="7" rx="2" fill="hsl(42 95% 62%)"/><path d="M48 46h24M44 64l10 12-6 12M78 60l-8 14 10 10" stroke="hsl(${h} 25% 30%)" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="36" y="104" width="18" height="8" rx="3" fill="hsl(${h} 20% 40%)"/><rect x="66" y="104" width="18" height="8" rx="3" fill="hsl(${h} 20% 40%)"/>`,
+ dragon:h=>`<path d="M8 30 40 52 30 78zM112 30 80 52l10 26z" fill="hsl(${h} 45% 32%)"/><path d="M14 36l20 16M106 36 86 52" stroke="hsl(${h} 45% 22%)" stroke-width="2.5"/><path d="M38 20l8 18M82 20l-8 18" stroke="hsl(42 60% 80%)" stroke-width="6" stroke-linecap="round"/><path d="M30 54c0-20 14-30 30-30s30 10 30 30c0 14-6 22-12 30l-4 24H46l-4-24c-6-8-12-16-12-30z" fill="hsl(${h} 62% 44%)"/><path d="M44 50l10 6M76 50l-10 6" stroke="#1a1530" stroke-width="4" stroke-linecap="round"/><circle cx="48" cy="60" r="5" fill="hsl(42 100% 60%)"/><circle cx="72" cy="60" r="5" fill="hsl(42 100% 60%)"/><path d="M46 86q14 10 28 0" fill="#2a0f14"/><path d="M48 86l4 6 4-5 4 6 4-6 4 5 4-6" fill="#fff"/><circle cx="54" cy="76" r="2" fill="#1a1530"/><circle cx="66" cy="76" r="2" fill="#1a1530"/>`
+};
+const sprite=(f,h)=>`<svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="112" rx="36" ry="6" fill="rgba(0,0,0,.35)"/>${SPR[f](h)}</svg>`;
+const REWARDS=[
+ {id:'heal',i:'🧪',n:'回復の薬',d:'HP を 50 回復',ok:()=>G.hp<G.max,f:()=>{G.hp=Math.min(G.max,G.hp+50)}},
+ {id:'atk',i:'⚔️',n:'するどい剣',d:'攻撃力 +25%',ok:()=>true,f:()=>{G.atk+=.25}},
+ {id:'def',i:'🛡️',n:'鉄の盾',d:'受けるダメージ -15%',ok:()=>G.def<.6,f:()=>{G.def=Math.min(.6,G.def+.15)}},
+ {id:'time',i:'⏳',n:'砂時計',d:'考える時間 +5秒',ok:()=>G.qt<40,f:()=>{G.qt+=5}},
+ {id:'life',i:'❤️',n:'命の実',d:'最大HP +25（その分回復）',ok:()=>true,f:()=>{G.max+=25;G.hp+=25}},
+ {id:'crit',i:'🍀',n:'幸運のお守り',d:'会心の一撃が出やすくなる',ok:()=>G.luck<.5,f:()=>{G.luck+=.15}}
+];
 function gamePool(){const c=S.gcat||0;return QS.filter(q=>q.t==='c'&&q.n===1&&q.o.length>=2&&(!c||q.c===c))}
 function renderGame(){
   if(!G)G={phase:'start'};
-  if(G.phase==='start')return gameStart();
-  if(G.phase==='count')return;
-  if(G.phase==='play')return gameDraw();
-  gameEnd();
+  if(G.phase==='start')return questTitle();
+  if(G.phase==='end')return questEnd();
+  if(G.phase==='reward')return questReward();
+  questDraw();
 }
-function gameStart(){
-  const g=S.game||{},c=S.gcat||0,n=gamePool().length;
+function questTitle(){
+  const g=S.quest||{},c=S.gcat||0,n=gamePool().length;
   app.innerHTML=`
-  <section class="ghero">
-    <h2>60秒<br>タイムアタック</h2>
-    <p>選択問題を、時間内に何問とけるかな？</p>
-    <div class="gbest"><span>ベスト ${g.best||0}点</span><span>あそんだ回数 ${g.plays||0}回</span></div>
-    <button class="btn primary" id="gstart" ${n?'':'disabled'}>スタート ›</button>
+  <section class="qtitle">
+    <div class="qt-mons" aria-hidden="true">${sprite('slime',200)}${sprite('dragon',8)}${sprite('ghost',262)}</div>
+    <h2>DB4 クエスト</h2>
+    <p>問題に正解すると、モンスターに攻撃！<br>ダンジョンの奥をめざそう。</p>
+    <div class="gbest"><span>最高 ${g.best||0}階</span><span>たおした数 ${g.kills||0}</span></div>
+    <button class="btn primary" id="gstart" ${n?'':'disabled'}>冒険に出る ›</button>
   </section>
   <section class="card">
-    <h2 style="font-size:17px;margin:0 0 8px">ルール</h2>
+    <h2 style="font-size:17px;margin:0 0 8px">あそびかた</h2>
     <ul class="grules">
-      <li>時間は <b>60秒</b>。正解すると <b>+2秒</b></li>
-      <li>ライフは <b>♥3つ</b>。まちがえると1つへる</li>
-      <li>連続で正解すると、もらえる点がふえる（1問 100点〜300点）</li>
-      <li>正解した数 × 5 XP がもらえる</li>
+      <li><b>正解</b>するとモンスターに攻撃。連続で正解すると強くなり、<b>会心の一撃</b>も出る</li>
+      <li><b>まちがえる・時間切れ</b>だと、モンスターに攻撃される（HP がへる）</li>
+      <li>モンスターをたおすと次の階へ。<b>5階ごとにボス</b>が出る</li>
+      <li>たおすたびに、<b>パワーアップ</b>（剣・盾・薬など）を1つえらべる</li>
+      <li>HP が 0 になったら冒険はおしまい。何階まで行けるかな？</li>
     </ul>
   </section>
   <section class="card">
@@ -2213,107 +2280,151 @@ function gameStart(){
     <div class="seg">${[[0,'全部']].concat(CATS.filter(x=>x.id).map(x=>[x.id,x.name])).map(([v,t])=>`<button type="button" class="chip" data-gc="${v}" aria-pressed="${c===v}">${esc(t)}</button>`).join('')}</div>
     <p class="small muted" style="margin:8px 0 0">${n}問から出ます</p>
   </section>`;
-  app.querySelectorAll('[data-gc]').forEach(b=>b.onclick=()=>{S.gcat=+b.dataset.gc;save();gameStart()});
-  document.getElementById('gstart').onclick=gameCountdown;
+  app.querySelectorAll('[data-gc]').forEach(b=>b.onclick=()=>{S.gcat=+b.dataset.gc;save();questTitle()});
+  document.getElementById('gstart').onclick=questStart;
 }
-function gameCountdown(){
+function questStart(){
   const pool=shuffle(gamePool());if(!pool.length)return;
-  G={phase:'count',pool,pi:0,score:0,life:GAME_LIFE,combo:0,max:0,ok:0,ng:0,t:GAME_SEC,miss:[],lock:false,paused:false,cur:null,last:0,warned:99};
-  const steps=['3','2','1','スタート！'];let i=0;
-  const show=()=>{if(view!=='game'||!G||G.phase!=='count')return;
-    if(i<steps.length){const go=i===3;app.innerHTML=`<div class="gcount${go?' go':''}" aria-live="assertive"><span>${steps[i]}</span></div>`;sfx(go?'go':'tick');i++;setTimeout(show,go?500:650)}
-    else{G.phase='play';gameNext();G.last=performance.now();G.iv=setInterval(gameTick,100)}};
-  window.scrollTo(0,0);show();
+  G={phase:'play',pool,pi:0,floor:0,hp:QHP,max:QHP,atk:1,def:0,qt:QTIME,luck:.15,combo:0,maxCombo:0,ok:0,ng:0,kills:0,xp:0,miss:[],got:[]};
+  sfx('start');questFloor();
 }
-function gameTick(){
-  if(view!=='game'||!G||G.phase!=='play'){if(G&&G.iv)clearInterval(G.iv);return}
-  const now=performance.now(),dt=Math.min(now-G.last,250)/1000;G.last=now;
-  if(G.paused||document.hidden)return;
-  G.t=Math.max(0,G.t-dt);
-  const s=Math.ceil(G.t);if(s<=5&&s>0&&s<G.warned){G.warned=s;sfx('warn')}
-  gameHud();
-  if(G.t<=0&&!G.lock)gameFinish('time');
+function questFloor(){
+  G.floor++;const f=G.floor,boss=f%5===0;
+  let m;
+  if(boss){const bi=f/5-1;m={n:BOSSES[bi%BOSSES.length]+(bi>=BOSSES.length?' 改':''),f:'dragon',h:[8,280,330,190][bi%4],boss:true}}
+  else{const b=MONS[(f-1-Math.floor(f/5))%MONS.length];m={n:b.n,f:b.f,h:b.h}}
+  m.max=Math.round((48+f*10)*(boss?2.2:1));m.hp=m.max;m.atk=Math.round((13+f*2.2)*(boss?1.3:1));
+  G.mon=m;G.phase='play';G.intro=boss?'ボス出現！':`${f}階`;
+  if(boss)sfx('boss');
+  questNext();
 }
-function gameNext(){
+function questNext(){
   if(G.pi>=G.pool.length){G.pool=shuffle(G.pool);G.pi=0}
-  const q=G.pool[G.pi++];G.cur={q,order:shuffle(q.o.map((_,i)=>i)),pick:null};G.lock=false;gameDraw();
+  const q=G.pool[G.pi++];G.cur={q,order:shuffle(q.o.map((_,i)=>i)),pick:null,done:false};G.left=G.qt;G.lock=false;
+  questDraw();window.scrollTo(0,0);
+  clearInterval(G.iv);G.last=performance.now();G.iv=setInterval(questTick,100);
 }
-function gameHud(){
-  const t=document.getElementById('gtime'),b=document.getElementById('gbar');if(!t||!b)return;
-  const low=G.t<=10;t.textContent=Math.ceil(G.t)+'秒';t.classList.toggle('low',low);
-  b.classList.toggle('low',low);b.firstElementChild.style.width=Math.min(100,G.t/GAME_SEC*100)+'%';
+function questTick(){
+  if(view!=='game'||!G||G.phase!=='play'||G.cur.done){if(G)clearInterval(G.iv);return}
+  const now=performance.now(),dt=Math.min(now-G.last,250)/1000;G.last=now;
+  if(document.hidden||document.querySelector('.ov'))return;
+  G.left=Math.max(0,G.left-dt);
+  const s=Math.ceil(G.left);if(s<=5&&s>0&&s!==G.warned){G.warned=s;sfx('warn')}
+  questTimeBar();
+  if(G.left<=0)questAnswer(-1);
 }
-function gameDraw(){
-  const c=G.cur,q=c.q;
+function questTimeBar(){const b=document.getElementById('qtime');if(!b)return;const r=G.left/G.qt;b.style.width=r*100+'%';b.classList.toggle('low',G.left<=5)}
+function bar(v,m){return Math.max(0,v/m*100)+'%'}
+function questDraw(){
+  const c=G.cur,q=c.q,m=G.mon;
   app.innerHTML=`
-  <div class="ghud" aria-label="ゲームの状態">
-    <div class="gr"><span class="glife" aria-label="ライフ ${G.life}">${Array.from({length:GAME_LIFE},(_,i)=>`<span class="${i<G.life?'':'off'}">♥</span>`).join('')}</span>
-      ${G.combo>=2?`<span class="combo">🔥 ${G.combo}連続</span>`:''}
-      <span class="gscore num" aria-label="得点">${G.score}</span></div>
-    <div class="gr"><div class="gbar" id="gbar" style="flex:1"><i></i></div><span class="gtime" id="gtime"></span></div>
-  </div>
+  <section class="qscene${m.boss?' boss':''}" id="qscene" aria-label="バトル">
+    <div class="qs-top"><span class="qs-floor">${G.floor}階</span><span class="qs-name">${esc(m.n)}</span></div>
+    <div class="qs-mhp" aria-label="モンスターの HP"><i id="mhp" style="width:${bar(m.hp,m.max)}"></i></div>
+    <div class="qs-stage"><div class="qmon" id="qmon">${sprite(m.f,m.h)}</div><div id="qfx"></div>
+      ${G.intro?`<div class="qs-intro">${esc(G.intro)}</div>`:''}</div>
+    <div class="qs-me">
+      <div class="qs-row"><b>あなた</b><span class="num" id="hhp">HP ${G.hp} / ${G.max}</span>${G.combo>=2?`<span class="combo">🔥 ${G.combo}連続</span>`:''}</div>
+      <div class="qs-hp"><i id="hhpb" style="width:${bar(G.hp,G.max)}"></i></div>
+      <div class="qs-tm" aria-hidden="true"><i id="qtime"></i></div>
+    </div>
+  </section>
+  <div id="qafter"></div>
   <section class="card gq" id="gq">
     <div class="row"><span class="pill">${q.k==='g'?'用語':esc(catName(q.c))}</span></div>
     <div class="qtext">${qHTML(q.q)}</div>
     ${q.code?`<pre class="code">${esc(q.code).replace(/___/g,'<span class="blank">？</span>')}</pre>`:''}
-    <div class="opts">${c.order.map((oi,j)=>{let cls='';if(c.pick!=null){if(oi===0)cls='right'+(c.pick===0?' anim':'');else if(oi===c.pick)cls='wrong anim'}
-      return `<button class="opt ${cls}" data-go="${oi}" data-nosnd ${c.pick!=null?'disabled':''}><span class="k">${'アイウエオカ'[j]}</span><span>${optHTML(q.o[oi])}</span></button>`}).join('')}</div>
+    <div class="opts" id="qopts">${c.order.map((oi,j)=>`<button class="opt" data-go="${oi}" data-nosnd><span class="k">${'アイウエオカ'[j]}</span><span>${optHTML(q.o[oi])}</span></button>`).join('')}</div>
   </section>`;
-  gameHud();
-  if(c.pick==null)app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>gameAnswer(+b.dataset.go));
+  G.intro='';questTimeBar();
+  app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>questAnswer(+b.dataset.go));
 }
-function gameAnswer(oi){
+function fx(html,cls,ms){const w=document.getElementById('qfx');if(!w)return;const e=document.createElement('div');e.className=cls;e.innerHTML=html;w.appendChild(e);setTimeout(()=>e.remove(),ms||900)}
+function replay(el,cls){if(!el)return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)}
+function questAnswer(oi){
   if(G.lock||G.phase!=='play')return;G.lock=true;
-  const c=G.cur,q=c.q,ok=oi<q.n;c.pick=oi;record(q,ok);markToday();
-  let pop='';
-  if(ok){G.combo++;G.max=Math.max(G.max,G.combo);G.ok++;const pts=100+Math.min(G.combo-1,10)*20;G.score+=pts;G.t=Math.min(G.t+2,99);pop=`+${pts}`;sfx('ok',G.combo);
-    if(G.combo===5||G.combo%10===0){const n=G.combo;setTimeout(()=>sfx('combo',n),220)}}
-  else{G.combo=0;G.ng++;G.life--;G.miss.push(q);sfx('ng')}
-  gameDraw();
-  if(pop&&!RM()){const e=document.createElement('span');e.className='gpop';e.textContent=pop;document.getElementById('gq').appendChild(e)}
-  setTimeout(()=>{if(view!=='game'||!G||G.phase!=='play')return;
-    if(G.life<=0)return gameFinish('life');
-    if(G.t<=0)return gameFinish('time');
-    gameNext();window.scrollTo(0,0)},ok?450:1300);
+  const c=G.cur,q=c.q,m=G.mon,ok=oi>=0&&oi<q.n;c.pick=oi;c.done=true;clearInterval(G.iv);
+  record(q,ok);markToday();
+  app.querySelectorAll('[data-go]').forEach(b=>{const v=+b.dataset.go;b.disabled=true;if(v<q.n)b.classList.add('right');else if(v===oi)b.classList.add('wrong','anim')});
+  if(ok){
+    G.ok++;G.combo++;G.maxCombo=Math.max(G.maxCombo,G.combo);
+    const crit=G.combo>=3&&Math.random()<G.luck+(G.combo>=6?.15:0);
+    let d=Math.round((26+Math.min(G.combo-1,6)*4)*G.atk*(crit?1.7:1)*(.9+Math.random()*.2));
+    m.hp=Math.max(0,m.hp-d);
+    sfx(crit?'crit':'hit');
+    fx('<svg viewBox="0 0 120 120"><path d="M18 22 102 98"/><path d="M98 18 30 100"/></svg>','qslash'+(crit?' crit':''),500);
+    fx(`${crit?'<small>会心の一撃！</small>':''}${d}`,'qdmg',1000);
+    replay(document.getElementById('qmon'),'hit');
+    const mb=document.getElementById('mhp');if(mb)mb.style.width=bar(m.hp,m.max);
+    if(G.combo===5||G.combo%10===0){const n=G.combo;setTimeout(()=>sfx('combo',n),300)}
+    if(m.hp<=0)setTimeout(questKill,650);
+    else setTimeout(()=>{if(view==='game'&&G&&G.phase==='play')questNext()},850);
+  }else{
+    G.ng++;G.combo=0;G.miss.push(q);
+    const d=Math.round(m.atk*(1-G.def)*(.9+Math.random()*.2));G.hp=Math.max(0,G.hp-d);
+    sfx(oi<0?'warn':'ng');
+    setTimeout(()=>{if(!G||view!=='game')return;sfx('hurt');
+      replay(document.getElementById('qmon'),'atk');replay(document.getElementById('qscene'),'hurt');
+      fx(`-${d}`,'qdmg me',1000);
+      const hb=document.getElementById('hhpb'),ht=document.getElementById('hhp');if(hb)hb.style.width=bar(G.hp,G.max);if(ht)ht.textContent=`HP ${G.hp} / ${G.max}`},250);
+    const a=document.getElementById('qafter'),dead=G.hp<=0;
+    a.innerHTML=`<div class="qmiss"><b>${oi<0?'時間切れ！':'ざんねん！'}</b> 答えは「${optHTML(q.o[0])}」${q.e?`<p class="small">${esc(q.e)}</p>`:''}</div><button class="btn primary big" id="qgo">${dead?'結果を見る ›':'つづける ›'}</button>`;
+    const go=document.getElementById('qgo');go.onclick=()=>dead?questOver('dead'):questNext();
+    window.scrollTo({top:0,behavior:RM()?'auto':'smooth'});if(matchMedia('(hover:hover)').matches)go.focus({preventScroll:true});
+  }
+}
+function questKill(){
+  if(!G||view!=='game')return;const m=G.mon;
+  G.kills++;const xp=m.boss?40:10;G.xp+=xp;
+  replay(document.getElementById('qmon'),'die');sfx(m.boss?'done':'win');
+  fx(`<small>${esc(m.n)}を たおした！</small>+${xp} XP`,'qdmg win',1400);
+  if(m.boss&&!RM())setTimeout(confetti,200);
+  G.hp=Math.min(G.max,G.hp+10);
+  setTimeout(()=>{if(!G||view!=='game')return;G.phase='reward';G.offer=shuffle(REWARDS.filter(r=>r.ok())).slice(0,3);questReward();window.scrollTo(0,0)},m.boss?1600:1200);
+}
+function questReward(){
+  app.innerHTML=`
+  <section class="qscene calm"><div class="qs-clear"><span>${G.floor}階 クリア！</span><small>HP ${G.hp} / ${G.max} ・ 次は ${G.floor+1}階${(G.floor+1)%5===0?'（ボス！）':''}</small></div></section>
+  <p class="sec-t">パワーアップを1つえらぼう</p>
+  <section class="qrw">${G.offer.map((r,i)=>`<button class="qrw-b" data-rw="${i}"><span class="ri">${r.i}</span><span class="tx"><b>${r.n}</b><span>${r.d}</span></span></button>`).join('')}</section>
+  <p class="small muted">攻撃力 ×${G.atk.toFixed(2)} ・ 盾 ${Math.round(G.def*100)}% ・ 考える時間 ${G.qt}秒</p>`;
+  app.querySelectorAll('[data-rw]').forEach(b=>b.onclick=()=>{const r=G.offer[+b.dataset.rw];r.f();G.got.push(r.i);sfx(r.id==='heal'||r.id==='life'?'heal':'on');questFloor()});
 }
 function gameQuit(){
-  G.paused=true;
-  modal(`<h2>ゲームをやめますか？</h2><p class="muted">ここまでの点で終わりにします。</p><div class="row end"><button class="btn" id="gc">続ける</button><button class="btn primary" id="gq2">やめる</button></div>`,()=>{
-    const resume=()=>{closeModal();if(G){G.paused=false;G.last=performance.now()}};
-    document.getElementById('gc').onclick=resume;
-    document.getElementById('ovl').onclick=e=>{if(e.target.id==='ovl')resume()};
-    document.getElementById('gq2').onclick=()=>{closeModal();gameFinish('quit')};
+  modal(`<h2>冒険をやめますか？</h2><p class="muted">ここまでの記録で終わりにします。</p><div class="row end"><button class="btn" id="gc">続ける</button><button class="btn primary" id="gq2">やめる</button></div>`,()=>{
+    document.getElementById('gc').onclick=()=>{closeModal();if(G)G.last=performance.now()};
+    document.getElementById('gq2').onclick=()=>{closeModal();questOver('quit')};
   });
 }
-function gameFinish(why){
-  if(!G||G.phase!=='play')return;
-  clearInterval(G.iv);G.phase='end';G.why=why;
-  const g=S.game||(S.game={best:0,plays:0});g.plays=(g.plays||0)+1;
-  G.isBest=G.score>0&&G.score>(g.best||0);G.prevBest=g.best||0;if(G.isBest)g.best=G.score;
-  const before=levelOf(S.xp).lv;G.xp=G.ok*5;S.xp=(S.xp||0)+G.xp;const after=levelOf(S.xp).lv;G.lvUp=after>before?after:0;
-  save();gameEnd();window.scrollTo(0,0);
-  sfx(G.isBest?'done':'over');
-  if(G.isBest)setTimeout(confetti,200);
-  if(G.lvUp)setTimeout(()=>sfx('levelup'),900);
+function questOver(why){
+  if(!G||G.phase==='end')return;clearInterval(G.iv);G.phase='end';G.why=why;
+  const g=S.quest||(S.quest={best:0,plays:0,kills:0});g.plays++;g.kills=(g.kills||0)+G.kills;
+  G.reach=G.floor;G.isBest=G.reach>(g.best||0);if(G.isBest)g.best=G.reach;
+  const before=levelOf(S.xp).lv;G.xp+=G.ok*3;S.xp=(S.xp||0)+G.xp;const after=levelOf(S.xp).lv;G.lvUp=after>before?after:0;
+  save();questEnd();window.scrollTo(0,0);
+  sfx(G.isBest?'done':'over');if(G.isBest&&!RM())setTimeout(confetti,250);
+  if(G.lvUp)setTimeout(()=>sfx('levelup'),1000);
 }
-function gameEnd(){
-  const g=S.game||{};
+function questEnd(){
+  const g=S.quest||{},n=G.ok+G.ng;
   app.innerHTML=`
   <section class="card gend">
-    <p class="muted" style="margin:0;font-weight:700">${G.why==='time'?'タイムアップ！':G.why==='life'?'ゲームオーバー':'おつかれさま'}</p>
-    <div class="big num">${G.score}<small style="font-size:20px">点</small></div>
-    ${G.isBest?`<span class="gnew">🏆 ベスト更新！</span>`:`<p class="small muted" style="margin:0">ベスト ${g.best||0}点${g.best&&G.score<g.best?` ・ あと ${g.best-G.score}点`:''}</p>`}
-    <div class="gstats"><div><b class="num">${G.ok}</b><span>正解</span></div><div><b class="num">${G.max}</b><span>最大連続</span></div><div><b class="num">+${G.xp}</b><span>XP</span></div></div>
+    <div class="qt-mons small" aria-hidden="true">${sprite(G.mon.f,G.mon.h)}</div>
+    <p class="muted" style="margin:0;font-weight:700">${G.why==='dead'?'ちからつきた…':'冒険をおえた'}</p>
+    <div class="big num">${G.reach}<small style="font-size:20px">階</small></div>
+    ${G.isBest?`<span class="gnew">🏆 最高記録！</span>`:`<p class="small muted" style="margin:0">最高 ${g.best||0}階</p>`}
+    <div class="gstats"><div><b class="num">${G.kills}</b><span>たおした</span></div><div><b class="num">${n?Math.round(G.ok/n*100):0}%</b><span>正答率</span></div><div><b class="num">+${G.xp}</b><span>XP</span></div></div>
+    ${G.got.length?`<p class="small muted" style="margin:0">手に入れたもの ${G.got.join(' ')}</p>`:''}
     ${G.lvUp?`<p style="margin:0;font-weight:700">レベルアップ！ Lv.${G.lvUp}</p>`:''}
     <div class="row" style="width:100%;gap:8px"><button class="btn" id="gtop" style="flex:1">もどる</button><button class="btn primary" id="gagain" style="flex:2">もう一度 ›</button></div>
   </section>
   ${G.miss.length?`<section class="card"><h2 style="font-size:17px;margin:0">まちがえた問題（${G.miss.length}問）</h2><ul class="gmiss">${G.miss.map(q=>`<li><div>${qHTML(q.q)}</div><div class="a">答え：${optHTML(q.o[0])}</div>${q.e?`<div class="small muted">${esc(q.e)}</div>`:''}</li>`).join('')}</ul></section>`:''}`;
-  document.getElementById('gagain').onclick=gameCountdown;
-  document.getElementById('gtop').onclick=()=>{G={phase:'start'};gameStart();window.scrollTo(0,0)};
+  document.getElementById('gagain').onclick=questStart;
+  document.getElementById('gtop').onclick=()=>{G={phase:'start'};questTitle();window.scrollTo(0,0)};
 }
-/* PC ではキーボードの 1〜4 でも答えられる */
-document.addEventListener('keydown',e=>{if(view!=='game'||!G||G.phase!=='play'||G.lock||document.querySelector('.ov'))return;
-  const k=+e.key;if(k>=1&&k<=G.cur.order.length){e.preventDefault();gameAnswer(G.cur.order[k-1])}});
+/* PC ではキーボードの 1〜4 でも答えられる。Enter で「つづける」 */
+document.addEventListener('keydown',e=>{if(view!=='game'||!G||G.phase!=='play'||document.querySelector('.ov'))return;
+  if(!G.cur.done){const k=+e.key;if(k>=1&&k<=G.cur.order.length){e.preventDefault();questAnswer(G.cur.order[k-1])}}});
 
 /* ===== たのしい演出：XP・レベル・コンボ・連続学習日数・バッジ・紙吹雪 =====
   文字の読みやすさを優先し、動きは短く、文字の上には重ねない。

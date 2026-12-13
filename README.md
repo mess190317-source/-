@@ -1,6 +1,6 @@
-# DB3 試験ドリル
+# DB4 試験ドリル
 
-データベース技術3（Oracle SQL）の試験対策アプリです。
+データベース技術4（C#・ODP.NET・Oracle）の試験対策アプリです。
 
 公開ページ: https://mess190317-source.github.io/-/
 

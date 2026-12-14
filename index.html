@@ -345,6 +345,16 @@ p{margin:0}
 .btn.big{width:100%;padding:14px 16px;font-size:16px}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .label{font-size:12px;letter-spacing:.06em;color:var(--sub);font-weight:700}
+.wentry{border:1.5px solid var(--accent)!important;background:var(--accent-soft)!important}
+.wsteps{list-style:none;display:flex;gap:4px;padding:0;margin:8px 0 0}.wsteps li{flex:1;text-align:center;font-size:12px;font-weight:700;color:var(--sub);padding:6px 2px;border-radius:10px;background:var(--quiet-surface,var(--card));border:1px solid var(--line)}
+.wsteps li b{display:block;font-size:14px}.wsteps li.cur{background:var(--accent);color:#fff;border-color:transparent}.wsteps li.done{color:var(--ok,#1E7A4C)}
+.wq p{margin:4px 0 0;font-weight:700;line-height:1.55}.wbody{display:flex;flex-direction:column;gap:12px}
+.wmodel{font-size:15px}.wtype{border-radius:10px;padding:10px 12px;background:var(--accent-soft);font-size:13.5px}.wtype div{font-family:var(--f-code);overflow-wrap:anywhere;margin-top:2px}
+.wparts{display:flex;flex-direction:column;gap:6px}.wpart{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:baseline;font-size:13.5px;line-height:1.5}
+.wpart code{font-family:var(--f-code);font-weight:700;background:var(--code-bg);border:1px solid var(--line);border-radius:6px;padding:1px 6px;white-space:nowrap}
+.wfill{line-height:2.3}.wblank{font:inherit;font-family:var(--f-code);font-size:15px;border:none;border-bottom:2px solid var(--accent);background:var(--card);border-radius:4px;padding:1px 4px;max-width:100%;text-align:center}
+.wblank.ok{border-color:var(--ok,#1E7A4C);background:hsla(145 50% 45%/.14)}.wblank.ng{border-color:#E2483A;background:hsla(5 75% 55%/.12)}.wblank.shown{color:var(--sub)}
+.wfb{border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.55;background:var(--accent-soft)}.wfb.ok{background:hsla(145 50% 45%/.15)}.wfb.ng{background:hsla(5 75% 55%/.12)}.wfb pre{margin-top:6px}.wfb mark{background:#FFD45C;color:#1a1530;border-radius:3px;padding:0 2px}
 .sec-t{font-size:13px;color:var(--sub);font-weight:700;margin:6px 2px -6px}
 .pill{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
 .pill.ok{background:var(--ok-soft);color:var(--ok)}
@@ -1413,7 +1423,7 @@ R(19,10,`CommandBuilder の GetUpdateCommand() メソッドは、どんな情報
   公開ページ（github.io）では version.json を見て、新しい版があれば
   問題を解いていないタイミングでローディング画面を出して自動で読み直す。
   版を上げるときは APP_VER と version.json を同じ値にする。 */
-const APP_VER='2026-12-14.12';
+const APP_VER='2026-12-14.13';
 let UPD=null;
 const SAFE_VIEWS=['home','lessons','lesson','gram','test','record','setup'];
 const isPages=/\.github\.io$/.test(location.hostname);
@@ -1440,6 +1450,7 @@ setInterval(checkUpdate,5*60*1000);
 
 /* ===== お知らせ（アップデート内容）。新しいものを上に足す ===== */
 const NEWS=[
+ {v:'2026-12-14.13',d:'12月14日',t:'書き方教室ができました',items:['授業に出ていなくても、コード・SQLを1つずつ書けるように練習できます','① 見本と部品の意味を見る → ② 見本を写す → ③ 穴うめ → ④ 何も見ずに書く の4ステップ','テストの「コード・SQL書き込み」と、各回の授業ページから入れます']},
  {v:'2026-12-14.12',d:'12月14日',t:'書く問題の経験値（XP）をふやしました',items:['コード・SQLを書く問題は、XP が3倍になりました','単語を書く問題・コードの穴埋めは、XP が2倍になりました','むずかしい問題ほどレベルが上がりやすくなり、DB4 クエストの主人公も早く進化します']},
  {v:'2026-12-14.11',d:'12月14日',t:'バッジがふえました',items:['「3日連続」「7日連続」のバッジはなくしました','新しいバッジ19こ：50問正解・30問連続正解・10回クリア・全問制覇・正確な答え・コード書きの達人・模擬テスト90点／満点・レベル15・最終進化','ゲームのバッジ：はじめての勝利・10／20／30階とうたつ・ボスたいじ・ボスハンター・100体たいじ・モンスター博士・ひみつの職業（ゲームのおわりにもらえます）']},
  {v:'2026-12-14.10',d:'12月14日',t:'ボスと、職業ごとのパワーアップがふえました',items:['新しいボスが9体（ナル・ファントム、デッドロック・キメラ、ロールバック・フェニックス、正規化の熾天使 など）。ぜんぶで18体','階をクリアしたときのパワーアップに、自分の職業だけの「専用」が1つ追加されます（金色のカード）','職業ごとに専用のパワーアップがあります（例：戦士の鍛錬・魔力の結晶・天使の羽・竜の卵・星のかけら・勇者の紋章）']},
@@ -1948,7 +1959,7 @@ function startStep(l,id){
 
 /* ===== 画面の切りかえ（ブラウザの「戻る」にも対応） ===== */
 let GI=0,view='home',Z=null,CUR=S.note in NOTES?S.note:2,SET={kinds:['r','s','k','d'],cats:[1,2,3,4,5,6,7],count:10,weak:false};
-const TAB={game:'test',gram:'gram',home:'home',lessons:'lessons',lesson:'lessons',note:'lessons',guide:'lessons',test:'test',setup:'test',record:'record',quiz:'',result:''};
+const TAB={wclass:'test',game:'test',gram:'gram',home:'home',lessons:'lessons',lesson:'lessons',note:'lessons',guide:'lessons',test:'test',setup:'test',record:'record',quiz:'',result:''};
 function go(v,o={}){
   if(o.l!=null){CUR=o.l;S.note=o.l;save()}
   view=v;closeModal();
@@ -1965,23 +1976,24 @@ document.getElementById('bell').onclick=showNews;
 document.getElementById('back').onclick=()=>{
   if(view==='quiz')return confirmQuit();
   if(view==='game'){if(G&&(G.phase==='play'||G.phase==='reward'))return gameQuit();if(G&&G.phase==='end'){G.phase='start';renderGame();window.scrollTo(0,0);return}return go('test')}
-  const p={lesson:'lessons',note:'lesson',guide:'lesson',setup:'test',result:Z&&Z.ctx?'lesson':'home'}[view];
+  if(view==='wclass'&&WC.l!=null){WC.l=null;renderWclass();window.scrollTo(0,0);return}
+  const p={wclass:'test',lesson:'lessons',note:'lesson',guide:'lesson',setup:'test',result:Z&&Z.ctx?'lesson':'home'}[view];
   if(p)go(p);
 };
 
 function render(){
   document.body.dataset.view=view;
   document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===TAB[view]?'page':'false'));
-  const T={home:'DB4 試験ドリル',lessons:'授業ごとに学ぶ',gram:'用語辞典',lesson:lname(CUR),note:`${lname(CUR)} ノート`,guide:`${lname(CUR)} 解説`,test:'テスト',game:'ゲーム',setup:'条件を決めて解く',record:'記録',quiz:Z?Z.title:'',result:'結果'};
+  const T={home:'DB4 試験ドリル',lessons:'授業ごとに学ぶ',gram:'用語辞典',lesson:lname(CUR),note:`${lname(CUR)} ノート`,guide:`${lname(CUR)} 解説`,test:'テスト',game:'ゲーム',setup:'条件を決めて解く',wclass:'書き方教室',record:'記録',quiz:Z?Z.title:'',result:'結果'};
   document.getElementById('ttl').textContent=T[view]||'';
   const back=document.getElementById('back');
-  back.hidden=!['lesson','note','guide','setup','quiz','result','game'].includes(view);
+  back.hidden=!['lesson','note','guide','setup','quiz','result','game','wclass'].includes(view);
   document.getElementById('bell').hidden=!back.hidden;setBadge();
   back.setAttribute('aria-label',view==='quiz'?'やめる':'戻る');
   back.innerHTML=view==='quiz'
     ?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>'
     :'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
-  ({game:renderGame,gram:renderGram,home:renderHome,lessons:renderLessons,lesson:renderLesson,note:renderNote,test:renderTest,setup:renderSetup,record:renderRecord,quiz:renderQuiz,result:renderResult})[view]();
+  ({wclass:renderWclass,game:renderGame,gram:renderGram,home:renderHome,lessons:renderLessons,lesson:renderLesson,note:renderNote,test:renderTest,setup:renderSetup,record:renderRecord,quiz:renderQuiz,result:renderResult})[view]();
 }
 
 /* ===== モーダル ===== */
@@ -2067,12 +2079,129 @@ function renderLessons(){
 }
 
 /* ===== 授業回のページ ===== */
+
+/* ===== 書き方教室：授業に出ていなくても、コード・SQLを1つずつ書けるようにする =====
+  D( の問題を「見本 → 写す → 穴うめ → 何も見ずに書く」の4ステップで練習する。
+  WD は部品の意味。k:1 は覚えるキーワード（穴うめになる）。k なしは問題文に出てくる名前。 */
+const WD={
+ 'label1':['ラベルの名前（フォームに置いた部品）'],'txtName':['テキストボックスの名前'],'cmbDept':['コンボボックスの名前'],'lblNo':['ラベルの名前'],'txtName':['テキストボックスの名前'],
+ 'nudMin':['数値を入れる部品（NumericUpDown）の名前'],'nudMax':['数値を入れる部品（NumericUpDown）の名前'],'empDG':['データグリッド（表を見せる部品）の名前'],
+ 'pictureBox1':['画像を見せる部品の名前'],'openFileDialog1':['ファイルをえらぶ画面の名前'],
+ 'da':['データアダプタの変数名（データベースとデータセットの間でデータを運ぶ係）'],'ds':['データセットの変数名（とってきたデータを入れておく箱）'],
+ 'dv':['データビューの変数名'],'cn':['接続（OracleConnection）の変数名'],'cmd':['コマンド（OracleCommand）の変数名'],'dr':['データリーダの変数名（結果を1行ずつ読む）'],
+ 'bmb':['BindingManagerBase の変数名'],'prm':['パラメータの変数名'],'ms':['メモリストリームの変数名（メモリ上のデータの入れ物）'],'img':['画像の変数名'],'fn':['ファイル名（パスつき）の変数'],
+ 'b':['バイト配列の変数名'],'num':['数を入れる変数'],'strSQL':['SQL文が入った文字列の変数'],'filenames':['ファイル名のリストの変数名'],'byteImage':['画像のバイト配列の変数'],'builder':['コマンドビルダの変数名'],
+ 'Text':['表面に出る文字（プロパティ）',1],'Value':['NumericUpDown の数値（プロパティ）',1],'Title':['タイトルバーに出る文字（プロパティ）',1],
+ 'Fill':['データベースから取ってきて、データセットにつめる（メソッド）',1],'DataBindings':['バインド（部品とデータをつなぐ）の集まり（プロパティ）',1],
+ 'Add':['集まりに1つ追加する（メソッド）',1],'new':['新しく作る（インスタンスを作る）',1],'Binding':['部品とデータを1つつなぐクラス。new Binding("プロパティ", データセット, "表.列")',1],
+ 'DataSource':['どのデータを見せるか（データセットなど）',1],'DisplayMember':['画面に出す列（"テーブル名.列名"）',1],'DataMember':['データセットの中のどのテーブルか',1],
+ 'this':['このフォーム自身',1],'BindingContext':['フォームのバインドを管理する。[データセット, "テーブル名"] で1つえらぶ',1],
+ 'Position':['いま何番目のレコードか（0 から数える）',1],'Count':['レコードの数',1],'private':['このクラスの中だけで使う（アクセス修飾子）',1],
+ 'BindingManagerBase':['レコードの位置を管理するクラス',1],'DataView':['データテーブルをしぼりこんだり並べかえたりして見せるクラス',1],
+ 'Tables':['データセットの中のテーブルの集まり。Tables["名前"] で1つえらぶ',1],'RowFilter':['しぼりこみの条件（WHERE のようなもの）。文字列で書く',1],
+ 'LIKE':['あいまい検索。% は「なんでもいい文字」',1],'AND':['「かつ」。両方の条件',1],
+ 'SELECT':['とりだす列をえらぶ',1],'FROM':['どの表から',1],'JOIN':['表と表をくっつける（結合）',1],'USING':['同じ名前の列で結合する。USING (列名)',1],
+ 'ON':['結合の条件を書く。ON 表A.列 = 表B.列',1],'AS':['別名をつける',1],'SUM':['合計する関数',1],'GROUP BY':['グループに分けて集計する',1],
+ 'OracleCommand':['SQL を実行するためのクラス',1],'ExecuteNonQuery':['結果を返さない SQL（INSERT・UPDATE・DELETE など）を実行する',1],'Open':['データベースに接続する（メソッド）',1],
+ 'Debug':['デバッグ用のクラス（using System.Diagnostics; がいる）',1],'WriteLine':['出力ウィンドウに1行書く',1],
+ 'CREATE':['新しく作る（SQL）',1],'SEQUENCE':['順序（番号を自動で出すもの）',1],'START WITH':['最初の番号',1],'MAXVALUE':['いちばん大きい番号',1],
+ 'CURRVAL':['順序の今の番号',1],'NEXTVAL':['順序の次の番号（使うと1つ進む）',1],'dual':['Oracle のダミー表（1行だけの表）',1],'INSERT INTO':['表に行を追加する',1],'VALUES':['追加する値',1],
+ 'List':['リスト（あとから数をふやせる配列）',1],'string':['文字列の型',1],'ShowDialog':['ダイアログを開く。えらんだ結果を返す',1],'DialogResult':['ダイアログの結果',1],'OK':['「OK」ボタンがおされた',1],
+ 'ExecuteReader':['SELECT を実行して、データリーダを返す',1],'int':['整数の型。(int) は整数に変える（キャスト）',1],'GetOracleDecimal':['Oracle の数値を読む。( ) の中は列の番号（0 から）',1],
+ 'while':['( ) の中が true のあいだ、くりかえす',1],'Read':['次の1行を読む。読めたら true',1],'OracleParameter':['SQL の :名前 に入れる値のクラス',1],'Parameters':['コマンドのパラメータの集まり',1],
+ 'Image':['画像（プロパティ／クラス）',1],'FromFile':['ファイルから画像を作る',1],'Save':['保存する。Save(入れ物, 形式)',1],'ImageFormat':['画像の形式',1],'Jpeg':['JPEG 形式',1],
+ 'byte':['バイトの型。byte[] はバイト配列',1],'ToArray':['バイト配列に変える',1],'TABLE':['表',1],'NUMBER':['数値の型。NUMBER(4) は4けた',1],'PRIMARY KEY':['主キー制約（NULL だめ・重なりだめ）',1],
+ 'BLOB':['画像などの大きなバイナリデータの型',1],'INDEX':['索引（検索を速くする）',1],'VIEW':['ビュー（SELECT に名前をつけたもの）',1],
+ 'MemoryStream':['メモリ上のデータの入れ物のクラス',1],'FromStream':['ストリームから画像を作る',1],'OracleCommandBuilder':['更新用の SQL を自動で作るクラス',1],
+ 'UpdateCommand':['データアダプタの更新用コマンド',1],'GetUpdateCommand':['UPDATE 文のコマンドを自動で作る',1],'Update':['データセットの変更をデータベースに反映する',1]
+};
+const wEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+/* 見本の中にある部品を、出てくる順にならべる */
+function wParts(code){const out=[];for(const k in WD){const re=new RegExp('(?<![A-Za-z0-9_])'+wEsc(k)+'(?![A-Za-z0-9_])');const m=code.match(re);if(m)out.push({k,i:m.index,m:WD[k][0],key:!!WD[k][1]})}
+  return out.sort((a,b)=>a.i-b.i)}
+/* 穴うめにするキーワード（3つまで、全体に散らばるように） */
+function wBlanks(code){const ks=wParts(code).filter(p=>p.key);if(ks.length<=3)return ks.map(p=>p.k);const n=ks.length;return [0,Math.floor(n/2),n-1].map(i=>ks[i].k)}
+const WQ=()=>QS.filter(q=>q.k==='d');
+const wLessons=()=>[...new Set(WQ().map(q=>q.l))].sort((a,b)=>a-b);
+const wDone=q=>!!(S.wc||{})[q.id];
+let WC={l:null,i:0,step:1,tries:0,show:0};
+function wOpen(l,i){WC={l,i:i||0,step:1,tries:0,show:0};go('wclass')}
+function renderWclass(){
+  if(WC.l==null)return renderWlist();
+  const L=WQ().filter(q=>q.l===WC.l),q=L[WC.i],a=q.a[0],steps=['見本','写す','穴うめ','何も見ずに'];
+  const parts=wParts(a),ty=`<div class="wtype"><span class="label">書き方の形</span><div>${esc(q.e||'')}</div></div>`;
+  let body='';
+  if(WC.step===1)body=`
+    <p class="small muted" style="margin:0">まずは見本を見て、部品の意味をたしかめよう。</p>
+    <pre class="code wmodel">${esc(a)}</pre>${ty}
+    <div class="wparts">${parts.map(p=>`<div class="wpart"><code>${esc(p.k)}</code><span>${esc(p.m)}</span></div>`).join('')}</div>
+    <button class="btn primary big" id="wnext">写してみる ›</button>`;
+  else if(WC.step===2)body=`
+    <p class="small muted" style="margin:0">見本を見ながら、そのまま書こう（大文字・小文字やスペースはゆるくてOK）。</p>
+    <pre class="code wmodel">${esc(a)}</pre>
+    <textarea class="ans-input" id="wans" rows="3" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="ここに書く"></textarea>
+    <div id="wfb"></div><button class="btn primary big" id="wchk">たしかめる</button>`;
+  else if(WC.step===3){const bl=wBlanks(a);let html=esc(a);let n=0;
+    bl.forEach(k=>{html=html.replace(new RegExp('(?<![A-Za-z0-9_])'+wEsc(esc(k))+'(?![A-Za-z0-9_])','g'),()=>`<input class="wblank" data-k="${esc(k)}" data-n="${n++}" size="${Math.max(3,k.length)}" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" aria-label="穴">`)});
+    body=`<p class="small muted" style="margin:0">あいているところに入るキーワードを書こう。</p>${ty}
+    <pre class="code wmodel wfill">${html}</pre>
+    <div id="wfb"></div><div class="row" style="gap:8px"><button class="btn" id="wshow" style="flex:1">答えを見る</button><button class="btn primary" id="wchk" style="flex:2">たしかめる</button></div>`}
+  else body=`
+    <p class="small muted" style="margin:0">見本を見ないで書こう。テスト本番と同じです。</p>
+    <textarea class="ans-input" id="wans" rows="3" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="ここに書く"></textarea>
+    <div id="wfb"></div>
+    <div class="row" style="gap:8px">${WC.tries?`<button class="btn" id="whint" style="flex:1">形を見る</button>`:''}<button class="btn primary big" id="wchk" style="flex:2">たしかめる</button></div>
+    ${WC.tries>=2?`<button class="btn ghost" id="wback1">見本にもどる（ステップ1）</button>`:''}`;
+  app.innerHTML=`
+  <section class="phead"><span class="label">${lname(WC.l)} ・ ${esc(LT[WC.l]||'')} ・ ${WC.i+1} / ${L.length}</span>
+    <ol class="wsteps">${steps.map((s,j)=>`<li class="${j+1<WC.step?'done':j+1===WC.step?'cur':''}"><b>${j+1<WC.step?'✓':j+1}</b>${s}</li>`).join('')}</ol></section>
+  <section class="card wq"><span class="label">書くもの</span><p>${esc(q.q)}</p>${wDone(q)?'<span class="pill ok">✓ 書けた</span>':''}</section>
+  <section class="card wbody">${body}</section>
+  <div class="row between">${WC.i>0?`<button class="btn ghost" id="wprev">‹ 前のコード</button>`:'<span></span>'}${WC.i<L.length-1?`<button class="btn ghost" id="wnxq">次のコード ›</button>`:`<button class="btn ghost" id="wlist">一覧へ ›</button>`}</div>`;
+  const $=id=>document.getElementById(id),fb=(ok,html)=>{$('wfb').innerHTML=`<div class="wfb ${ok?'ok':'ng'}">${html}</div>`;sfx(ok?'ok':'ng')};
+  const step=s=>{WC.step=s;WC.tries=0;renderWclass();window.scrollTo(0,0)};
+  if($('wnext'))$('wnext').onclick=()=>step(2);
+  if($('wprev'))$('wprev').onclick=()=>wOpen(WC.l,WC.i-1);
+  if($('wnxq'))$('wnxq').onclick=()=>wOpen(WC.l,WC.i+1);
+  if($('wlist'))$('wlist').onclick=()=>{WC.l=null;renderWclass();window.scrollTo(0,0)};
+  if($('wback1'))$('wback1').onclick=()=>step(1);
+  if($('whint'))$('whint').onclick=()=>{$('wfb').innerHTML=`<div class="wfb">${ty}</div>`};
+  const okAny=v=>q.a.some(x=>normS(x)===normS(v));
+  if(WC.step===2)$('wchk').onclick=()=>{const v=$('wans').value;if(!v.trim())return;
+    if(okAny(v)){fb(1,'✓ 写せた！ 次は穴うめ');setTimeout(()=>step(3),900);return}
+    const A=normS(v),B=normS(a);let k=0;while(k<A.length&&A[k]===B[k])k++;let p=0,c=0;while(p<a.length&&c<k){if(!/\s/.test(a[p]))c++;p++}
+    fb(0,`おしい！ 見本の <mark>このあたり</mark> からちがいます<pre class="code">${esc(a.slice(0,p))}<mark>${esc(a.slice(p,p+10)||'（ここで終わり）')}</mark>${esc(a.slice(p+10))}</pre>`)};
+  if(WC.step===3){const ins=[...app.querySelectorAll('.wblank')];if(ins[0])setTimeout(()=>ins[0].focus({preventScroll:true}),50);
+    $('wshow').onclick=()=>ins.forEach(i=>{i.value=i.dataset.k;i.classList.add('shown')});
+    $('wchk').onclick=()=>{let all=1;ins.forEach(i=>{const ok=normS(i.value)===normS(i.dataset.k);i.classList.toggle('ok',ok);i.classList.toggle('ng',!ok);if(!ok)all=0});
+      if(all&&!ins.some(i=>i.classList.contains('shown'))){fb(1,'✓ ぜんぶ正解！ 最後は何も見ずに書こう');setTimeout(()=>step(4),1000)}
+      else if(all){fb(1,'答えを見たので、もう一度うめてみよう');ins.forEach(i=>{i.value='';i.classList.remove('shown','ok','ng')})}
+      else fb(0,'赤いところがちがいます。上の「書き方の形」もヒントにしよう')}}
+  if(WC.step===4)$('wchk').onclick=()=>{const v=$('wans').value;if(!v.trim())return;
+    if(okAny(v)){const first=!wDone(q);S.wc=S.wc||{};S.wc[q.id]=1;record(q,true);markToday();if(first)S.xp=(S.xp||0)+20;save();
+      fb(1,`🎉 書けた！ ${first?'+20 XP':''}<pre class="code">${esc(a)}</pre>`);setTimeout(()=>sfx('done'),300);
+      $('wchk').outerHTML=WC.i<L.length-1?`<button class="btn primary big" id="wgo" style="flex:2">次のコードへ ›</button>`:`<button class="btn primary big" id="wgo" style="flex:2">一覧へもどる</button>`;
+      $('wgo').onclick=()=>WC.i<L.length-1?wOpen(WC.l,WC.i+1):($('wlist')||$('wnxq')).click();return}
+    WC.tries++;const keep=v;renderWclass();$('wans').value=keep;
+    fb(0,WC.tries>=2?'まだちがいます。「形を見る」や、見本にもどって確認しよう':'ちがいます。もう一度！ 「形を見る」でヒントが見られます')};
+}
+function renderWlist(){
+  const ls=wLessons(),all=WQ(),dn=all.filter(wDone).length;
+  app.innerHTML=`
+  <section class="card"><h2 style="margin:0 0 6px">✏️ 書き方教室</h2>
+    <p class="small" style="margin:0">授業に出ていなくても大丈夫。テストに出るコード・SQLを1つずつ、<b>① 見本 → ② 写す → ③ 穴うめ → ④ 何も見ずに書く</b> の順で練習します。</p>
+    <div class="row" style="gap:10px;margin-top:10px"><div class="bar2 ${dn===all.length?'ok':''}" style="flex:1"><i style="width:${dn/all.length*100}%"></i></div><span class="small muted num">${dn} / ${all.length}</span></div></section>
+  ${ls.map(l=>{const L=all.filter(q=>q.l===l),d=L.filter(wDone).length;return `<p class="sec-t">${lname(l)} ${esc(LT[l]||'')}（${d} / ${L.length}）</p>
+  <section class="list">${L.map((q,i)=>`<button class="nrow" data-wl="${l}" data-wi="${i}"><span class="ic">${wDone(q)?'✓':i+1}</span><span class="tx"><b>${esc(q.q.replace(/を?書きなさい。?$/,'').replace(/するコード$/,'する'))}</b><span><code>${esc(q.a[0].length>46?q.a[0].slice(0,46)+'…':q.a[0])}</code></span></span>${chev}</button>`).join('')}</section>`}).join('')}`;
+  app.querySelectorAll('[data-wl]').forEach(b=>b.onclick=()=>wOpen(+b.dataset.wl,+b.dataset.wi));
+}
 function renderLesson(){
   const l=CUR,sts=lessonSteps(l),p=lessonProg(l),i=LESSONS.indexOf(l),pv=LESSONS[i-1],nl=LESSONS[i+1];
   app.innerHTML=`
   <section class="phead"><span class="label">${lname(l)} ・ ${catName(L2C[l])}</span><h1>${LT[l]}</h1>
     <div class="row" style="gap:10px"><div class="bar2 ${p.d===p.n?'ok':''}" style="flex:1"><i style="width:${p.d/p.n*100}%"></i></div><span class="small muted num">${p.d} / ${p.n} ステップ</span></div></section>
   ${gramOf(l).length?`<section class="card pre"><span class="label">この回で使う用語（タップで使い方を見る）</span><div class="row">${gramOf(l).map(x=>`<button class="chip gchip" data-gw="${x.id}"><code>${esc(x.w)}</code></button>`).join('')}</div></section>`:''}
+  ${WQ().some(q=>q.l===l)?`<button class="nrow wentry" id="l-wc"><span class="ic">✏️</span><span class="tx"><b>この回のコードの書き方を習う</b><span>書き方教室 ・ ${WQ().filter(q=>q.l===l&&wDone(q)).length} / ${WQ().filter(q=>q.l===l).length} 書けた</span></span>${chev}</button>`:''}
   ${!p.next?`<div class="donebox">✓ この回は全部終わりました。もう一度やるのもOK！</div>`:''}
   <ol class="steps">${sts.map((s,j)=>{const inf=stepInfo(l,s.id),cur=p.next===s;
     return `<li class="step ${inf.done?'done':''} ${cur?'cur':''}"><span class="n">${inf.done?'✓':j+1}</span><div class="bd">
@@ -2278,6 +2407,10 @@ function catStats(cid){
 function renderTest(){
   const weakN=QS.filter(isWeak).length,cnt=k=>QS.filter(q=>q.k===k).length;
   app.innerHTML=`
+  <p class="sec-t">授業のかわりに（コード・SQLの書き方）</p>
+  <section class="list">
+    <button class="nrow wentry" id="t-wc"><span class="ic">✏️</span><span class="tx"><b>書き方教室（授業のかわり）</b><span>見本 → 写す → 穴うめ → 何も見ずに。1つずつ書けるようになる ・ ${WQ().filter(wDone).length} / ${WQ().length}</span></span>${chev}</button>
+  </section>
   <p class="sec-t">あそんで覚える</p>
   <section class="list">
     <button class="nrow" id="t-game"><span class="ic">${ICON.game}</span><span class="tx"><b>ゲーム：DB4 クエスト</b><span>${S.quest&&S.quest.best?`最高 ${S.quest.best}階 ・ もっと奥へ！`:'問題に答えてモンスターをたおすRPG'}</span></span>${chev}</button>
@@ -2310,6 +2443,7 @@ function renderTest(){
     else{const L=QS.filter(q=>q.k==='d'&&q.c===c);startQuiz([...L.filter(q=>q.ex).sort((a,b)=>a.ex-b.ex),...shuffle(L.filter(q=>!q.ex))],`コード・SQL書き込み：${catName(c)}`)}});
   app.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{const c=+b.dataset.cat;startQuiz(shuffle(QS.filter(q=>q.c===c&&!q.x)).slice(0,10),`${catName(c)} 10問`)});
   document.getElementById('t-set').onclick=()=>go('setup');
+  document.getElementById('t-wc').onclick=()=>{WC.l=null;go('wclass')};
 }
 /* カルテを授業の順番（回 → 問番号）に並べる */
 const karteOrdered=()=>QS.filter(q=>q.k==='r').sort((a,b)=>a.l-b.l||a.src-b.src);

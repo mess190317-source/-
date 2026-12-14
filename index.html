@@ -85,6 +85,8 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var
 :root.calm *,:root.calm *::before,:root.calm *::after{animation:none!important;transition:none!important}
 /* ゲームの画面だけ RPG 風のドット文字（コードは等幅のまま） */
 body[data-view="game"] #app,body[data-view="game"] #modal,body[data-view="game"] .qdmg{font-family:var(--f-game)}
+/* ただし問題・選択肢・答えと解説は読みやすさ優先で、ふだんの丸ゴシック（ユーザーの希望） */
+body[data-view="game"] .gq,body[data-view="game"] .qmiss,body[data-view="game"] .gmiss{font-family:var(--f-ui)}
 /* ゲーム（DB4 クエスト）。バトル画面はライト・ダークどちらでも夜のダンジョン（白い文字） */
 body[data-view="game"] .tabs{display:none}
 .qtitle{background:radial-gradient(ellipse at 50% 120%,var(--hero-mid),var(--hero-start) 70%);color:#fff;border-radius:var(--radius-card);padding:22px 20px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow);text-align:center;align-items:center}
@@ -1378,7 +1380,7 @@ R(19,10,`CommandBuilder の GetUpdateCommand() メソッドは、どんな情報
   公開ページ（github.io）では version.json を見て、新しい版があれば
   問題を解いていないタイミングでローディング画面を出して自動で読み直す。
   版を上げるときは APP_VER と version.json を同じ値にする。 */
-const APP_VER='2026-12-14.4';
+const APP_VER='2026-12-14.5';
 let UPD=null;
 const SAFE_VIEWS=['home','lessons','lesson','gram','test','record','setup'];
 const isPages=/\.github\.io$/.test(location.hostname);
@@ -1405,6 +1407,7 @@ setInterval(checkUpdate,5*60*1000);
 
 /* ===== お知らせ（アップデート内容）。新しいものを上に足す ===== */
 const NEWS=[
+ {v:'2026-12-14.5',d:'12月14日',t:'ゲームの問題を見やすい字にもどしました',items:['DB4 クエストの問題・選択肢・答えと解説は、ふだんと同じまるい字にしました','モンスターの名前や HP、タイトル画面などはRPG風の字のままです']},
  {v:'2026-12-14.4',d:'12月14日',t:'DB4 クエストで進化できるようになりました',items:['Lv.3 で「戦士・魔法使い・僧侶」、Lv.8 でさらに2つの道（剣士・狂戦士／賢者・時の魔導士／聖騎士・大神官）からえらんで進化します。Lv.12・16 で名前と見た目がもっと強くなります','えらんだ道でしかおぼえない特技があります。バトル中に押して使う【わざ】（見やぶり・ヒール・強打・時よ止まれ）も','主人公が登場して、職業ごとに攻撃のしかたが変わります。会心・強打・たおしたときの演出もパワーアップ','文字を変えました：アプリ全体はまるい字、ゲームはRPG風のドット文字です','進化はタイトル画面の「進化をえらびなおす」で、いつでもやりなおせます']},
  {v:'2026-12-14.3',d:'12月14日',t:'DB4 クエストが遊びやすくなりました',items:['答えを選ぶあいだは、モンスターが上の小さいバーになって、四択がぜんぶ画面に入るようにしました','答えを選ぶと、モンスターが大きく出てきて、攻撃のようすが見えます','新しい階に入ったときは、まずモンスターを大きく見せてから問題になります（そのあいだ時間はへりません）']},
  {v:'2026-12-14.2',d:'12月14日',t:'カルテの問題を1問だけで分かるようにしました',items:['「問1のオブジェクトを〜」のように、前の問題を覚えていないと解けない問題を26問直しました','かわりに「BindingManagerBase オブジェクトを〜」のように、何のことか問題文に書くようにしました','答えは変わっていません。今までの記録もそのまま残ります']},

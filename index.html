@@ -156,6 +156,16 @@ body[data-view="game"] .tabs{display:none}
 .gmiss{display:flex;flex-direction:column;gap:10px;margin:8px 0 0;padding:0;list-style:none}
 .gmiss li{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:14px}
 .gmiss .a{color:var(--ok);font-weight:700}
+.qhero{display:flex;flex-direction:column;gap:10px}
+.qlv{font-weight:700;color:var(--accent);font-size:16px}
+.qperks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.qperks li{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px 12px;color:var(--sub)}
+.qperks li.on{border-color:var(--badge-border);background:var(--gold-soft);color:var(--ink)}
+.qperks li>span:last-child{display:flex;flex-direction:column;font-size:13px;line-height:1.5}
+.qperks b{font-size:14px}
+.qperks .pi{font-size:20px;width:26px;text-align:center}
+.qdmg small,.qdmg.lv{text-shadow:0 2px 0 hsl(252 46% 11%),0 0 10px #000}
+.qdmg.lv{font-size:28px;color:hsl(42 100% 70%);top:20%;animation-duration:1.8s}.qdmg.lv small{color:#fff;white-space:normal;text-align:center;max-width:300px}
 .qdex{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
 .qd{border:1px solid var(--line);border-radius:14px;padding:8px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;background:var(--card)}
 .qd.boss{border-color:var(--badge-border);background:var(--gold-soft)}
@@ -1270,7 +1280,7 @@ R(19,10,`問9のメソッドは、どんな情報をもとに UpdateCommand を�
   公開ページ（github.io）では version.json を見て、新しい版があれば
   問題を解いていないタイミングでローディング画面を出して自動で読み直す。
   版を上げるときは APP_VER と version.json を同じ値にする。 */
-const APP_VER='2026-12-13.8';
+const APP_VER='2026-12-14.1';
 let UPD=null;
 const SAFE_VIEWS=['home','lessons','lesson','gram','test','record','setup'];
 const isPages=/\.github\.io$/.test(location.hostname);
@@ -1297,6 +1307,7 @@ setInterval(checkUpdate,5*60*1000);
 
 /* ===== お知らせ（アップデート内容）。新しいものを上に足す ===== */
 const NEWS=[
+ {v:'2026-12-14.1',d:'12月14日',t:'DB4 クエストにレベルが反映されるようになりました',items:['アプリのレベルが、そのまま勇者のレベルになります。レベルが高いほど HP と攻撃力が上がります','レベルに合わせて「見習い → 戦士 → 騎士 → 勇者 → 英雄 → 伝説の勇者」と称号が変わります','Lv.3・5・7・10・13・16 で特技をおぼえます（ふっかつ など）','ゲーム中にレベルが上がると、その場で HP 全回復！ ふだんの勉強の XP もちゃんと役に立ちます']},
  {v:'2026-12-13.8',d:'12月13日',t:'DB4 クエストに新しいモンスターが来ました',items:['キャッシュ・バット、ミミック・テーブル、無限ループ・ワーム、タイムアウト・アイ、例外ロボ など12体がふえました（ぜんぶで20体）','新しいボス「トランザクション・クラーケン」「コミット大魔王」なども登場します（ボスは6体）','「モンスター図鑑」ができました。会ったモンスターが登録されます。ぜんぶ集めよう']},
  {v:'2026-12-13.7',d:'12月13日',t:'ゲーム「DB4 クエスト」ができました',items:['問題に正解するとモンスターに攻撃、まちがえると攻撃されるダンジョンRPGです（ホームか「テスト」タブから）','連続で正解すると強くなり、会心の一撃も出ます','5階ごとにボスが出ます。たおすたびに剣・盾・薬などのパワーアップを1つえらべます','まちがえたときは答えと解説が出るので、遊びながら覚えられます','前のゲーム（60秒タイムアタック）はなくなりました']},
  {v:'2026-12-13.5',d:'12月13日',t:'設定ボタンができました',items:['右上の歯車ボタンで設定を開けます','効果音のオン・オフ、音の大きさ（小・ふつう・大）を選べます','画面の色を「自動・ライト・ダーク」から選べます','ノートの赤シートを最初からオンにするか、動き（アニメーション・紙吹雪）をへらすかも選べます']},
@@ -2268,6 +2279,30 @@ const REWARDS=[
  {id:'life',i:'❤️',n:'命の実',d:'最大HP +25（その分回復）',ok:()=>true,f:()=>{G.max+=25;G.hp+=25}},
  {id:'crit',i:'🍀',n:'幸運のお守り',d:'会心の一撃が出やすくなる',ok:()=>G.luck<.5,f:()=>{G.luck+=.15}}
 ];
+/* アプリのレベル（XP）がそのまま勇者のレベル。レベルが上がると強くなり、特技もふえる */
+const QPERKS=[
+ {lv:3,i:'🃏',n:'目利き',d:'パワーアップの候補が4つになる',f:g=>{g.choices=4}},
+ {lv:5,i:'🍀',n:'幸運',d:'会心の一撃が出やすい',f:g=>{g.luck+=.1}},
+ {lv:7,i:'🛡️',n:'鉄の守り',d:'受けるダメージ -10%',f:g=>{g.def=Math.min(.6,g.def+.1)}},
+ {lv:10,i:'⏳',n:'落ち着き',d:'考える時間 +5秒',f:g=>{g.qt+=5}},
+ {lv:13,i:'✨',n:'ふっかつ',d:'HPが0になっても、1回だけ半分で立ち上がる',f:g=>{g.revive++}},
+ {lv:16,i:'⚔️',n:'達人',d:'攻撃力 +20%',f:g=>{g.atk+=.2}}];
+const QTITLES=[[1,'見習い'],[3,'戦士'],[5,'騎士'],[8,'勇者'],[12,'英雄'],[16,'伝説の勇者']];
+const qTitle=lv=>QTITLES.filter(t=>lv>=t[0]).pop()[1];
+const qHPof=lv=>QHP+(lv-1)*8,qATKof=lv=>1+(lv-1)*.05;
+function questGain(n){
+  if(!n||!G)return;const b=levelOf(S.xp).lv;S.xp=(S.xp||0)+n;G.xp+=n;save();
+  const a=levelOf(S.xp).lv;if(a>b)questLevelUp(b,a);
+}
+function questLevelUp(b,a){
+  G.max+=qHPof(a)-qHPof(b);G.atk+=qATKof(a)-qATKof(b);G.hp=G.max;G.lv=a;
+  const np=QPERKS.filter(p=>p.lv>b&&p.lv<=a);np.forEach(p=>p.f(G));
+  setTimeout(()=>{if(!G||view!=='game')return;sfx('levelup');
+    fx(`<small>${np.length?`特技「${np.map(p=>p.n).join('・')}」をおぼえた！`:'HP 全回復！'}</small>Lv.${a} UP!`,'qdmg lv',1800);
+    questHUD()},700);
+}
+function questHUD(){const hb=document.getElementById('hhpb'),ht=document.getElementById('hhp'),hl=document.getElementById('hlv');
+  if(hb)hb.style.width=bar(G.hp,G.max);if(ht)ht.textContent=`HP ${G.hp} / ${G.max}`;if(hl)hl.textContent=`Lv.${G.lv} ${qTitle(G.lv)}`}
 function qdex(){const g=S.quest||(S.quest={best:0,plays:0,kills:0});if(!g.seen)g.seen={};return g}
 /* 図鑑：会ったモンスターは絵と名前、まだのものはシルエット */
 function questDex(){const d=qdex(),all=MONS.concat(BOSSES.map(b=>Object.assign({boss:1},b))),met=all.filter(m=>m.n in d.seen).length;
@@ -2291,6 +2326,14 @@ function questTitle(){
     <div class="gbest"><span>最高 ${g.best||0}階</span><span>たおした数 ${g.kills||0}</span></div>
     <button class="btn primary" id="gstart" ${n?'':'disabled'}>冒険に出る ›</button>
   </section>
+  ${(()=>{const L=levelOf(S.xp||0),lv=L.lv,nx=QPERKS.find(p=>p.lv>lv);return `<section class="card qhero">
+    <div class="row between" style="align-items:baseline"><h2 style="font-size:17px;margin:0">あなたの強さ</h2><span class="qlv">Lv.${lv} ${qTitle(lv)}</span></div>
+    <div class="lv-bar" aria-hidden="true"><i style="width:${L.rest/L.need*100}%"></i></div>
+    <p class="small muted" style="margin:0">次のレベルまで あと ${L.need-L.rest} XP（ふだんの勉強でもゲームでもたまる）</p>
+    <div class="gstats"><div><b class="num">${qHPof(lv)}</b><span>最大HP</span></div><div><b class="num">×${qATKof(lv).toFixed(2)}</b><span>攻撃力</span></div><div><b class="num">${QPERKS.filter(p=>p.lv<=lv).length}/${QPERKS.length}</b><span>特技</span></div></div>
+    <ul class="qperks">${QPERKS.map(p=>`<li class="${p.lv<=lv?'on':''}"><span class="pi">${p.lv<=lv?p.i:'🔒'}</span><span><b>Lv.${p.lv} ${p.n}</b><span>${p.d}</span></span></li>`).join('')}</ul>
+    ${nx?`<p class="small" style="margin:0">あと <b>${nx.lv-lv}</b> レベルで特技「${nx.n}」！</p>`:''}
+  </section>`})()}
   <section class="card">
     <h2 style="font-size:17px;margin:0 0 8px">あそびかた</h2>
     <ul class="grules">
@@ -2299,6 +2342,7 @@ function questTitle(){
       <li>モンスターをたおすと次の階へ。<b>5階ごとにボス</b>が出る</li>
       <li>たおすたびに、<b>パワーアップ</b>（剣・盾・薬など）を1つえらべる</li>
       <li>HP が 0 になったら冒険はおしまい。何階まで行けるかな？</li>
+      <li>アプリの<b>レベル</b>が高いほど、HP・攻撃力が上がり、<b>特技</b>もおぼえる。ゲーム中にレベルが上がると HP 全回復！</li>
     </ul>
   </section>
   <section class="card">
@@ -2312,7 +2356,9 @@ function questTitle(){
 }
 function questStart(){
   const pool=shuffle(gamePool());if(!pool.length)return;
-  G={phase:'play',pool,pi:0,floor:0,hp:QHP,max:QHP,atk:1,def:0,qt:QTIME,luck:.15,combo:0,maxCombo:0,ok:0,ng:0,kills:0,xp:0,miss:[],got:[]};
+  const lv=levelOf(S.xp||0).lv;
+  G={phase:'play',pool,pi:0,floor:0,lv,lv0:lv,hp:qHPof(lv),max:qHPof(lv),atk:qATKof(lv),def:0,qt:QTIME,luck:.15,choices:3,revive:0,combo:0,maxCombo:0,ok:0,ng:0,kills:0,xp:0,miss:[],got:[]};
+  QPERKS.filter(p=>p.lv<=lv).forEach(p=>p.f(G));
   sfx('start');questFloor();
 }
 function questFloor(){
@@ -2353,7 +2399,7 @@ function questDraw(){
     <div class="qs-stage"><div class="qmon" id="qmon">${sprite(m.f,m.h)}</div><div id="qfx"></div>
       ${G.intro?`<div class="qs-intro">${esc(G.intro)}</div>`:''}</div>
     <div class="qs-me">
-      <div class="qs-row"><b>あなた</b><span class="num" id="hhp">HP ${G.hp} / ${G.max}</span>${G.combo>=2?`<span class="combo">🔥 ${G.combo}連続</span>`:''}</div>
+      <div class="qs-row"><b id="hlv">Lv.${G.lv} ${qTitle(G.lv)}</b><span class="num" id="hhp">HP ${G.hp} / ${G.max}</span>${G.combo>=2?`<span class="combo">🔥 ${G.combo}連続</span>`:''}</div>
       <div class="qs-hp"><i id="hhpb" style="width:${bar(G.hp,G.max)}"></i></div>
       <div class="qs-tm" aria-hidden="true"><i id="qtime"></i></div>
     </div>
@@ -2386,16 +2432,19 @@ function questAnswer(oi){
     replay(document.getElementById('qmon'),'hit');
     const mb=document.getElementById('mhp');if(mb)mb.style.width=bar(m.hp,m.max);
     if(G.combo===5||G.combo%10===0){const n=G.combo;setTimeout(()=>sfx('combo',n),300)}
+    questGain(3);
     if(m.hp<=0)setTimeout(questKill,650);
     else setTimeout(()=>{if(view==='game'&&G&&G.phase==='play')questNext()},850);
   }else{
     G.ng++;G.combo=0;G.miss.push(q);
     const d=Math.round(m.atk*(1-G.def)*(.9+Math.random()*.2));G.hp=Math.max(0,G.hp-d);
+    const rev=G.hp<=0&&G.revive>0;if(rev){G.revive--;G.hp=Math.round(G.max/2)}
     sfx(oi<0?'warn':'ng');
     setTimeout(()=>{if(!G||view!=='game')return;sfx('hurt');
       replay(document.getElementById('qmon'),'atk');replay(document.getElementById('qscene'),'hurt');
       fx(`-${d}`,'qdmg me',1000);
-      const hb=document.getElementById('hhpb'),ht=document.getElementById('hhp');if(hb)hb.style.width=bar(G.hp,G.max);if(ht)ht.textContent=`HP ${G.hp} / ${G.max}`},250);
+      const hb=document.getElementById('hhpb'),ht=document.getElementById('hhp');const hv=rev?0:G.hp;if(hb)hb.style.width=bar(hv,G.max);if(ht)ht.textContent=`HP ${hv} / ${G.max}`;
+      if(rev)setTimeout(()=>{if(!G||view!=='game')return;sfx('heal');fx('<small>特技「ふっかつ」！</small>立ち上がった！','qdmg lv',1600);questHUD()},900)},250);
     const a=document.getElementById('qafter'),dead=G.hp<=0;
     a.innerHTML=`<div class="qmiss"><b>${oi<0?'時間切れ！':'ざんねん！'}</b> 答えは「${optHTML(q.o[0])}」${q.e?`<p class="small">${esc(q.e)}</p>`:''}</div><button class="btn primary big" id="qgo">${dead?'結果を見る ›':'つづける ›'}</button>`;
     const go=document.getElementById('qgo');go.onclick=()=>dead?questOver('dead'):questNext();
@@ -2405,19 +2454,19 @@ function questAnswer(oi){
 function questKill(){
   if(!G||view!=='game')return;const m=G.mon;
   G.kills++;{const d=qdex(),k=m.n.replace(/ 改$/,'');d.seen[k]=(d.seen[k]||0)+1}
-  const xp=m.boss?40:10;G.xp+=xp;
+  const xp=m.boss?40:10;
   replay(document.getElementById('qmon'),'die');sfx(m.boss?'done':'win');
   fx(`<small>${esc(m.n)}を たおした！</small>+${xp} XP`,'qdmg win',1400);
   if(m.boss&&!RM())setTimeout(confetti,200);
-  G.hp=Math.min(G.max,G.hp+10);
-  setTimeout(()=>{if(!G||view!=='game')return;G.phase='reward';G.offer=shuffle(REWARDS.filter(r=>r.ok())).slice(0,3);questReward();window.scrollTo(0,0)},m.boss?1600:1200);
+  G.hp=Math.min(G.max,G.hp+10);questGain(xp);
+  setTimeout(()=>{if(!G||view!=='game')return;G.phase='reward';G.offer=shuffle(REWARDS.filter(r=>r.ok())).slice(0,G.choices);questReward();window.scrollTo(0,0)},m.boss?1600:1200);
 }
 function questReward(){
   app.innerHTML=`
   <section class="qscene calm"><div class="qs-clear"><span>${G.floor}階 クリア！</span><small>HP ${G.hp} / ${G.max} ・ 次は ${G.floor+1}階${(G.floor+1)%5===0?'（ボス！）':''}</small></div></section>
   <p class="sec-t">パワーアップを1つえらぼう</p>
   <section class="qrw">${G.offer.map((r,i)=>`<button class="qrw-b" data-rw="${i}"><span class="ri">${r.i}</span><span class="tx"><b>${r.n}</b><span>${r.d}</span></span></button>`).join('')}</section>
-  <p class="small muted">攻撃力 ×${G.atk.toFixed(2)} ・ 盾 ${Math.round(G.def*100)}% ・ 考える時間 ${G.qt}秒</p>`;
+  <p class="small muted">Lv.${G.lv} ・ 攻撃力 ×${G.atk.toFixed(2)} ・ 盾 ${Math.round(G.def*100)}% ・ 考える時間 ${G.qt}秒</p>`;
   app.querySelectorAll('[data-rw]').forEach(b=>b.onclick=()=>{const r=G.offer[+b.dataset.rw];r.f();G.got.push(r.i);sfx(r.id==='heal'||r.id==='life'?'heal':'on');questFloor()});
 }
 function gameQuit(){
@@ -2430,10 +2479,9 @@ function questOver(why){
   if(!G||G.phase==='end')return;clearInterval(G.iv);G.phase='end';G.why=why;
   const g=qdex();g.plays++;g.kills=(g.kills||0)+G.kills;
   G.reach=G.floor;G.isBest=G.reach>(g.best||0);if(G.isBest)g.best=G.reach;
-  const before=levelOf(S.xp).lv;G.xp+=G.ok*3;S.xp=(S.xp||0)+G.xp;const after=levelOf(S.xp).lv;G.lvUp=after>before?after:0;
+  const after=levelOf(S.xp||0).lv;G.lvUp=after>G.lv0?after:0;
   save();questEnd();window.scrollTo(0,0);
   sfx(G.isBest?'done':'over');if(G.isBest&&!RM())setTimeout(confetti,250);
-  if(G.lvUp)setTimeout(()=>sfx('levelup'),1000);
 }
 function questEnd(){
   const g=S.quest||{},n=G.ok+G.ng;
@@ -2445,7 +2493,7 @@ function questEnd(){
     ${G.isBest?`<span class="gnew">🏆 最高記録！</span>`:`<p class="small muted" style="margin:0">最高 ${g.best||0}階</p>`}
     <div class="gstats"><div><b class="num">${G.kills}</b><span>たおした</span></div><div><b class="num">${n?Math.round(G.ok/n*100):0}%</b><span>正答率</span></div><div><b class="num">+${G.xp}</b><span>XP</span></div></div>
     ${G.got.length?`<p class="small muted" style="margin:0">手に入れたもの ${G.got.join(' ')}</p>`:''}
-    ${G.lvUp?`<p style="margin:0;font-weight:700">レベルアップ！ Lv.${G.lvUp}</p>`:''}
+    ${G.lvUp?`<p style="margin:0;font-weight:700">レベルアップ！ Lv.${G.lv0} → Lv.${G.lvUp}（${qTitle(G.lvUp)}）</p>`:''}
     <div class="row" style="width:100%;gap:8px"><button class="btn" id="gtop" style="flex:1">もどる</button><button class="btn primary" id="gagain" style="flex:2">もう一度 ›</button></div>
   </section>
   ${G.miss.length?`<section class="card"><h2 style="font-size:17px;margin:0">まちがえた問題（${G.miss.length}問）</h2><ul class="gmiss">${G.miss.map(q=>`<li><div>${qHTML(q.q)}</div><div class="a">答え：${optHTML(q.o[0])}</div>${q.e?`<div class="small muted">${esc(q.e)}</div>`:''}</li>`).join('')}</ul></section>`:''}`;

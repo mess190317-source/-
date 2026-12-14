@@ -346,15 +346,24 @@ p{margin:0}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .label{font-size:12px;letter-spacing:.06em;color:var(--sub);font-weight:700}
 .wentry{border:1.5px solid var(--accent)!important;background:var(--accent-soft)!important}
-.wsteps{list-style:none;display:flex;gap:4px;padding:0;margin:8px 0 0}.wsteps li{flex:1;display:flex}.wsteps button{flex:1;text-align:center;font-size:12px;font-weight:700;color:var(--sub);padding:6px 2px;border-radius:10px;background:var(--quiet-surface,var(--card));border:1px solid var(--line)}
-.wsteps button b{display:block;font-size:14px}.wsteps button.cur{background:var(--accent);color:#fff;border-color:transparent}.wsteps button.done{color:var(--ok,#1E7A4C)}
+/* 書き方教室：色は色相環のトークン（主役 252° 藍紫、穴うめ＝目立たせたい所は 42° 金、正解 142°、不正解 8°） */
+.wsteps{list-style:none;display:flex;gap:4px;padding:0;margin:8px 0 0}.wsteps li{flex:1;display:flex}
+.wsteps button{flex:1;text-align:center;font-size:12px;font-weight:700;color:var(--sub);padding:6px 2px;border-radius:10px;background:var(--quiet-surface);border:1px solid var(--line)}
+.wsteps button b{display:block;font-size:14px}.wsteps button.cur{background:var(--accent);color:var(--accent-ink);border-color:transparent}.wsteps button.done{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 35%,var(--line))}
 .wq p{margin:4px 0 0;font-weight:700;line-height:1.55}.wbody{display:flex;flex-direction:column;gap:12px}
-.wmodel{font-size:15px}.wtype{border-radius:10px;padding:10px 12px;background:var(--accent-soft);font-size:13.5px}.wtype div{font-family:var(--f-code);overflow-wrap:anywhere;margin-top:2px}
+.wmodel{font-size:15px}.wtype{border-radius:10px;padding:10px 12px;background:var(--accent-soft);color:var(--ink);font-size:13.5px}.wtype div{font-family:var(--f-code);overflow-wrap:anywhere;margin-top:2px}
 .wparts{display:flex;flex-direction:column;gap:6px}.wpart{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:baseline;font-size:13.5px;line-height:1.5}
-.wpart code{font-family:var(--f-code);font-weight:700;background:var(--code-bg);border:1px solid var(--line);border-radius:6px;padding:1px 6px;white-space:nowrap}
-.wfill{line-height:2.3}.wblank{font:inherit;font-family:var(--f-code);font-size:15px;border:none;border-bottom:2px solid var(--accent);background:var(--card);border-radius:4px;padding:1px 4px;max-width:100%;text-align:center}
-.wblank.ok{border-color:var(--ok,#1E7A4C);background:hsla(145 50% 45%/.14)}.wblank.ng{border-color:#E2483A;background:hsla(5 75% 55%/.12)}.wblank.shown{color:var(--sub)}
-.wfb{border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.55;background:var(--accent-soft)}.wfb.ok{background:hsla(145 50% 45%/.15)}.wfb.ng{background:hsla(5 75% 55%/.12)}.wfb pre{margin-top:6px}.wfb mark{background:#FFD45C;color:#1a1530;border-radius:3px;padding:0 2px}
+.wpart code{font-family:var(--f-code);font-weight:700;border:1px solid var(--line);border-radius:6px;padding:1px 6px;white-space:nowrap}
+/* コードのブロックはライトでもダークでも暗い面（252° 12%）なので、その上で読める明るさに固定 */
+.wfill{line-height:2.4}
+.wblank{font:inherit;font-family:var(--f-code);font-size:15px;color:hsl(252 28% 96%);caret-color:hsl(42 90% 66%);background:hsla(42,90%,60%,.16);border:none;border-bottom:2px solid hsl(42 90% 62%);border-radius:5px 5px 2px 2px;padding:1px 4px;max-width:100%;text-align:center}
+.wblank::placeholder{color:hsla(42,90%,75%,.55)}
+.wblank:focus{outline:2px solid hsl(252 90% 78%);outline-offset:1px;background:hsla(42,90%,60%,.24)}
+.wblank.ok{background:hsla(142,55%,50%,.2);border-color:hsl(142 58% 62%);color:hsl(142 60% 85%)}
+.wblank.ng{background:hsla(8,80%,60%,.22);border-color:hsl(8 82% 70%);color:hsl(8 85% 88%)}
+.wblank.shown{color:hsl(252 20% 72%)}
+.wfb{border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.55;background:var(--accent-soft);color:var(--ink)}.wfb.ok{background:var(--ok-soft)}.wfb.ng{background:var(--ng-soft)}.wfb pre{margin-top:6px}
+.wfb mark{background:hsl(42 90% 66%);color:hsl(252 40% 13%);border-radius:3px;padding:0 2px}
 .sec-t{font-size:13px;color:var(--sub);font-weight:700;margin:6px 2px -6px}
 .pill{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
 .pill.ok{background:var(--ok-soft);color:var(--ok)}
@@ -1423,7 +1432,7 @@ R(19,10,`CommandBuilder の GetUpdateCommand() メソッドは、どんな情報
   公開ページ（github.io）では version.json を見て、新しい版があれば
   問題を解いていないタイミングでローディング画面を出して自動で読み直す。
   版を上げるときは APP_VER と version.json を同じ値にする。 */
-const APP_VER='2026-12-14.14';
+const APP_VER='2026-12-14.15';
 let UPD=null;
 const SAFE_VIEWS=['home','lessons','lesson','gram','test','record','setup'];
 const isPages=/\.github\.io$/.test(location.hostname);
@@ -1450,6 +1459,7 @@ setInterval(checkUpdate,5*60*1000);
 
 /* ===== お知らせ（アップデート内容）。新しいものを上に足す ===== */
 const NEWS=[
+ {v:'2026-12-14.15',d:'12月14日',t:'書き方教室の穴うめを見やすくしました',items:['穴は金色、正解は緑、まちがいは赤（アプリの色にそろえました）','白い四角をやめて、暗いコードの中でも読みやすくしました']},
  {v:'2026-12-14.14',d:'12月14日',t:'書き方教室を直しました',items:['授業ページの「この回のコードの書き方を習う」をおしても開かなかったのを直しました','書き方教室の ①見本 ②写す ③穴うめ ④何も見ずに をタップして、好きなステップにとべるようにしました']},
  {v:'2026-12-14.13',d:'12月14日',t:'書き方教室ができました',items:['授業に出ていなくても、コード・SQLを1つずつ書けるように練習できます','① 見本と部品の意味を見る → ② 見本を写す → ③ 穴うめ → ④ 何も見ずに書く の4ステップ','テストの「コード・SQL書き込み」と、各回の授業ページから入れます']},
  {v:'2026-12-14.12',d:'12月14日',t:'書く問題の経験値（XP）をふやしました',items:['コード・SQLを書く問題は、XP が3倍になりました','単語を書く問題・コードの穴埋めは、XP が2倍になりました','むずかしい問題ほどレベルが上がりやすくなり、DB4 クエストの主人公も早く進化します']},
@@ -2143,7 +2153,7 @@ function renderWclass(){
     <textarea class="ans-input" id="wans" rows="3" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="ここに書く"></textarea>
     <div id="wfb"></div><button class="btn primary big" id="wchk">たしかめる</button>`;
   else if(WC.step===3){const bl=wBlanks(a);let html=esc(a);let n=0;
-    bl.forEach(k=>{html=html.replace(new RegExp('(?<![A-Za-z0-9_])'+wEsc(esc(k))+'(?![A-Za-z0-9_])','g'),()=>`<input class="wblank" data-k="${esc(k)}" data-n="${n++}" size="${Math.max(3,k.length)}" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" aria-label="穴">`)});
+    bl.forEach(k=>{html=html.replace(new RegExp('(?<![A-Za-z0-9_])'+wEsc(esc(k))+'(?![A-Za-z0-9_])','g'),()=>`<input class="wblank" data-k="${esc(k)}" data-n="${n++}" size="${Math.max(3,k.length)}" placeholder="？" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" aria-label="穴">`)});
     body=`<p class="small muted" style="margin:0">あいているところに入るキーワードを書こう。</p>${ty}
     <pre class="code wmodel wfill">${html}</pre>
     <div id="wfb"></div><div class="row" style="gap:8px"><button class="btn" id="wshow" style="flex:1">答えを見る</button><button class="btn primary" id="wchk" style="flex:2">たしかめる</button></div>`}

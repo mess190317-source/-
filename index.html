@@ -132,6 +132,18 @@ body[data-view="game"] .tabs{display:none}
 .qs-intro{position:absolute;inset:auto 0 40%;text-align:center;font-weight:700;font-size:26px;color:hsl(42 100% 70%);text-shadow:0 2px 8px #000;animation:qintro 1.4s ease forwards;pointer-events:none}
 @keyframes qintro{0%{opacity:0;transform:scale(1.6)}20%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0}}
 .qs-me{display:flex;flex-direction:column;gap:5px}
+/* 選ぶあいだは小さいバー（四択が画面に入るように）。選んだら大きくもどして攻撃を見せる */
+.qscene.qmini{padding:9px 98px 9px 14px;gap:4px;position:sticky;top:62px;z-index:5}
+/* ゲームの問題カードは少しつめて、四択がスマホの画面に入りやすくする（文字は13px以上・ボタンは44px以上） */
+body[data-view="game"] .gq{padding:12px 14px;gap:8px}
+body[data-view="game"] .gq .qtext{font-size:16px;line-height:1.55}
+body[data-view="game"] .gq .opts{gap:7px}
+body[data-view="game"] .gq .opt{padding:9px 12px;min-height:46px;font-size:15px;line-height:1.45}
+.qscene.qmini .qs-stage{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:76px;height:76px}
+.qscene.qmini .qmon,.qscene.boss.qmini .qmon{width:72px;height:72px}
+.qscene.qmini .qs-row{flex-wrap:wrap;row-gap:0}
+.qmon.grow{animation:qgrow .3s ease-out}
+@keyframes qgrow{0%{transform:scale(.55);opacity:.6}100%{transform:none;opacity:1}}
 .qs-row{display:flex;align-items:center;gap:8px;font-size:14px}.qs-row .num{color:#fff}
 .qs-row .combo{margin-left:auto}
 .gq{display:flex;flex-direction:column;gap:12px}
@@ -1280,7 +1292,7 @@ R(19,10,`CommandBuilder の GetUpdateCommand() メソッドは、どんな情報
   公開ページ（github.io）では version.json を見て、新しい版があれば
   問題を解いていないタイミングでローディング画面を出して自動で読み直す。
   版を上げるときは APP_VER と version.json を同じ値にする。 */
-const APP_VER='2026-12-14.2';
+const APP_VER='2026-12-14.3';
 let UPD=null;
 const SAFE_VIEWS=['home','lessons','lesson','gram','test','record','setup'];
 const isPages=/\.github\.io$/.test(location.hostname);
@@ -1307,6 +1319,7 @@ setInterval(checkUpdate,5*60*1000);
 
 /* ===== お知らせ（アップデート内容）。新しいものを上に足す ===== */
 const NEWS=[
+ {v:'2026-12-14.3',d:'12月14日',t:'DB4 クエストが遊びやすくなりました',items:['答えを選ぶあいだは、モンスターが上の小さいバーになって、四択がぜんぶ画面に入るようにしました','答えを選ぶと、モンスターが大きく出てきて、攻撃のようすが見えます','新しい階に入ったときは、まずモンスターを大きく見せてから問題になります（そのあいだ時間はへりません）']},
  {v:'2026-12-14.2',d:'12月14日',t:'カルテの問題を1問だけで分かるようにしました',items:['「問1のオブジェクトを〜」のように、前の問題を覚えていないと解けない問題を26問直しました','かわりに「BindingManagerBase オブジェクトを〜」のように、何のことか問題文に書くようにしました','答えは変わっていません。今までの記録もそのまま残ります']},
  {v:'2026-12-14.1',d:'12月14日',t:'DB4 クエストにレベルが反映されるようになりました',items:['アプリのレベルが、そのまま勇者のレベルになります。レベルが高いほど HP と攻撃力が上がります','レベルに合わせて「見習い → 戦士 → 騎士 → 勇者 → 英雄 → 伝説の勇者」と称号が変わります','Lv.3・5・7・10・13・16 で特技をおぼえます（ふっかつ など）','ゲーム中にレベルが上がると、その場で HP 全回復！ ふだんの勉強の XP もちゃんと役に立ちます']},
  {v:'2026-12-13.8',d:'12月13日',t:'DB4 クエストに新しいモンスターが来ました',items:['キャッシュ・バット、ミミック・テーブル、無限ループ・ワーム、タイムアウト・アイ、例外ロボ など12体がふえました（ぜんぶで20体）','新しいボス「トランザクション・クラーケン」「コミット大魔王」なども登場します（ボスは6体）','「モンスター図鑑」ができました。会ったモンスターが登録されます。ぜんぶ集めよう']},
@@ -2377,13 +2390,13 @@ function questFloor(){
 function questNext(){
   if(G.pi>=G.pool.length){G.pool=shuffle(G.pool);G.pi=0}
   const q=G.pool[G.pi++];G.cur={q,order:shuffle(q.o.map((_,i)=>i)),pick:null,done:false};G.left=G.qt;G.lock=false;
-  questDraw();window.scrollTo(0,0);
+  questDraw();window.scrollTo(0,0);if(!G.hold)questFit();
   clearInterval(G.iv);G.last=performance.now();G.iv=setInterval(questTick,100);
 }
 function questTick(){
   if(view!=='game'||!G||G.phase!=='play'||G.cur.done){if(G)clearInterval(G.iv);return}
   const now=performance.now(),dt=Math.min(now-G.last,250)/1000;G.last=now;
-  if(document.hidden||document.querySelector('.ov'))return;
+  if(document.hidden||document.querySelector('.ov')||G.hold)return;
   G.left=Math.max(0,G.left-dt);
   const s=Math.ceil(G.left);if(s<=5&&s>0&&s!==G.warned){G.warned=s;sfx('warn')}
   questTimeBar();
@@ -2394,7 +2407,7 @@ function bar(v,m){return Math.max(0,v/m*100)+'%'}
 function questDraw(){
   const c=G.cur,q=c.q,m=G.mon;
   app.innerHTML=`
-  <section class="qscene${m.boss?' boss':''}" id="qscene" aria-label="バトル">
+  <section class="qscene${m.boss?' boss':''}${G.intro?'':' qmini'}" id="qscene" aria-label="バトル">
     <div class="qs-top"><span class="qs-floor">${G.floor}階</span><span class="qs-name">${esc(m.n)}</span></div>
     <div class="qs-mhp" aria-label="モンスターの HP"><i id="mhp" style="width:${bar(m.hp,m.max)}"></i></div>
     <div class="qs-stage"><div class="qmon" id="qmon">${sprite(m.f,m.h)}</div><div id="qfx"></div>
@@ -2412,30 +2425,35 @@ function questDraw(){
     ${q.code?`<pre class="code">${esc(q.code).replace(/___/g,'<span class="blank">？</span>')}</pre>`:''}
     <div class="opts" id="qopts">${c.order.map((oi,j)=>`<button class="opt" data-go="${oi}" data-nosnd><span class="k">${'アイウエオカ'[j]}</span><span>${optHTML(q.o[oi])}</span></button>`).join('')}</div>
   </section>`;
+  if(G.intro){G.hold=true;setTimeout(()=>{if(!G||G.cur!==c||c.done){if(G)G.hold=false;return}const s=document.getElementById('qscene');if(s)s.classList.add('qmini');G.hold=false;questFit()},RM()?400:1100)}
   G.intro='';questTimeBar();
   app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>questAnswer(+b.dataset.go));
 }
+function questFit(){const s=document.getElementById('qscene'),g=document.getElementById('gq'),o=document.getElementById('qopts');if(!s||!g||!o)return;const hd=document.querySelector('header'),hb=Math.max(0,hd?hd.getBoundingClientRect().bottom:0);s.style.top=(hb+6)+'px';window.scrollTo(0,0);const over=o.getBoundingClientRect().bottom+12-innerHeight;if(over<=0)return;const max=g.getBoundingClientRect().top-(hb+6+s.getBoundingClientRect().height)-8;window.scrollTo(0,Math.max(0,Math.min(over,max)))}
+function questBig(){const s=document.getElementById('qscene');if(!s||!s.classList.contains('qmini'))return 0;s.classList.remove('qmini');s.style.top='';replay(document.getElementById('qmon'),'grow');window.scrollTo({top:0,behavior:RM()?'auto':'smooth'});return RM()?0:320}
 function fx(html,cls,ms){const w=document.getElementById('qfx');if(!w)return;const e=document.createElement('div');e.className=cls;e.innerHTML=html;w.appendChild(e);setTimeout(()=>e.remove(),ms||900)}
 function replay(el,cls){if(!el)return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)}
 function questAnswer(oi){
   if(G.lock||G.phase!=='play')return;G.lock=true;
   const c=G.cur,q=c.q,m=G.mon,ok=oi>=0&&oi<q.n;c.pick=oi;c.done=true;clearInterval(G.iv);
-  record(q,ok);markToday();
+  record(q,ok);markToday();G.hold=false;
+  const wait=questBig();
   app.querySelectorAll('[data-go]').forEach(b=>{const v=+b.dataset.go;b.disabled=true;if(v<q.n)b.classList.add('right');else if(v===oi)b.classList.add('wrong','anim')});
   if(ok){
     G.ok++;G.combo++;G.maxCombo=Math.max(G.maxCombo,G.combo);
     const crit=G.combo>=3&&Math.random()<G.luck+(G.combo>=6?.15:0);
     let d=Math.round((26+Math.min(G.combo-1,6)*4)*G.atk*(crit?1.7:1)*(.9+Math.random()*.2));
     m.hp=Math.max(0,m.hp-d);
+    setTimeout(()=>{if(!G||view!=='game')return;
     sfx(crit?'crit':'hit');
     fx('<svg viewBox="0 0 120 120"><path d="M18 22 102 98"/><path d="M98 18 30 100"/></svg>','qslash'+(crit?' crit':''),500);
     fx(`${crit?'<small>会心の一撃！</small>':''}${d}`,'qdmg',1000);
     replay(document.getElementById('qmon'),'hit');
-    const mb=document.getElementById('mhp');if(mb)mb.style.width=bar(m.hp,m.max);
+    const mb=document.getElementById('mhp');if(mb)mb.style.width=bar(m.hp,m.max)},wait);
     if(G.combo===5||G.combo%10===0){const n=G.combo;setTimeout(()=>sfx('combo',n),300)}
     questGain(3);
-    if(m.hp<=0)setTimeout(questKill,650);
-    else setTimeout(()=>{if(view==='game'&&G&&G.phase==='play')questNext()},850);
+    if(m.hp<=0)setTimeout(questKill,650+wait);
+    else setTimeout(()=>{if(view==='game'&&G&&G.phase==='play')questNext()},1050+wait);
   }else{
     G.ng++;G.combo=0;G.miss.push(q);
     const d=Math.round(m.atk*(1-G.def)*(.9+Math.random()*.2));G.hp=Math.max(0,G.hp-d);
@@ -2445,7 +2463,7 @@ function questAnswer(oi){
       replay(document.getElementById('qmon'),'atk');replay(document.getElementById('qscene'),'hurt');
       fx(`-${d}`,'qdmg me',1000);
       const hb=document.getElementById('hhpb'),ht=document.getElementById('hhp');const hv=rev?0:G.hp;if(hb)hb.style.width=bar(hv,G.max);if(ht)ht.textContent=`HP ${hv} / ${G.max}`;
-      if(rev)setTimeout(()=>{if(!G||view!=='game')return;sfx('heal');fx('<small>特技「ふっかつ」！</small>立ち上がった！','qdmg lv',1600);questHUD()},900)},250);
+      if(rev)setTimeout(()=>{if(!G||view!=='game')return;sfx('heal');fx('<small>特技「ふっかつ」！</small>立ち上がった！','qdmg lv',1600);questHUD()},900)},250+wait);
     const a=document.getElementById('qafter'),dead=G.hp<=0;
     a.innerHTML=`<div class="qmiss"><b>${oi<0?'時間切れ！':'ざんねん！'}</b> 答えは「${optHTML(q.o[0])}」${q.e?`<p class="small">${esc(q.e)}</p>`:''}</div><button class="btn primary big" id="qgo">${dead?'結果を見る ›':'つづける ›'}</button>`;
     const go=document.getElementById('qgo');go.onclick=()=>dead?questOver('dead'):questNext();

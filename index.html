@@ -1413,7 +1413,7 @@ R(19,10,`CommandBuilder の GetUpdateCommand() メソッドは、どんな情報
   公開ページ（github.io）では version.json を見て、新しい版があれば
   問題を解いていないタイミングでローディング画面を出して自動で読み直す。
   版を上げるときは APP_VER と version.json を同じ値にする。 */
-const APP_VER='2026-12-14.11';
+const APP_VER='2026-12-14.12';
 let UPD=null;
 const SAFE_VIEWS=['home','lessons','lesson','gram','test','record','setup'];
 const isPages=/\.github\.io$/.test(location.hostname);
@@ -1440,6 +1440,7 @@ setInterval(checkUpdate,5*60*1000);
 
 /* ===== お知らせ（アップデート内容）。新しいものを上に足す ===== */
 const NEWS=[
+ {v:'2026-12-14.12',d:'12月14日',t:'書く問題の経験値（XP）をふやしました',items:['コード・SQLを書く問題は、XP が3倍になりました','単語を書く問題・コードの穴埋めは、XP が2倍になりました','むずかしい問題ほどレベルが上がりやすくなり、DB4 クエストの主人公も早く進化します']},
  {v:'2026-12-14.11',d:'12月14日',t:'バッジがふえました',items:['「3日連続」「7日連続」のバッジはなくしました','新しいバッジ19こ：50問正解・30問連続正解・10回クリア・全問制覇・正確な答え・コード書きの達人・模擬テスト90点／満点・レベル15・最終進化','ゲームのバッジ：はじめての勝利・10／20／30階とうたつ・ボスたいじ・ボスハンター・100体たいじ・モンスター博士・ひみつの職業（ゲームのおわりにもらえます）']},
  {v:'2026-12-14.10',d:'12月14日',t:'ボスと、職業ごとのパワーアップがふえました',items:['新しいボスが9体（ナル・ファントム、デッドロック・キメラ、ロールバック・フェニックス、正規化の熾天使 など）。ぜんぶで18体','階をクリアしたときのパワーアップに、自分の職業だけの「専用」が1つ追加されます（金色のカード）','職業ごとに専用のパワーアップがあります（例：戦士の鍛錬・魔力の結晶・天使の羽・竜の卵・星のかけら・勇者の紋章）']},
  {v:'2026-12-14.9',d:'12月14日',t:'Lv.16 の進化と Lv.20 の最終進化ができました',items:['Lv.16 でまた進化し、Lv.20 で最終進化します（例：竜騎士 → 竜王 → 神竜帝、剣豪 → 剣聖 → 剣神）','最終進化すると、その職業だけの奥義をおぼえます（剣神の太刀・神竜の息吹・永遠の時・大奇跡 など）','隠し職業も Lv.20 で最終進化します（神話の勇者・万獣の神・コードの創造主・魔神皇）','ゲーム中に進化すると、主人公の見た目もその場で変わります']},
@@ -2434,7 +2435,8 @@ const SPR={
  hydra:h=>`<path d="M60 67q-5-26-32-42m32 42q0-31 0-50m0 50q9-27 34-39" fill="none" stroke="hsl(${h} 55% 40%)" stroke-width="12" stroke-linecap="round"/><path d="M28 34q-19 3-19-12l9-13 19 5 6 15zM51 25q-9-16 8-22l18 7 3 16zM83 35q0-18 20-19l12 13-9 14z" fill="hsl(${h} 62% 48%)" stroke="hsl(${h} 75% 77%)" stroke-width="3"/><circle cx="22" cy="19" r="3" fill="#ffe27b"/><circle cx="69" cy="15" r="3" fill="#ffe27b"/><circle cx="104" cy="28" r="3" fill="#ffe27b"/><path d="M42 54q18 12 36 0l17 42q-35 20-70 0z" fill="hsl(${h} 52% 34%)" stroke="hsl(42 86% 64%)" stroke-width="3"/><path d="M37 73q23 17 46 0m-42 9q19 14 38 0m-34 9q15 10 30 0" fill="none" stroke="hsl(42 83% 70%)" stroke-width="3" stroke-dasharray="4 4"/><rect x="39" y="96" width="42" height="17" rx="5" fill="#192037" stroke="hsl(42 86% 64%)" stroke-width="2"/><text x="60" y="108" text-anchor="middle" font-size="11" font-family="monospace" font-weight="700" fill="#fff2b0">JOIN</text>`,
  lich:h=>`<path d="M27 53q3-36 33-40 30 4 33 40v42q-32 22-66 0z" fill="hsl(${h} 38% 24%)" stroke="hsl(${h} 50% 60%)" stroke-width="4"/><path d="M38 54q1-23 22-25 21 2 22 25v18q-22 19-44 0z" fill="hsl(42 25% 76%)"/><circle cx="49" cy="57" r="5" fill="hsl(262 90% 70%)"/><circle cx="71" cy="57" r="5" fill="hsl(262 90% 70%)"/><path d="m60 60-7 13h14zM49 83h22m-18 0v8m9-8v8m9-8v8" fill="none" stroke="#493c49" stroke-width="3"/><path d="M48 18 60 7l12 11" fill="none" stroke="hsl(42 90% 68%)" stroke-width="4"/><path d="M20 66q-12 10-7 35 14 10 31 2V68z" fill="hsl(252 42% 42%)" stroke="#e8d5a1" stroke-width="3"/><path d="M24 75h15m-15 7h15m-15 7h15" stroke="#fff0bd" stroke-width="2"/><path d="M82 79 97 95" stroke="hsl(42 90% 67%)" stroke-width="4"/>`,
  titan:h=>`<path d="M22 54 11 39l14-18 24 7m49 26 11-15-14-18-24 7" fill="hsl(${h} 44% 42%)" stroke="hsl(42 83% 62%)" stroke-width="4"/><path d="M34 43q26-17 52 0l9 54q-35 22-70 0z" fill="hsl(${h} 44% 35%)" stroke="hsl(42 88% 65%)" stroke-width="4"/><path d="M42 52 60 44l18 8-7 17H49z" fill="hsl(8 55% 44%)" stroke="#ffe7a1" stroke-width="3"/><path d="M44 69h32l10 28-26 14-26-14z" fill="hsl(${h} 40% 49%)" stroke="hsl(42 90% 67%)" stroke-width="3"/><path d="M60 69v35m-13-18h26" stroke="#fff0b8" stroke-width="4"/><path d="M42 22q4-18 18-18t18 18l-7 17H49z" fill="hsl(${h} 38% 27%)" stroke="hsl(42 88% 69%)" stroke-width="4"/><path d="M48 27h24m-12-7v18" stroke="#fff0b8" stroke-width="3"/><path d="m15 9 12 11-8 9 14 7m72-27L93 20l8 9-14 7" fill="none" stroke="#c7edff" stroke-width="4" stroke-linejoin="round"/>`,
- ora:h=>`<path d="M12 23 60 5l48 18v72l-48 20-48-20z" fill="hsl(218 48% 20%)" stroke="hsl(218 75% 68%)" stroke-width="5"/><path d="M19 30 60 15l41 15v58l-41 17-41-17z" fill="hsl(218 52% 27%)" stroke="hsl(218 65% 52%)" stroke-width="2"/><path d="M27 36q25 39 68 0M22 83q36-44 76 0M34 21q-16 39 4 77m48-77q16 39-4 77" fill="none" stroke="hsl(8 100% 61%)" stroke-width="4" opacity=".8"/><path d="M40 52q20-20 40 0v25q-20 22-40 0z" fill="hsl(8 75% 42%)"/><circle cx="51" cy="61" r="4" fill="#fff"/><circle cx="69" cy="61" r="4" fill="#fff"/><path d="M49 75q11-8 22 0" fill="none" stroke="#210b19" stroke-width="3"/><text x="60" y="94" text-anchor="middle" font-size="11" font-family="monospace" font-weight="700" fill="#ff787f">ORA-00600</text><path d="m17 18 7 4-7 4m86 68-7 4 7 4" fill="none" stroke="#ff626e" stroke-width="3"/>`,
+ ora:h=>`<path d="M12 23 60 5l48 18v72l-48 20-48-20z" fill="hsl(218 48% 20%)" stroke="hsl(218 75% 68%)" stroke-width="5"/><path d="M19 30 60 15l41 15v58l-41 17-41-17z" fill="hsl(218 52% 27%)" stroke="hsl(218 65% 52%)" stroke-width="2"/><path d="M27 36q25 39 68 0M22 83q36-44 76 0M34 21q-16 39 4 77m48-77q16 39-4 77" fill="none" stroke="hsl(8 100% 61%)" stroke-width="4" opacity=".8"/><path d="M40 52q20-20 40 0v25q-20 22-40 0z" fill="hsl(8 75% 42%)"/><circle cx="51" cy="61" r="4" fill="#fff"/><circle cx="69" cy="61" r="4" fill="#fff"/><path d="M49 75q11-8 22 0" fill="none" stroke="#210b19" stroke-width="3"/><text x="60" y="94" text-anchor="middle" font-size="11" font-family="monospace" font-weight="700" fill="#ff787f">ORA-00600</text><path d="m17 18 7 4-7 4m86 68-7 4 7 4" fill="none" stroke="#ff626e" stroke-width="3"/>`
+,
  phantom:h=>`<path d="M60 14c-24 0-39 19-39 43v55h78V57c0-24-15-43-39-43z" fill="hsl(${h} 60% 76%)" opacity=".56" stroke="hsl(${h} 72% 92%)" stroke-width="4"/><path d="M60 17v92" stroke="hsl(${h} 70% 90%)" stroke-width="3" opacity=".55"/><ellipse cx="45" cy="56" rx="6" ry="9" fill="#121222"/><ellipse cx="75" cy="56" rx="6" ry="9" fill="#121222"/><path d="M48 78q12-8 24 0" fill="none" stroke="#242037" stroke-width="4"/><path d="M25 29q-12-12-6-20m76 20q12-12 6-20" fill="none" stroke="hsl(${h} 80% 92%)" stroke-width="3"/><text x="60" y="35" text-anchor="middle" font-size="10" font-family="monospace" font-weight="700" fill="#fff" opacity=".9">NULL</text><circle cx="23" cy="29" r="3" fill="#fff"/><circle cx="97" cy="29" r="3" fill="#fff"/>`,
  chimera:h=>`<path d="M26 67q34-25 68 0l13 36H13z" fill="hsl(${h} 55% 38%)" stroke="hsl(${h} 78% 72%)" stroke-width="4"/><path d="M45 74 35 48m40 26 10-26" stroke="hsl(${h} 48% 48%)" stroke-width="13" stroke-linecap="round"/><path d="M12 48q-5-28 21-31 22 3 18 29l-8 12H21z" fill="hsl(${h} 62% 52%)" stroke="#e9caff" stroke-width="3"/><path d="M69 46q-4-26 18-29 26 3 21 31l-10 12H78z" fill="hsl(${h} 62% 52%)" stroke="#e9caff" stroke-width="3"/><path d="M26 41l9-2m-5 8 8-2m49-4-9-2m5 8-8-2" stroke="#fff" stroke-width="3"/><circle cx="31" cy="43" r="3" fill="#ffdf75"/><circle cx="89" cy="43" r="3" fill="#ffdf75"/><path d="M24 57q36 20 72 0M19 62q41 20 82 0M27 54l-4 10m18-4-4 10m23-6-4 10m22-15-4 10m17-14-4 10" fill="none" stroke="#d8c8a1" stroke-width="3"/>`,
  wyvern:h=>`<path d="M60 66Q37 22 8 19l17 35-18-4 29 36 24-5m0-15q23-44 52-47L95 54l18-4-29 36-24-5" fill="hsl(${h} 65% 42%)" stroke="hsl(${h} 82% 76%)" stroke-width="4" stroke-linejoin="round"/><path d="M47 53q13-12 26 0l11 38-24 18-24-18z" fill="hsl(${h} 58% 48%)" stroke="#ffe49c" stroke-width="3"/><path d="M45 58 29 43m46 15 16-15" stroke="hsl(${h} 60% 46%)" stroke-width="10" stroke-linecap="round"/><path d="M51 43q9-17 19 0l-3 17H54z" fill="hsl(${h} 72% 58%)"/><circle cx="56" cy="48" r="3" fill="#fff"/><circle cx="65" cy="48" r="3" fill="#fff"/><path d="M46 92q-20 15-23 3-2-8 11-9" fill="none" stroke="hsl(${h} 62% 55%)" stroke-width="5"/><path d="m17 82 22 5-15 17 1-11z" fill="#fff0b0" stroke="hsl(${h} 85% 68%)" stroke-width="3"/>`,
@@ -2674,7 +2676,8 @@ function heroSprite(k,tier){
     hero:'<path d="m84 91 19-53 7 2-14 55-8 4z" fill="#e6f7ff" stroke="#fff" stroke-width="2"/><path d="m82 78 15 5m-19 0 13 6" stroke="'+gold+'" stroke-width="4"/><path d="m101 38 7-12 4 14z" fill="'+gold+'"/>',
     tamer:'<path d="M87 92q23-10 16-38-2-10 8-17" fill="none" stroke="hsl(30 54% 68%)" stroke-width="4" stroke-linecap="round"/><path d="M17 88q14-20 21 0m-17-4-5-10m15 10 6-11" fill="none" stroke="hsl(42 85% 67%)" stroke-width="3" stroke-linecap="round"/>',
     debugger:'<circle cx="27" cy="75" r="16" fill="none" stroke="hsl(42 90% 68%)" stroke-width="5"/><circle cx="27" cy="75" r="9" fill="hsl(8 58% 45%)" opacity=".72"/><path d="m38 87 13 12" stroke="hsl(42 90% 68%)" stroke-width="5" stroke-linecap="round"/>',
-    demon:'<path d="M88 95 92 43" stroke="hsl(282 30% 24%)" stroke-width="6"/><path d="m91 41 10-17 8 5-7 16 8 31-7 15-12-9-9 9-4-15 10-20z" fill="hsl(282 56% 33%)" stroke="hsl(8 82% 68%)" stroke-width="3"/>',
+    demon:'<path d="M88 95 92 43" stroke="hsl(282 30% 24%)" stroke-width="6"/><path d="m91 41 10-17 8 5-7 16 8 31-7 15-12-9-9 9-4-15 10-20z" fill="hsl(282 56% 33%)" stroke="hsl(8 82% 68%)" stroke-width="3"/>'
+,
     kensei:`<path d="M25 92 41 38l4 2-10 56z" fill="#efffff" stroke="#ffe99c" stroke-width="3"/><path d="m23 82 15 5m-17 2 13 5" stroke="#e9cc75" stroke-width="4"/><path d="M84 83 102 44l4 2-13 40z" fill="#dff9ff" stroke="#fff" stroke-width="2"/>`,
     dual:`<path d="M22 94 42 34l5 2-14 61zM77 96 98 31l5 2-15 65z" fill="#f3fdff" stroke="#83efff" stroke-width="3"/><path d="m21 83 18 6m-17 1 14 6m39-14 19 5m-17 3 14 6" stroke="#ffd978" stroke-width="4"/>`,
     kishin:`<path d="m20 87 6-43 8-8 8 9-6 45zM78 90l8-49 9-7 7 10-11 48z" fill="#9b2736" stroke="#ffc374" stroke-width="3"/><path d="m22 49-8-16 15 7 9-12 5 18m35 4 8-18 5 16 12-8-4 21" fill="#f06d46" stroke="#ffe1a1" stroke-width="3"/>`,
@@ -2891,7 +2894,8 @@ function qfxArt(cls,smash,giga){
     hero:`<path class="cut" d="M20 33 95 87"/><path class="cut cut2" d="m86 24 9 7-9 3-4 10-4-12z"/><path class="ray" d="m37 20 3 9m45 62 4 9"/>`,
     tamer:`<path class="cut" d="M17 29q45 8 71 47t18 20"/><path class="cut cut2" d="m87 70 16 5-5 15"/><path class="ray" d="m33 72 5-8 5 8m-10 5 5-8 5 8m43-17 5-8 5 8"/>`,
     debugger:`<circle class="ring" cx="60" cy="61" r="34"/><path class="ray" d="M60 13v23m0 50v22M12 61h23m50 0h23"/><path class="cut" d="m34 83 18-22 10 10 22-30"/><circle class="orb" cx="60" cy="61" r="8"/>`,
-    demon:`<path class="cut" d="M20 36q55 0 79 48"/><path class="cut cut2" d="M97 28 34 93"/><path class="ring" d="M35 31q-27 26 0 53m50-53q27 26 0 53"/><path class="ray" d="m60 17 4 12-8 10 10 5-7 11"/>`,
+    demon:`<path class="cut" d="M20 36q55 0 79 48"/><path class="cut cut2" d="M97 28 34 93"/><path class="ring" d="M35 31q-27 26 0 53m50-53q27 26 0 53"/><path class="ray" d="m60 17 4 12-8 10 10 5-7 11"/>`
+,
     dual:`<path class="cut" d="M18 34 67 91"/><path class="cut cut2" d="M102 29 48 94"/><path class="ray" d="m26 26 8 8m59 60 8 8"/>`,
     dragoon:`<path class="beam" d="M22 72q32-40 78-24-25 5-40 29 28-10 45 9-40-5-67 18 11-19 31-27-25 0-47-5z"/><path class="ray" d="m36 43 9 5m35 33 8 8"/>`,
     spirit:`<circle class="orb" cx="60" cy="60" r="13"/><circle class="orb" cx="28" cy="42" r="7"/><circle class="orb" cx="91" cy="40" r="6"/><circle class="orb" cx="31" cy="83" r="5"/><circle class="orb" cx="88" cy="84" r="8"/><path class="ray" d="M42 60h36m-18-18v36"/>`,
@@ -3106,10 +3110,12 @@ function badgeCheck(extra={}){
   if(got.length){save();if(Z&&view!=='game'){Z.newBadges=(Z.newBadges||[]).concat(got)}setTimeout(()=>sfx('badge'),500)}
   return got;
 }
-function gainXP(ok){
+/* 書く問題はむずかしいので XP を多めに：コード・SQLを書く ×3、単語を書く・穴埋め ×2、選択 ×1 */
+const xpMul=q=>q&&q.t==='d'?3:q&&q.t==='w'?2:1;
+function gainXP(ok,q){
   if(!ok){Z.combo=0;return 0}
   Z.combo=(Z.combo||0)+1;Z.maxCombo=Math.max(Z.maxCombo||0,Z.combo);S.maxCombo=Math.max(S.maxCombo||0,Z.combo);
-  const g=10+Math.min(Z.combo-1,10)*2,before=levelOf(S.xp).lv;S.xp+=g;Z.xp=(Z.xp||0)+g;save();
+  const g=(10+Math.min(Z.combo-1,10)*2)*xpMul(q),before=levelOf(S.xp).lv;S.xp+=g;Z.xp=(Z.xp||0)+g;save();
   const after=levelOf(S.xp).lv;if(after>before){Z.cur.lvUp=after;setTimeout(()=>{sfx('levelup');confetti()},450)}
   return g;
 }
@@ -3182,7 +3188,7 @@ function renderQuiz(){
     const ov=document.getElementById('ov');if(ov)ov.onclick=()=>{const r=S.r[q.id];r[1]--;r[0]++;r[2]=1;save();Z.res[Z.i].ok=true;cur.ok=true;cur.over=true;sfx('fix');renderQuiz()};
   }
 }
-function judge(ok){const q=Z.list[Z.i];Z.cur.done=true;Z.cur.ok=ok;record(q,ok);markToday();Z.cur.gain=gainXP(ok);Z.cur.anim=true;sfx(ok?'ok':Z.cur.skipped?'skip':'ng');if(ok&&(Z.combo===3||Z.combo===5||Z.combo%10===0)){const c=Z.combo;setTimeout(()=>sfx('combo',c),260)}
+function judge(ok){const q=Z.list[Z.i];Z.cur.done=true;Z.cur.ok=ok;record(q,ok);markToday();Z.cur.gain=gainXP(ok,q);Z.cur.anim=true;sfx(ok?'ok':Z.cur.skipped?'skip':'ng');if(ok&&(Z.combo===3||Z.combo===5||Z.combo%10===0)){const c=Z.combo;setTimeout(()=>sfx('combo',c),260)}
   if(Z.list.length>=10&&Z.i+1===Math.ceil(Z.list.length/2))setTimeout(()=>sfx('half'),ok?520:420);Z.res[Z.i]={q,ok,given:Z.cur.given};Z.cur.badges=badgeCheck({combo:Z.combo});renderQuiz();
   const fb=document.querySelector('.fb');if(fb&&fb.getBoundingClientRect().bottom>window.innerHeight-80)fb.scrollIntoView({block:'end',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
 function next(){if(Z.i+1<Z.list.length){sfx('page');Z.i++;prep();renderQuiz();window.scrollTo(0,0)}else{sfx('roll');go('result',{replace:true})}}
@@ -3271,7 +3277,7 @@ function feedback(q,cur){
   const ok=cur.ok;
   const an=cur.anim?' anim':'';
   return `<div class="fb ${ok?'ok':'ng'}${an}" role="status">
-    <div class="verdict"><span class="mark">${ok?'○':'×'}</span>${ok?(cur.over?'正解にしました':'正解！'):(cur.skipped?'答えを確認しよう':'不正解')}${ok&&cur.gain?`<span class="xpgain">+${cur.gain} XP</span>`:''}</div>
+    <div class="verdict"><span class="mark">${ok?'○':'×'}</span>${ok?(cur.over?'正解にしました':'正解！'):(cur.skipped?'答えを確認しよう':'不正解')}${ok&&cur.gain?`<span class="xpgain">+${cur.gain} XP${xpMul(q)>1?`（書く問題 ×${xpMul(q)}）`:''}</span>`:''}</div>
     ${cur.lvUp||(cur.badges&&cur.badges.length)?`<div class="gotrow">${cur.lvUp?`<span class="got">🎉 Lv.${cur.lvUp} にアップ！</span>`:''}${(cur.badges||[]).map(id=>{const b=BADGES.find(x=>x.id===id);return `<span class="got">${b.i} バッジ獲得：${b.t}</span>`}).join('')}</div>`:''}
     ${ok&&q.t==='c'?'':`<div><span class="label">正解</span>${answerText(q)}</div>`}
     ${whyHTML(q,cur)}

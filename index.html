@@ -1404,7 +1404,7 @@ R(19,10,`CommandBuilder の GetUpdateCommand() メソッドは、どんな情報
   公開ページ（github.io）では version.json を見て、新しい版があれば
   問題を解いていないタイミングでローディング画面を出して自動で読み直す。
   版を上げるときは APP_VER と version.json を同じ値にする。 */
-const APP_VER='2026-12-14.8';
+const APP_VER='2026-12-14.9';
 let UPD=null;
 const SAFE_VIEWS=['home','lessons','lesson','gram','test','record','setup'];
 const isPages=/\.github\.io$/.test(location.hostname);
@@ -1431,6 +1431,7 @@ setInterval(checkUpdate,5*60*1000);
 
 /* ===== お知らせ（アップデート内容）。新しいものを上に足す ===== */
 const NEWS=[
+ {v:'2026-12-14.9',d:'12月14日',t:'Lv.16 の進化と Lv.20 の最終進化ができました',items:['Lv.16 でまた進化し、Lv.20 で最終進化します（例：竜騎士 → 竜王 → 神竜帝、剣豪 → 剣聖 → 剣神）','最終進化すると、その職業だけの奥義をおぼえます（剣神の太刀・神竜の息吹・永遠の時・大奇跡 など）','隠し職業も Lv.20 で最終進化します（神話の勇者・万獣の神・コードの創造主・魔神皇）','ゲーム中に進化すると、主人公の見た目もその場で変わります']},
  {v:'2026-12-14.8',d:'12月14日',t:'3回目の進化ができました',items:['Lv.12 で、さらに2つの道に分かれます（例：剣士 → 剣豪 か 二刀流、狂戦士 → 鬼神 か 竜騎士）','ぜんぶで12の新しい職業。Lv.16 でまた名前が変わります（剣聖・双剣の覇者・竜王・精霊王・星の賢者・聖光の騎士・賢者の石 など）','新しい特技：二刀の構え・乱れ斬り・竜のうろこ・ドラゴンブレス・精霊の加護・星の導き・流星・聖なる剣・裁きの光・薬の知識・エリクサー','すでに Lv.12 以上の人は、タイトル画面の「3回目の進化をえらぶ」からえらべます']},
  {v:'2026-12-14.7',d:'12月14日',t:'選択肢を消すわざをなくしました',items:['ゲームも勉強のためなので、まちがいの選択肢を消すわざ（魔法使い・賢者の「見やぶり」、デバッガーの「ブレークポイント」で1つ消す）をなくしました','魔法使いは、かわりに【わざ】「ファイア」（魔法で敵の最大HPの20%のダメージ）をおぼえます。賢者は「連続魔法」「メテオ」で強くなります','ブレークポイントは、時間を止めるだけになりました']},
  {v:'2026-12-14.6',d:'12月14日',t:'DB4 クエストに隠し要素と新しい敵が来ました',items:['隠し職業が4つあります。バッジ・最高の階・モンスター図鑑・たおした数・ボスをたおした回数などで解放されます（タイトル画面の「隠し職業」にヒントがあります）','隠し職業だけの【わざ】：ギガスラッシュ・なかま呼び・ブレークポイント など','新しいモンスター12体とボス3体がふえました。ふつうの階は、いろいろなモンスターがまざって出ます','どこかに隠しボスがいるらしい…']},
@@ -2444,27 +2445,27 @@ const QCLS={
  chrono:{up:'mage',i:'⏱️',n:'時の魔導士',lv:8,d:'時間をあやつる。時間を止めてじっくり考えられる'},
  paladin:{up:'cleric',i:'🛡️',n:'聖騎士',lv:8,d:'かたい守り。各階の最初のまちがいはダメージ0'},
  priest:{up:'cleric',i:'🕊️',n:'大神官',lv:8,d:'回復の達人。ヒールがふえ、たおれても立ち上がる'},
- /* 3回目の分かれ道（Lv.12）：2回目の職業ごとに2つ。ns[0] は Lv.16 での名前 */
- kensei:{up:'sword',t3:1,i:'⚔️',n:'剣豪',ns:['剣聖'],lv:12,d:'一撃必殺。会心の一撃のダメージがとても大きい'},
- dual:{up:'sword',t3:1,i:'🗡️',n:'二刀流',ns:['双剣の覇者'],lv:12,d:'連続正解でどんどん強くなる'},
- kishin:{up:'berserk',t3:1,i:'👹',n:'鬼神',ns:['破壊神'],lv:12,d:'強打をきわめる。強打の回数と威力が上がる'},
- dragoon:{up:'berserk',t3:1,i:'🐲',n:'竜騎士',ns:['竜王'],lv:12,d:'竜の力。かたいうろことドラゴンブレス'},
- archsage:{up:'sage',t3:1,i:'📚',n:'大賢者',ns:['知の王'],lv:12,d:'ファイアの回数と威力が上がる'},
- spirit:{up:'sage',t3:1,i:'🧚',n:'精霊使い',ns:['精霊王'],lv:12,d:'精霊の力で回復と守り'},
- chronomaster:{up:'chrono',t3:1,i:'⌛',n:'クロノマスター',ns:['時の神'],lv:12,d:'時間をさらにあやつる'},
- astro:{up:'chrono',t3:1,i:'🌠',n:'星詠み',ns:['星の賢者'],lv:12,d:'星の導きで会心の一撃が出やすい'},
- guardian:{up:'paladin',t3:1,i:'🏰',n:'守護騎士',ns:['不落の聖騎士'],lv:12,d:'守りをきわめる'},
- crusader:{up:'paladin',t3:1,i:'✝️',n:'聖戦士',ns:['聖光の騎士'],lv:12,d:'守りから攻めへ。ボスに強い'},
- highpriest:{up:'priest',t3:1,i:'🙏',n:'ハイプリースト',ns:['奇跡の使い手'],lv:12,d:'祝福と奇跡。たおれにくい'},
- alchemist:{up:'priest',t3:1,i:'⚗️',n:'錬金術師',ns:['賢者の石'],lv:12,d:'薬の達人。ヒールの回復量が大きい'},
+ /* 3回目の分かれ道（Lv.12）：2回目の職業ごとに2つ。Lv.16 で ns[0] に進化、Lv.20 で ns[1] に最終進化（分かれない） */
+ kensei:{up:'sword',t3:1,i:'⚔️',n:'剣豪',ns:['剣聖','剣神'],lv:12,d:'一撃必殺。会心の一撃のダメージがとても大きい'},
+ dual:{up:'sword',t3:1,i:'🗡️',n:'二刀流',ns:['双剣の覇者','無双剣帝'],lv:12,d:'連続正解でどんどん強くなる'},
+ kishin:{up:'berserk',t3:1,i:'👹',n:'鬼神',ns:['破壊神','混沌神'],lv:12,d:'強打をきわめる。強打の回数と威力が上がる'},
+ dragoon:{up:'berserk',t3:1,i:'🐲',n:'竜騎士',ns:['竜王','神竜帝'],lv:12,d:'竜の力。かたいうろことドラゴンブレス'},
+ archsage:{up:'sage',t3:1,i:'📚',n:'大賢者',ns:['知の王','叡智の神'],lv:12,d:'ファイアの回数と威力が上がる'},
+ spirit:{up:'sage',t3:1,i:'🧚',n:'精霊使い',ns:['精霊王','大精霊神'],lv:12,d:'精霊の力で回復と守り'},
+ chronomaster:{up:'chrono',t3:1,i:'⌛',n:'クロノマスター',ns:['時の神','時空神'],lv:12,d:'時間をさらにあやつる'},
+ astro:{up:'chrono',t3:1,i:'🌠',n:'星詠み',ns:['星の賢者','銀河の星神'],lv:12,d:'星の導きで会心の一撃が出やすい'},
+ guardian:{up:'paladin',t3:1,i:'🏰',n:'守護騎士',ns:['不落の聖騎士','不滅の守護神'],lv:12,d:'守りをきわめる'},
+ crusader:{up:'paladin',t3:1,i:'✝️',n:'聖戦士',ns:['聖光の騎士','光の聖王'],lv:12,d:'守りから攻めへ。ボスに強い'},
+ highpriest:{up:'priest',t3:1,i:'🙏',n:'ハイプリースト',ns:['奇跡の使い手','大聖者'],lv:12,d:'祝福と奇跡。たおれにくい'},
+ alchemist:{up:'priest',t3:1,i:'⚗️',n:'錬金術師',ns:['賢者の石','錬成の神'],lv:12,d:'薬の達人。ヒールの回復量が大きい'},
  /* 隠し職業：条件を満たすと解放。どの道からでも Lv.8 から転職できる */
- hero:{hid:1,i:'🌟',n:'勇者',ns:['真の勇者','伝説の勇者'],lv:8,d:'選ばれし者。ギガスラッシュで必ず会心の一撃',
+ hero:{hid:1,i:'🌟',n:'勇者',ns:['真の勇者','伝説の勇者','神話の勇者'],lv:8,d:'選ばれし者。ギガスラッシュで必ず会心の一撃',
    un:s=>s.bd>=10&&s.best>=10,hint:s=>`バッジを10こ集めて（今 ${s.bd}こ）、10階までたどりつく（最高 ${s.best}階）`},
- tamer:{hid:1,i:'🐾',n:'モンスター使い',ns:['ビーストマスター','魔物の王'],lv:8,d:'図鑑のモンスターが仲間。なかまを呼んで攻撃する',
+ tamer:{hid:1,i:'🐾',n:'モンスター使い',ns:['ビーストマスター','魔物の王','万獣の神'],lv:8,d:'図鑑のモンスターが仲間。なかまを呼んで攻撃する',
    un:s=>s.dex>=20,hint:s=>`モンスター図鑑に20種類のせる（今 ${s.dex}種類）`},
- debugger:{hid:1,i:'🐛',n:'デバッガー',ns:['バグハンター','神デバッガー'],lv:8,d:'バグを見つける達人。ブレークポイントで時間を止めて、じっくり考える',
+ debugger:{hid:1,i:'🐛',n:'デバッガー',ns:['バグハンター','神デバッガー','コードの創造主'],lv:8,d:'バグを見つける達人。ブレークポイントで時間を止めて、じっくり考える',
    un:s=>s.sql&&s.kills>=100,hint:s=>`「コード書きの見習い」バッジをとって（${s.sql?'とった':'まだ'}）、モンスターを合計100体たおす（今 ${s.kills}体）`},
- demon:{hid:1,i:'😈',n:'魔王',ns:['大魔王','終焉の魔王'],lv:8,d:'闇の力で攻撃がとても強い。あたえたダメージでHPを回復する',
+ demon:{hid:1,i:'😈',n:'魔王',ns:['大魔王','終焉の魔王','魔神皇'],lv:8,d:'闇の力で攻撃がとても強い。あたえたダメージでHPを回復する',
    un:s=>s.bossK>=8,hint:s=>`ボスを合計8回たおす（今 ${s.bossK}回）`}};
 const QHIDK=Object.keys(QCLS).filter(k=>QCLS[k].hid);
 /* 隠し要素の条件に使う数（バッジ・最高の階・図鑑・たおした数・ボス） */
@@ -2516,6 +2517,22 @@ const QSK=[
  {c:'crusader',lv:16,i:'☀️',n:'裁きの光',d:'ボスにあたえるダメージ +30%',f:g=>{g.bossX=1.3}},
  {c:'alchemist',lv:12,i:'🧪',n:'薬の知識',d:'ヒールの回復が 最大HPの40% → 60%',f:g=>{g.healX=.6}},
  {c:'alchemist',lv:16,i:'💎',n:'エリクサー',d:'最大HP +40',f:g=>{g.max+=40;g.hp+=40}},
+ {c:'kensei',lv:20,i:'🌟',n:'剣神の太刀',d:'攻撃力 +30%',f:g=>{g.atk+=.3}},
+ {c:'dual',lv:20,i:'🌀',n:'無限連斬',d:'連続正解のボーナスがさらに大きくなり、会心も出やすい',f:g=>{g.comboCap=20;g.luck+=.1}},
+ {c:'kishin',lv:20,i:'🌋',n:'混沌の力',d:'いかりの攻撃力が 1.8倍 → 2.5倍',f:g=>{g.rage=2.5}},
+ {c:'dragoon',lv:20,i:'🐉',n:'神竜の息吹',d:'ドラゴンブレスが 敵の最大HPの25% → 40%',f:g=>{g.breathX=.4}},
+ {c:'archsage',lv:20,i:'📖',n:'叡智',d:'ファイアが各階3回になる',f:g=>{g.ap.fire=(g.ap.fire||0)+1}},
+ {c:'spirit',lv:20,i:'🌳',n:'大精霊の加護',d:'正解するとHPがさらに8回復',f:g=>{g.regen=(g.regen||0)+8}},
+ {c:'chronomaster',lv:20,i:'♾️',n:'永遠の時',d:'考える時間 +10秒',f:g=>{g.qt+=10}},
+ {c:'astro',lv:20,i:'🌌',n:'銀河',d:'会心の一撃のダメージが 2.2倍 → 3倍',f:g=>{g.critX=3}},
+ {c:'guardian',lv:20,i:'🛡️',n:'不滅',d:'HPが0になっても、1回だけ半分で立ち上がる',f:g=>{g.revive++}},
+ {c:'crusader',lv:20,i:'⚖️',n:'光の審判',d:'ボスにあたえるダメージ +30% → +60%',f:g=>{g.bossX=1.6}},
+ {c:'highpriest',lv:20,i:'👼',n:'大奇跡',d:'ふっかつすると、HPが全回復する',f:g=>{g.reviveFull=1}},
+ {c:'alchemist',lv:20,i:'⚗️',n:'錬成',d:'ヒールが各階2回になる',f:g=>{g.ap.heal=(g.ap.heal||0)+1}},
+ {c:'hero',lv:20,i:'🌅',n:'神話の一撃',d:'攻撃力 +30%',f:g=>{g.atk+=.3}},
+ {c:'tamer',lv:20,i:'🦁',n:'万獣の行進',d:'なかま呼びが 敵の最大HPの30% → 45%',f:g=>{g.allyX=.45}},
+ {c:'debugger',lv:20,i:'✅',n:'完全なデバッグ',d:'各階で最初の2回のまちがいは、ダメージ0',f:g=>{g.shield=2}},
+ {c:'demon',lv:20,i:'🌑',n:'魔神の覇気',d:'攻撃力 +30%',f:g=>{g.atk+=.3}},
  {c:'hero',lv:8,i:'🗡️',n:'勇者の剣',d:'攻撃力 +20%',f:g=>{g.atk+=.2}},
  {c:'hero',lv:8,i:'⚡',n:'ギガスラッシュ',a:'giga',d:'【わざ】次の正解が必ず会心の一撃、さらに1.5倍（各階1回）',f:g=>{g.ap.giga=(g.ap.giga||0)+1}},
  {c:'hero',lv:12,i:'🔆',n:'不屈',d:'HPが0になっても、1回だけ半分で立ち上がる',f:g=>{g.revive++}},
@@ -2537,8 +2554,8 @@ const qPath=()=>{const d=S.quest||{};return [d.c1,d.c2,d.c3].filter(Boolean)};
 const qHas=(s,lv,p)=>s.lv<=lv&&(!s.c||(p||qPath()).includes(s.c));
 /* 今の職業（見た目もこれで変わる）：見習い → 1回目の職業 → 2回目の職業 → Lv.12・16 で名前が変わる */
 function qCls(lv){const [c1,c2,c3]=qPath();if(c3&&lv>=12)return c3;if(c2&&lv>=8)return c2;if(c1&&lv>=3)return c1;return 'base'}
-function qTier(lv){return lv>=16?3:lv>=12?2:lv>=8?1:0}
-function qTitle(lv){const k=qCls(lv),c=QCLS[k];if(!c)return '見習い';if(c.t3)return lv>=16?c.ns[0]:c.n;if(c.ns&&lv>=16)return c.ns[1];if(c.ns&&lv>=12)return c.ns[0];return c.n}
+function qTier(lv){return lv>=20?4:lv>=16?3:lv>=12?2:lv>=8?1:0}
+function qTitle(lv){const k=qCls(lv),c=QCLS[k];if(!c)return '見習い';if(c.t3)return lv>=20?c.ns[1]:lv>=16?c.ns[0]:c.n;if(c.ns&&lv>=20&&c.ns[2])return c.ns[2];if(c.ns&&lv>=16)return c.ns[1];if(c.ns&&lv>=12)return c.ns[0];return c.n}
 /* 分かれ道で、まだえらんでいないもの（なければ null） */
 function qNeedPick(lv){const [c1,c2,c3]=qPath();if(lv>=3&&!c1)return 1;if(lv>=8&&!c2)return 2;if(lv>=12&&c2&&!QCLS[c2].hid&&!c3)return 3;return null}
 /* えらんでいない分かれ道を順番に全部えらぶ */
@@ -2629,7 +2646,9 @@ function questLevelUp(b,a){
   G.max+=qHPof(a)-qHPof(b);G.atk+=qATKof(a)-qATKof(b);G.hp=G.max;G.lv=a;
   const p=qPath(),np=QSK.filter(s=>s.lv>b&&s.lv<=a&&qHas(s,a,p));np.forEach(s=>s.f(G));
   setTimeout(()=>{if(!G||view!=='game')return;sfx('levelup');
-    questBanner(`Lv.${a} UP!`,np.length?`特技「${np.map(s=>s.n).join('・')}」をおぼえた！`:'HP 全回復！','level','🌟',1800);
+    const evo=qTitle(a)!==qTitle(b)&&!qNeedPick(a);
+    if(evo)questBanner(`${qTitle(a)}に${a>=20?'最終':''}進化！`,np.length?`特技「${np.map(s=>s.n).join('・')}」をおぼえた！`:`Lv.${a} UP! HP 全回復！`,'evolve','✨',2200);
+    else questBanner(`Lv.${a} UP!`,np.length?`特技「${np.map(s=>s.n).join('・')}」をおぼえた！`:'HP 全回復！','level','🌟',1800);
     questHUD();
     const st=qNeedPick(a);if(st)setTimeout(()=>{if(!G||view!=='game')return;qPick(st,k=>{qLearn(k,a);questHUD();questSkills();if(G.last)G.last=performance.now()})},1300)},700);
 }
@@ -2637,7 +2656,8 @@ function questLevelUp(b,a){
 function qLearn(k,lv){const ns=QSK.filter(s=>s.c===k&&s.lv<=lv);ns.forEach(s=>s.f(G));G.cls=qCls(lv);
   if(ns.length)setTimeout(()=>{if(!G||view!=='game')return;questBanner(`${QCLS[k].n}に進化！`,`${ns.map(s=>s.n).join('・')} をおぼえた！`,'evolve',QCLS[k].i,1800)},200)}
 function questHUD(){const hb=document.getElementById('hhpb'),ht=document.getElementById('hhp'),hl=document.getElementById('hlv');
-  if(hb)hb.style.width=bar(G.hp,G.max);if(ht)ht.textContent=`HP ${G.hp} / ${G.max}`;if(hl)hl.textContent=`Lv.${G.lv} ${qTitle(G.lv)}`}
+  if(hb)hb.style.width=bar(G.hp,G.max);if(ht)ht.textContent=`HP ${G.hp} / ${G.max}`;if(hl)hl.textContent=`Lv.${G.lv} ${qTitle(G.lv)}`;
+  const he=document.getElementById('qhero');if(he&&he.dataset.k!==qCls(G.lv)+qTier(G.lv)){he.dataset.k=qCls(G.lv)+qTier(G.lv);he.innerHTML=heroSprite(qCls(G.lv),qTier(G.lv))}}
 function qdex(){const g=S.quest||(S.quest={best:0,plays:0,kills:0});if(!g.seen)g.seen={};return g}
 /* 図鑑：会ったモンスターは絵と名前、まだのものはシルエット */
 function questDex(){const d=qdex(),all=MONS.concat(BOSSES.map(b=>Object.assign({boss:1},b)),[Object.assign({boss:1,secret:1},QSECRET)]),met=all.filter(m=>m.n in d.seen).length;
@@ -2670,12 +2690,13 @@ function questTitle(){
     ${need?`<button class="btn primary" id="gpick">${need===1?'Lv.3 になった！ 進化の道をえらぶ ›':need===2?'Lv.8 になった！ 2回目の進化をえらぶ ›':'Lv.12 になった！ 3回目の進化をえらぶ ›'}</button>`:''}
     <h3 class="qh-h">進化の道</h3>
     <div class="qtree">${['war','mage','cleric'].map(c1=>`<div class="qt-col${p[0]===c1?' on':p[0]?' off':''}"><b>${QCLS[c1].i} ${QCLS[c1].n}</b>${Object.keys(QCLS).filter(x=>QCLS[x].up===c1&&!QCLS[x].t3).map(c2=>`<span class="${p[1]===c2?'on':''}">${QCLS[c2].i} ${QCLS[c2].n}</span><span class="qt3">${Object.keys(QCLS).filter(x=>QCLS[x].up===c2).map(c3=>`<i class="${p[2]===c3?'on':''}">${QCLS[c3].n}</i>`).join('')}</span>`).join('')}</div>`).join('')}</div>
-    <p class="small muted" style="margin:0">Lv.3 で1回目、Lv.8 で2回目、Lv.12 で3回目の進化。Lv.16 で名前と見た目がもっと強くなる。</p>
+    <p class="small muted" style="margin:0">Lv.3・Lv.8・Lv.12 で道をえらんで進化。Lv.16 でさらに進化、Lv.20 で最終進化！</p>
     <h3 class="qh-h">隠し職業 <span class="small muted num">${QHIDK.filter(qUnl).length} / ${QHIDK.length}</span></h3>
     <div class="qpick">${QHIDK.map(k=>{const c=QCLS[k],u=qUnl(k),st=qStats();return `<div class="qpick-b qhid${u?' on':''}${p[1]===k?' cur':''}" style="cursor:default"><span class="qp-hero" aria-hidden="true">${u?heroSprite(k,qTier(Math.max(8,lv))):'<span class="qh-q">？</span>'}</span><span class="tx"><b>${u?c.i+' '+c.n:'？？？'}${p[1]===k?' <em class="qp-only">いまの職業</em>':''}</b><span>${u?c.d:'ヒント：'+c.hint(st)}</span>${u&&p[1]!==k?(lv>=8?`<button class="btn primary" data-hcls="${k}" style="align-self:flex-start;margin-top:4px">この職業に転職する</button>`:'<span class="small muted">Lv.8 から転職できる</span>'):''}</span></div>`}).join('')}</div>
     <h3 class="qh-h">特技</h3>
     <ul class="qperks">${mine.map(s=>`<li class="${s.lv<=lv?'on':''}"><span class="pi">${s.lv<=lv?s.i:'🔒'}</span><span><b>Lv.${s.lv} ${s.n}${s.c?` <em class="qp-only">${QCLS[s.c].n}だけ</em>`:''}</b><span>${s.d}</span></span></li>`).join('')}</ul>
     ${!p.length?`<p class="small" style="margin:0">Lv.3 で道をえらぶと、その道だけの特技がここに出ます。</p>`:''}
+    ${(()=>{const ev=[3,8,12,16,20].find(x=>x>lv);return ev?`<p class="small" style="margin:0">あと <b>${ev-lv}</b> レベルで${ev===20?'<b>最終進化</b>':ev===16?'次の進化':'進化の分かれ道'}！</p>`:'<p class="small" style="margin:0"><b>最終進化ずみ！</b></p>'})()}
     ${nx?`<p class="small" style="margin:0">あと <b>${nx.lv-lv}</b> レベルで特技「${nx.n}」！</p>`:''}
     ${p.length?`<button class="btn" id="grepick" style="align-self:flex-start">進化をえらびなおす</button>`:''}
   </section>`})()}
@@ -2778,13 +2799,13 @@ function questSkills(){const w=document.getElementById('qacts');if(!w||!G||!G.cu
     return `<button type="button" class="qact${on||stop?' on':''}" data-act="${a}" ${left<=0||G.cur.done||on||stop?'disabled':''} data-nosnd>${QSK.find(s=>s.a===a).i} ${QACT[a]}<b class="num">${on?'ため中':stop?'停止中':left}</b></button>`}).join('');
   w.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>questAct(b.dataset.act))}
 function questAct(a){const c=G.cur;if(!c||c.done||G.lock)return;if((G.au[a]||0)>=G.ap[a])return;
-  if(a==='fire'||a==='breath'){const m=G.mon,br=a==='breath',d=Math.max(1,Math.round(m.max*(br?.25:(G.fireX||.2))));m.hp=Math.max(0,m.hp-d);sfx('crit');questBanner(br?'ドラゴンブレス！':'ファイア！',`${br?'竜の炎':'魔法'}で ${d} のダメージ`,'smash','🔥',1000);qfxHit({cls:qFxK(G.cls||'mage'),dmg:d});replay(document.getElementById('qmon'),'hit');const mb=document.getElementById('mhp');if(mb)mb.style.width=bar(m.hp,m.max);
+  if(a==='fire'||a==='breath'){const m=G.mon,br=a==='breath',d=Math.max(1,Math.round(m.max*(br?(G.breathX||.25):(G.fireX||.2))));m.hp=Math.max(0,m.hp-d);sfx('crit');questBanner(br?'ドラゴンブレス！':'ファイア！',`${br?'竜の炎':'魔法'}で ${d} のダメージ`,'smash','🔥',1000);qfxHit({cls:qFxK(G.cls||'mage'),dmg:d});replay(document.getElementById('qmon'),'hit');const mb=document.getElementById('mhp');if(mb)mb.style.width=bar(m.hp,m.max);
     if(m.hp<=0){G.lock=true;c.done=true;clearInterval(G.iv);document.querySelectorAll('#qopts [data-go]').forEach(b=>b.disabled=true);questBig();setTimeout(questKill,700)}}
   else if(a==='heal'){if(G.hp>=G.max)return;const v=Math.min(G.max-G.hp,Math.round(G.max*(G.healX||.4)));G.hp+=v;sfx('heal');questBanner('ヒール！',`HP が ${v} 回復した`,'heal','💚',1100);questHUD()}
   else if(a==='smash'){G.smashOn=true;sfx('on');questBanner('強打の力をためた！','次の正解で大きな一撃','smash','💥',1000);qfxCharge('smash')}
   else if(a==='giga'){G.gigaOn=true;sfx('on');questBanner('ギガスラッシュ！','次の正解は必ず会心の一撃','giga','⚡',1000);qfxCharge('giga')}
   else if(a==='bp'){c.stop=true;sfx('on');questBanner('ブレークポイント！','時間を止めた。じっくり考えよう','bp','🔴',1100);qfxBreakpoint();const t=document.getElementById('qtime');if(t)t.classList.add('stop')}
-  else if(a==='ally'){const m=G.mon,d=Math.max(1,Math.round(m.max*.3));m.hp=Math.max(0,m.hp-d);sfx('hit');questBanner('なかま呼び！',`仲間のモンスターが ${d} のダメージ`,'ally','🐾',1100);qfxAlly();fx(`${d}`,'qdmg',1000);replay(document.getElementById('qmon'),'hit');const mb=document.getElementById('mhp');if(mb)mb.style.width=bar(m.hp,m.max);
+  else if(a==='ally'){const m=G.mon,d=Math.max(1,Math.round(m.max*(G.allyX||.3)));m.hp=Math.max(0,m.hp-d);sfx('hit');questBanner('なかま呼び！',`仲間のモンスターが ${d} のダメージ`,'ally','🐾',1100);qfxAlly();fx(`${d}`,'qdmg',1000);replay(document.getElementById('qmon'),'hit');const mb=document.getElementById('mhp');if(mb)mb.style.width=bar(m.hp,m.max);
     if(m.hp<=0){G.lock=true;c.done=true;clearInterval(G.iv);document.querySelectorAll('#qopts [data-go]').forEach(b=>b.disabled=true);questBig();setTimeout(questKill,700)}}
   else if(a==='stop'){c.stop=true;sfx('on');questBanner('時よ止まれ！','考える時間が止まった','stop','⏱️',1000);const t=document.getElementById('qtime');if(t)t.classList.add('stop')}
   G.au[a]=(G.au[a]||0)+1;questSkills()}
@@ -2897,9 +2918,9 @@ function questAnswer(oi){
     else setTimeout(()=>{if(view==='game'&&G&&G.phase==='play')questNext()},1050+wait);
   }else{
     G.ng++;G.combo=0;G.miss.push(q);
-    const shield=G.shield&&!G.shUsed;if(shield)G.shUsed=1;
+    const shield=G.shield&&(G.shUsed||0)<G.shield;if(shield)G.shUsed=(G.shUsed||0)+1;
     const d=shield?0:Math.round(m.atk*(1-G.def)*(.9+Math.random()*.2));G.hp=Math.max(0,G.hp-d);
-    const rev=G.hp<=0&&G.revive>0;if(rev){G.revive--;G.hp=Math.round(G.max/2)}
+    const rev=G.hp<=0&&G.revive>0;if(rev){G.revive--;G.hp=G.reviveFull?G.max:Math.round(G.max/2)}
     sfx(oi<0?'warn':'ng');
     setTimeout(()=>{if(!G||view!=='game')return;sfx('hurt');
       questHeroAction('hurt');

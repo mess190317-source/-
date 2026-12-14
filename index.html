@@ -1413,7 +1413,7 @@ R(19,10,`CommandBuilder の GetUpdateCommand() メソッドは、どんな情報
   公開ページ（github.io）では version.json を見て、新しい版があれば
   問題を解いていないタイミングでローディング画面を出して自動で読み直す。
   版を上げるときは APP_VER と version.json を同じ値にする。 */
-const APP_VER='2026-12-14.10';
+const APP_VER='2026-12-14.11';
 let UPD=null;
 const SAFE_VIEWS=['home','lessons','lesson','gram','test','record','setup'];
 const isPages=/\.github\.io$/.test(location.hostname);
@@ -1440,6 +1440,7 @@ setInterval(checkUpdate,5*60*1000);
 
 /* ===== お知らせ（アップデート内容）。新しいものを上に足す ===== */
 const NEWS=[
+ {v:'2026-12-14.11',d:'12月14日',t:'バッジがふえました',items:['「3日連続」「7日連続」のバッジはなくしました','新しいバッジ19こ：50問正解・30問連続正解・10回クリア・全問制覇・正確な答え・コード書きの達人・模擬テスト90点／満点・レベル15・最終進化','ゲームのバッジ：はじめての勝利・10／20／30階とうたつ・ボスたいじ・ボスハンター・100体たいじ・モンスター博士・ひみつの職業（ゲームのおわりにもらえます）']},
  {v:'2026-12-14.10',d:'12月14日',t:'ボスと、職業ごとのパワーアップがふえました',items:['新しいボスが9体（ナル・ファントム、デッドロック・キメラ、ロールバック・フェニックス、正規化の熾天使 など）。ぜんぶで18体','階をクリアしたときのパワーアップに、自分の職業だけの「専用」が1つ追加されます（金色のカード）','職業ごとに専用のパワーアップがあります（例：戦士の鍛錬・魔力の結晶・天使の羽・竜の卵・星のかけら・勇者の紋章）']},
  {v:'2026-12-14.9',d:'12月14日',t:'Lv.16 の進化と Lv.20 の最終進化ができました',items:['Lv.16 でまた進化し、Lv.20 で最終進化します（例：竜騎士 → 竜王 → 神竜帝、剣豪 → 剣聖 → 剣神）','最終進化すると、その職業だけの奥義をおぼえます（剣神の太刀・神竜の息吹・永遠の時・大奇跡 など）','隠し職業も Lv.20 で最終進化します（神話の勇者・万獣の神・コードの創造主・魔神皇）','ゲーム中に進化すると、主人公の見た目もその場で変わります']},
  {v:'2026-12-14.8',d:'12月14日',t:'3回目の進化ができました',items:['Lv.12 で、さらに2つの道に分かれます（例：剣士 → 剣豪 か 二刀流、狂戦士 → 鬼神 か 竜騎士）','ぜんぶで12の新しい職業。Lv.16 でまた名前が変わります（剣聖・双剣の覇者・竜王・精霊王・星の賢者・聖光の騎士・賢者の石 など）','新しい特技：二刀の構え・乱れ斬り・竜のうろこ・ドラゴンブレス・精霊の加護・星の導き・流星・聖なる剣・裁きの光・薬の知識・エリクサー','すでに Lv.12 以上の人は、タイトル画面の「3回目の進化をえらぶ」からえらべます']},
@@ -2522,7 +2523,7 @@ const QCLS={
 const QHIDK=Object.keys(QCLS).filter(k=>QCLS[k].hid);
 /* 隠し要素の条件に使う数（バッジ・最高の階・図鑑・たおした数・ボス） */
 function qStats(){const d=qdex(),bn=BOSSES.map(b=>b.n).concat(QSECRET.n);
-  return {bd:Object.keys(S.badges||{}).length,best:d.best||0,kills:d.kills||0,dex:Object.keys(d.seen).length,bossK:bn.reduce((s,n)=>s+(d.seen[n]||0),0),sql:!!(S.badges||{}).sql20}}
+  return {bd:BADGES.filter(b=>(S.badges||{})[b.id]).length,best:d.best||0,kills:d.kills||0,dex:Object.keys(d.seen).length,bossK:bn.reduce((s,n)=>s+(d.seen[n]||0),0),sql:!!(S.badges||{}).sql20}}
 const qUnl=k=>{const c=QCLS[k];return !c.hid||c.un(qStats())};
 /* 新しく解放された隠し職業があれば知らせる */
 function qHidNotice(){const d=qdex();d.hu=d.hu||{};const nu=QHIDK.filter(k=>qUnl(k)&&!d.hu[k]);if(!nu.length)return;
@@ -3017,7 +3018,7 @@ function questOver(why){
   const g=qdex();g.plays++;g.kills=(g.kills||0)+G.kills;
   G.reach=G.floor;G.isBest=G.reach>(g.best||0);if(G.isBest)g.best=G.reach;
   const after=levelOf(S.xp||0).lv;G.lvUp=after>G.lv0?after:0;
-  save();questEnd();window.scrollTo(0,0);
+  save();G.newB=badgeCheck();questEnd();window.scrollTo(0,0);
   sfx(G.isBest?'done':'over');if(G.isBest&&!RM())setTimeout(confetti,250);
 }
 function questEnd(){
@@ -3030,6 +3031,7 @@ function questEnd(){
     ${G.isBest?`<span class="gnew">🏆 最高記録！</span>`:`<p class="small muted" style="margin:0">最高 ${g.best||0}階</p>`}
     <div class="gstats"><div><b class="num">${G.kills}</b><span>たおした</span></div><div><b class="num">${n?Math.round(G.ok/n*100):0}%</b><span>正答率</span></div><div><b class="num">+${G.xp}</b><span>XP</span></div></div>
     ${G.got.length?`<p class="small muted" style="margin:0">手に入れたもの ${G.got.join(' ')}</p>`:''}
+    ${G.newB&&G.newB.length?`<div class="gotrow">${G.newB.map(id=>{const b=BADGES.find(x=>x.id===id);return `<span class="got">${b.i} バッジ「${b.t}」</span>`}).join('')}</div>`:''}
     ${G.lvUp?`<p style="margin:0;font-weight:700">レベルアップ！ Lv.${G.lv0} → Lv.${G.lvUp}（${qTitle(G.lvUp)}）</p>`:''}
     <div class="row" style="width:100%;gap:8px"><button class="btn" id="gtop" style="flex:1">もどる</button><button class="btn primary" id="gagain" style="flex:2">もう一度 ›</button></div>
   </section>
@@ -3056,30 +3058,52 @@ function markToday(){const t=today();if(!S.days.includes(t)){S.days.push(t);S.da
 function dayStreak(){const set=new Set(S.days);const d=new Date();if(!set.has(fmtD(d))){d.setDate(d.getDate()-1);if(!set.has(fmtD(d)))return 0}let n=0;while(set.has(fmtD(d))){n++;d.setDate(d.getDate()-1)}return n}
 const BADGES=[
  {id:'first',i:'🌱',t:'はじめの一歩',h:'はじめて正解する'},
+ {id:'ok50',i:'🎖️',t:'50問正解',h:'正解した問題が50問になる'},
  {id:'c5',i:'🔥',t:'5問連続正解',h:'5問続けて正解する'},
  {id:'c10',i:'⚡',t:'10問連続正解',h:'10問続けて正解する'},
  {id:'c20',i:'🌟',t:'20問連続正解',h:'20問続けて正解する'},
+ {id:'c30',i:'💫',t:'30問連続正解',h:'30問続けて正解する'},
  {id:'perfect',i:'💯',t:'パーフェクト',h:'10問以上のテストで全問正解する'},
  {id:'lesson1',i:'📘',t:'はじめてのクリア',h:'授業回を1つクリアする'},
  {id:'lesson5',i:'📚',t:'5回クリア',h:'授業回を5つクリアする'},
+ {id:'lesson10',i:'📗',t:'10回クリア',h:'授業回を10こクリアする'},
  {id:'lessonAll',i:'🎓',t:'全回クリア',h:'授業回を全部クリアする'},
  {id:'ok100',i:'🏅',t:'100問正解',h:'正解した問題が100問になる'},
  {id:'ok300',i:'🏆',t:'300問正解',h:'正解した問題が300問になる'},
+ {id:'okAll',i:'🌈',t:'全問制覇',h:'すべての問題を1回以上正解する'},
+ {id:'acc80',i:'🎯',t:'正確な答え',h:'100回以上答えて、正答率80%以上'},
  {id:'sql20',i:'✍️',t:'コード書きの見習い',h:'コード・SQLを書く問題を20問正解する'},
+ {id:'sql40',i:'🧑‍💻',t:'コード書きの達人',h:'コード・SQLを書く問題を40問正解する'},
  {id:'mock80',i:'🎯',t:'模擬テスト合格ライン',h:'模擬テスト50問で80%以上とる'},
- {id:'d3',i:'📅',t:'3日連続',h:'3日続けて勉強する'},
- {id:'d7',i:'🗓️',t:'7日連続',h:'7日続けて勉強する'},
+ {id:'mock90',i:'🥇',t:'模擬テスト90点',h:'模擬テスト50問で90%以上とる'},
+ {id:'mock100',i:'💎',t:'模擬テスト満点',h:'模擬テスト50問で全問正解する'},
  {id:'lv5',i:'⭐',t:'レベル5',h:'レベル5になる'},
- {id:'lv10',i:'👑',t:'レベル10',h:'レベル10になる'}
+ {id:'lv10',i:'👑',t:'レベル10',h:'レベル10になる'},
+ {id:'lv15',i:'🔱',t:'レベル15',h:'レベル15になる'},
+ {id:'lv20',i:'🌠',t:'最終進化',h:'レベル20になる（ゲームの勇者が最終進化）'},
+ /* ここからゲーム（DB4 クエスト）のバッジ */
+ {id:'qwin',i:'🗡️',t:'はじめての勝利',h:'ゲームでモンスターを1体たおす'},
+ {id:'q10',i:'🏰',t:'10階とうたつ',h:'ゲームで10階まで進む'},
+ {id:'q20',i:'🗼',t:'20階とうたつ',h:'ゲームで20階まで進む'},
+ {id:'q30',i:'🌋',t:'30階とうたつ',h:'ゲームで30階まで進む'},
+ {id:'qboss',i:'🐉',t:'ボスたいじ',h:'ゲームでボスを1体たおす'},
+ {id:'qboss10',i:'⚔️',t:'ボスハンター',h:'ゲームでボスを合計10回たおす'},
+ {id:'qkill100',i:'💀',t:'100体たいじ',h:'ゲームでモンスターを合計100体たおす'},
+ {id:'qdex30',i:'📖',t:'モンスター博士',h:'モンスター図鑑に30種類のせる'},
+ {id:'qhid',i:'🗝️',t:'ひみつの職業',h:'ゲームで隠し職業を1つ解放する'}
 ];
 function badgeCheck(extra={}){
   const got=[],add=id=>{if(!S.badges[id]){S.badges[id]=today();got.push(id)}};
-  const okN=QS.filter(doneOk).length,t=totals(),mc=Math.max(S.maxCombo||0,extra.combo||0),ds=dayStreak(),lv=levelOf(S.xp).lv;
+  const okN=QS.filter(doneOk).length,t=totals(),mc=Math.max(S.maxCombo||0,extra.combo||0),lv=levelOf(S.xp).lv;
   if(okN>=1)add('first');if(mc>=5)add('c5');if(mc>=10)add('c10');if(mc>=20)add('c20');if(extra.perfect)add('perfect');
   if(t.lessonsDone>=1)add('lesson1');if(t.lessonsDone>=5)add('lesson5');if(t.lessonsDone>=t.lessonN)add('lessonAll');
   if(okN>=100)add('ok100');if(okN>=300)add('ok300');if(QS.filter(q=>q.k==='d'&&doneOk(q)).length>=20)add('sql20');if(extra.mock80)add('mock80');
-  if(ds>=3)add('d3');if(ds>=7)add('d7');if(lv>=5)add('lv5');if(lv>=10)add('lv10');
-  if(got.length){save();if(Z){Z.newBadges=(Z.newBadges||[]).concat(got)}setTimeout(()=>sfx('badge'),500)}
+  if(lv>=5)add('lv5');if(lv>=10)add('lv10');if(lv>=15)add('lv15');if(lv>=20)add('lv20');
+  if(okN>=50)add('ok50');if(mc>=30)add('c30');if(t.lessonsDone>=10)add('lesson10');if(okN>=QS.length)add('okAll');if(QS.filter(q=>q.k==='d'&&doneOk(q)).length>=40)add('sql40');
+  {let a=0,o=0;QS.forEach(q=>{const r=S.r[q.id];if(r){o+=r[0];a+=r[0]+r[1]}});if(a>=100&&o/a>=.8)add('acc80')}
+  if(extra.mockPct>=90)add('mock90');if(extra.mockPct>=100)add('mock100');
+  {const s=qStats();if(s.kills>=1)add('qwin');if(s.best>=10)add('q10');if(s.best>=20)add('q20');if(s.best>=30)add('q30');if(s.bossK>=1)add('qboss');if(s.bossK>=10)add('qboss10');if(s.kills>=100)add('qkill100');if(s.dex>=30)add('qdex30');if(QHIDK.some(qUnl))add('qhid')}
+  if(got.length){save();if(Z&&view!=='game'){Z.newBadges=(Z.newBadges||[]).concat(got)}setTimeout(()=>sfx('badge'),500)}
   return got;
 }
 function gainXP(ok){
@@ -3274,7 +3298,7 @@ function renderResult(){
   let first=false;
   if(!Z.played){first=true;rkPush().catch(()=>{});Z.played=1;setTimeout(()=>sfx(lessonFin||pct>=90?'done':pct>=60?'good':'soft'),520);
     if(lessonFin||pct>=90||perfect)setTimeout(confetti,560);
-    badgeCheck({perfect,mock80:/模擬テスト/.test(Z.title)&&n>=40&&pct>=80})}
+    badgeCheck({perfect,mock80:/模擬テスト/.test(Z.title)&&n>=40&&pct>=80,mockPct:/模擬テスト/.test(Z.title)&&n>=40?pct:0})}
   const msg=pct>=90?'すばらしい！':pct>=70?'いい調子！':pct>=50?'あと少し！':'間違えたところを見直そう';
   const C=2*Math.PI*42;
   let main='';

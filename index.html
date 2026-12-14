@@ -1435,7 +1435,7 @@ R(19,10,`CommandBuilder の GetUpdateCommand() メソッドは、どんな情報
   公開ページ（github.io）では version.json を見て、新しい版があれば
   問題を解いていないタイミングでローディング画面を出して自動で読み直す。
   版を上げるときは APP_VER と version.json を同じ値にする。 */
-const APP_VER='2026-12-14.16';
+const APP_VER='2026-12-14.17';
 let UPD=null;
 const SAFE_VIEWS=['home','lessons','lesson','gram','test','record','setup'];
 const isPages=/\.github\.io$/.test(location.hostname);
@@ -1462,6 +1462,7 @@ setInterval(checkUpdate,5*60*1000);
 
 /* ===== お知らせ（アップデート内容）。新しいものを上に足す ===== */
 const NEWS=[
+ {v:'2026-12-14.17',d:'12月14日',t:'経験値をふやし、ファイアを弱くしました',items:['DB4 クエストでもらえる XP をふやしました（正解 3→8、モンスター・ボスは深い階ほど多い）','書く問題の XP をもっとふやしました（コード・SQLを書く ×5、単語・穴埋め ×3）','ファイアが強すぎたので弱くしました（敵の最大HPの15%、メテオで25%）','ファイア・ドラゴンブレス・なかま呼びは、使ったら1問正解するまで使えません。とどめもさせないので、最後は問題に答えてたおそう']},
  {v:'2026-12-14.16',d:'12月14日',t:'クエストのセーブと「_」の見やすさ',items:['DB4クエストが自動でセーブされるようになりました。タイトルで「続きから」か「最初から」をえらべます','冒険中にもどるボタンをおすと「セーブしてぬける」もえらべます','コードを書くときの「_」（アンダーバー）を太くして、見やすくしました']},
  {v:'2026-12-14.15',d:'12月14日',t:'書き方教室の穴うめを見やすくしました',items:['穴は金色、正解は緑、まちがいは赤（アプリの色にそろえました）','白い四角をやめて、暗いコードの中でも読みやすくしました']},
  {v:'2026-12-14.14',d:'12月14日',t:'書き方教室を直しました',items:['授業ページの「この回のコードの書き方を習う」をおしても開かなかったのを直しました','書き方教室の ①見本 ②写す ③穴うめ ④何も見ずに をタップして、好きなステップにとべるようにしました']},
@@ -2610,7 +2611,7 @@ const REWARDS=[
  {id:'c_war',c:'war',i:'🏋️',n:'戦士の鍛錬',d:'強打が各階 +1回',ok:()=>G.ap.smash>0&&G.ap.smash<4,f:()=>{G.ap.smash++}},
  {id:'c_war2',c:'war',i:'🥩',n:'戦士の肉',d:'最大HP +35（その分回復）',ok:()=>true,f:()=>{G.max+=35;G.hp+=35}},
  {id:'c_mage',c:'mage',i:'🔷',n:'魔力の結晶',d:'ファイアが各階 +1回',ok:()=>G.ap.fire>0&&G.ap.fire<5,f:()=>{G.ap.fire++}},
- {id:'c_mage2',c:'mage',i:'🎩',n:'魔法の帽子',d:'ファイアのダメージ +5%（敵の最大HPに対して）',ok:()=>(G.fireX||.2)<.5,f:()=>{G.fireX=(G.fireX||.2)+.05}},
+ {id:'c_mage2',c:'mage',i:'🎩',n:'魔法の帽子',d:'ファイアのダメージ +3%（敵の最大HPに対して）',ok:()=>(G.fireX||.15)<.35,f:()=>{G.fireX=(G.fireX||.15)+.03}},
  {id:'c_cleric',c:'cleric',i:'💧',n:'聖なる水',d:'ヒールが各階 +1回',ok:()=>G.ap.heal>0&&G.ap.heal<4,f:()=>{G.ap.heal++}},
  {id:'c_cleric2',c:'cleric',i:'📿',n:'祈りの数珠',d:'受けるダメージ -10%',ok:()=>G.def<.6,f:()=>{G.def=Math.min(.6,G.def+.1)}},
  {id:'c_sword',c:'sword',i:'🪨',n:'研ぎ石',d:'会心の一撃のダメージ +0.3倍',ok:()=>(G.critX||1.7)<3.5,f:()=>{G.critX=(G.critX||1.7)+.3}},
@@ -2624,7 +2625,7 @@ const REWARDS=[
  {id:'c_dual',c:'dual',i:'⚔️',n:'もう1本の剣',d:'連続正解のボーナスの上限が上がる',ok:()=>(G.comboCap||6)<24,f:()=>{G.comboCap=(G.comboCap||6)+3}},
  {id:'c_kishin',c:'kishin',i:'🏏',n:'鬼の金棒',d:'強打のダメージ +0.5倍',ok:()=>(G.smashX||2)<5,f:()=>{G.smashX=(G.smashX||2)+.5}},
  {id:'c_dragoon',c:'dragoon',i:'🥚',n:'竜の卵',d:'ドラゴンブレスのダメージ +5%（敵の最大HPに対して）',ok:()=>G.ap.breath>0&&(G.breathX||.25)<.6,f:()=>{G.breathX=(G.breathX||.25)+.05}},
- {id:'c_archsage',c:'archsage',i:'🪄',n:'大賢者の杖',d:'ファイアのダメージ +8%（敵の最大HPに対して）',ok:()=>(G.fireX||.2)<.6,f:()=>{G.fireX=(G.fireX||.2)+.08}},
+ {id:'c_archsage',c:'archsage',i:'🪄',n:'大賢者の杖',d:'ファイアのダメージ +5%（敵の最大HPに対して）',ok:()=>(G.fireX||.15)<.4,f:()=>{G.fireX=(G.fireX||.15)+.05}},
  {id:'c_spirit',c:'spirit',i:'🍎',n:'精霊の実',d:'最大HP +20、正解でHP +2 回復',ok:()=>true,f:()=>{G.max+=20;G.hp+=20;G.regen=(G.regen||0)+2}},
  {id:'c_cmaster',c:'chronomaster',i:'⌛',n:'永遠の砂時計',d:'考える時間 +10秒',ok:()=>G.qt<60,f:()=>{G.qt+=10}},
  {id:'c_astro',c:'astro',i:'⭐',n:'星のかけら',d:'会心の一撃がとても出やすくなる',ok:()=>G.luck<.7,f:()=>{G.luck+=.12}},
@@ -2688,7 +2689,7 @@ const QSK=[
  {c:'war',lv:3,i:'💪',n:'力じまん',d:'攻撃力 +15%',f:g=>{g.atk+=.15}},
  {c:'war',lv:3,i:'💥',n:'強打',a:'smash',d:'【わざ】次の正解のダメージが2倍（各階1回）',f:g=>{g.ap.smash=(g.ap.smash||0)+1}},
  {c:'mage',lv:3,i:'⏳',n:'集中',d:'考える時間 +5秒',f:g=>{g.qt+=5}},
- {c:'mage',lv:3,i:'🔥',n:'ファイア',a:'fire',d:'【わざ】魔法で敵の最大HPの20%のダメージ（各階1回）',f:g=>{g.ap.fire=(g.ap.fire||0)+1}},
+ {c:'mage',lv:3,i:'🔥',n:'ファイア',a:'fire',d:'【わざ】魔法で敵の最大HPの15%のダメージ（各階1回。使ったら1問正解するまで使えない・とどめはさせない）',f:g=>{g.ap.fire=(g.ap.fire||0)+1}},
  {c:'cleric',lv:3,i:'🙏',n:'祈りの守り',d:'受けるダメージ -10%',f:g=>{g.def=Math.min(.6,g.def+.1)}},
  {c:'cleric',lv:3,i:'💚',n:'ヒール',a:'heal',d:'【わざ】HPを最大HPの40%回復（各階1回）',f:g=>{g.ap.heal=(g.ap.heal||0)+1}},
  {c:'sword',lv:8,i:'🌀',n:'連続斬り',d:'連続正解のボーナスが大きくなり、会心も出やすい',f:g=>{g.comboCap=10;g.luck+=.1}},
@@ -2700,7 +2701,7 @@ const QSK=[
  {c:'kishin',lv:16,i:'☄️',n:'破壊の一撃',d:'強打のダメージが 2倍 → 3倍',f:g=>{g.smashX=3}},
  {c:'sage',lv:8,i:'💡',n:'ひらめき',d:'正解するとHPが5回復',f:g=>{g.regen=(g.regen||0)+5}},
  {c:'archsage',lv:12,i:'🔭',n:'連続魔法',d:'ファイアが各階2回になる',f:g=>{g.ap.fire=(g.ap.fire||0)+1}},
- {c:'archsage',lv:16,i:'☄️',n:'メテオ',d:'ファイアのダメージが 敵の最大HPの20% → 35%',f:g=>{g.fireX=.35}},
+ {c:'archsage',lv:16,i:'☄️',n:'メテオ',d:'ファイアのダメージが 敵の最大HPの15% → 25%',f:g=>{g.fireX=Math.max(g.fireX||.15,.25)}},
  {c:'chrono',lv:8,i:'⏸️',n:'時よ止まれ',a:'stop',d:'【わざ】この問題の時間を止める（各階2回）',f:g=>{g.ap.stop=(g.ap.stop||0)+2}},
  {c:'chronomaster',lv:12,i:'⌛',n:'時のゆとり',d:'考える時間 +5秒',f:g=>{g.qt+=5}},
  {c:'chronomaster',lv:16,i:'🌌',n:'時の支配',d:'時よ止まれが各階3回、考える時間 +5秒',f:g=>{g.ap.stop=(g.ap.stop||0)+1;g.qt+=5}},
@@ -2974,7 +2975,7 @@ function questStart(){
   sfx('start');questFloor();
 }
 function questFloor(){
-  G.floor++;G.au={};G.shUsed=0;const f=G.floor,boss=f%5===0;
+  G.floor++;G.au={};G.shUsed=0;G.cool=0;const f=G.floor,boss=f%5===0;
   let m;
   const sec=boss&&f%15===0&&QHIDK.some(qUnl);
   if(sec)m={n:QSECRET.n,f:QSECRET.f,h:QSECRET.h,boss:true,secret:true};
@@ -3033,17 +3034,19 @@ function questDraw(){
 }
 /* 【わざ】ボタン（その道の特技をおぼえているときだけ出る） */
 function questSkills(){const w=document.getElementById('qacts');if(!w||!G||!G.cur)return;
-  w.innerHTML=Object.keys(G.ap).filter(a=>G.ap[a]>0).map(a=>{const left=G.ap[a]-(G.au[a]||0),on=a==='smash'&&G.smashOn,stop=a==='stop'&&G.cur.stop;
-    return `<button type="button" class="qact${on||stop?' on':''}" data-act="${a}" ${left<=0||G.cur.done||on||stop?'disabled':''} data-nosnd>${QSK.find(s=>s.a===a).i} ${QACT[a]}<b class="num">${on?'ため中':stop?'停止中':left}</b></button>`}).join('');
+  w.innerHTML=Object.keys(G.ap).filter(a=>G.ap[a]>0).map(a=>{const left=G.ap[a]-(G.au[a]||0),on=a==='smash'&&G.smashOn,stop=a==='stop'&&G.cur.stop,cool=QDMG.includes(a)&&G.cool&&left>0;
+    return `<button type="button" class="qact${on||stop?' on':''}" data-act="${a}" ${left<=0||G.cur.done||on||stop||cool?'disabled':''} data-nosnd>${QSK.find(s=>s.a===a).i} ${QACT[a]}<b class="num">${on?'ため中':stop?'停止中':cool?'正解で回復':left}</b></button>`}).join('');
   w.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>questAct(b.dataset.act))}
-function questAct(a){const c=G.cur;if(!c||c.done||G.lock)return;if((G.au[a]||0)>=G.ap[a])return;
-  if(a==='fire'||a==='breath'){const m=G.mon,br=a==='breath',d=Math.max(1,Math.round(m.max*(br?(G.breathX||.25):(G.fireX||.2))));m.hp=Math.max(0,m.hp-d);sfx('crit');questBanner(br?'ドラゴンブレス！':'ファイア！',`${br?'竜の炎':'魔法'}で ${d} のダメージ`,'smash','🔥',1000);qfxHit({cls:qFxK(G.cls||'mage'),dmg:d});replay(document.getElementById('qmon'),'hit');const mb=document.getElementById('mhp');if(mb)mb.style.width=bar(m.hp,m.max);
+/* ダメージのわざ（ファイア・ブレス・なかま呼び）は、使ったら1問正解するまで使えない。とどめもさせない（勉強のため） */
+const QDMG=['fire','breath','ally'];
+function questAct(a){const c=G.cur;if(!c||c.done||G.lock)return;if(QDMG.includes(a)&&G.cool)return;if((G.au[a]||0)>=G.ap[a])return;
+  if(a==='fire'||a==='breath'){const m=G.mon,br=a==='breath',d0=Math.max(1,Math.round(m.max*(br?(G.breathX||.25):(G.fireX||.15)))),d=Math.min(d0,m.hp-1);if(d<=0){questBanner('とどめは正解で！','わざだけではたおせない。問題に答えよう','smash','📖',1200);return}m.hp-=d;G.cool=1;sfx('crit');questBanner(br?'ドラゴンブレス！':'ファイア！',`${br?'竜の炎':'魔法'}で ${d} のダメージ`,'smash','🔥',1000);qfxHit({cls:qFxK(G.cls||'mage'),dmg:d});replay(document.getElementById('qmon'),'hit');const mb=document.getElementById('mhp');if(mb)mb.style.width=bar(m.hp,m.max);
     if(m.hp<=0){G.lock=true;c.done=true;clearInterval(G.iv);document.querySelectorAll('#qopts [data-go]').forEach(b=>b.disabled=true);questBig();setTimeout(questKill,700)}}
   else if(a==='heal'){if(G.hp>=G.max)return;const v=Math.min(G.max-G.hp,Math.round(G.max*(G.healX||.4)));G.hp+=v;sfx('heal');questBanner('ヒール！',`HP が ${v} 回復した`,'heal','💚',1100);questHUD()}
   else if(a==='smash'){G.smashOn=true;sfx('on');questBanner('強打の力をためた！','次の正解で大きな一撃','smash','💥',1000);qfxCharge('smash')}
   else if(a==='giga'){G.gigaOn=true;sfx('on');questBanner('ギガスラッシュ！','次の正解は必ず会心の一撃','giga','⚡',1000);qfxCharge('giga')}
   else if(a==='bp'){c.stop=true;sfx('on');questBanner('ブレークポイント！','時間を止めた。じっくり考えよう','bp','🔴',1100);qfxBreakpoint();const t=document.getElementById('qtime');if(t)t.classList.add('stop')}
-  else if(a==='ally'){const m=G.mon,d=Math.max(1,Math.round(m.max*(G.allyX||.3)));m.hp=Math.max(0,m.hp-d);sfx('hit');questBanner('なかま呼び！',`仲間のモンスターが ${d} のダメージ`,'ally','🐾',1100);qfxAlly();fx(`${d}`,'qdmg',1000);replay(document.getElementById('qmon'),'hit');const mb=document.getElementById('mhp');if(mb)mb.style.width=bar(m.hp,m.max);
+  else if(a==='ally'){const m=G.mon,d0=Math.max(1,Math.round(m.max*(G.allyX||.3))),d=Math.min(d0,m.hp-1);if(d<=0){questBanner('とどめは正解で！','わざだけではたおせない。問題に答えよう','smash','📖',1200);return}m.hp-=d;G.cool=1;sfx('hit');questBanner('なかま呼び！',`仲間のモンスターが ${d} のダメージ`,'ally','🐾',1100);qfxAlly();fx(`${d}`,'qdmg',1000);replay(document.getElementById('qmon'),'hit');const mb=document.getElementById('mhp');if(mb)mb.style.width=bar(m.hp,m.max);
     if(m.hp<=0){G.lock=true;c.done=true;clearInterval(G.iv);document.querySelectorAll('#qopts [data-go]').forEach(b=>b.disabled=true);questBig();setTimeout(questKill,700)}}
   else if(a==='stop'){c.stop=true;sfx('on');questBanner('時よ止まれ！','考える時間が止まった','stop','⏱️',1000);const t=document.getElementById('qtime');if(t)t.classList.add('stop')}
   G.au[a]=(G.au[a]||0)+1;questSkills()}
@@ -3152,7 +3155,7 @@ function questAnswer(oi){
     replay(document.getElementById('qmon'),'hit');
     const mb=document.getElementById('mhp');if(mb)mb.style.width=bar(m.hp,m.max)},wait);
     if(G.combo===5||G.combo%10===0){const n=G.combo;setTimeout(()=>sfx('combo',n),300)}
-    questGain(3);
+    G.cool=0;questGain(8);
     if(m.hp<=0)setTimeout(questKill,650+wait);
     else setTimeout(()=>{if(view==='game'&&G&&G.phase==='play')questNext()},1050+wait);
   }else{
@@ -3177,7 +3180,7 @@ function questAnswer(oi){
 function questKill(){
   if(!G||view!=='game')return;const m=G.mon;
   G.kills++;{const d=qdex(),k=m.n.replace(/ 改$/,'');d.seen[k]=(d.seen[k]||0)+1}
-  const xp=m.boss?40:10;
+  const xp=m.boss?80+G.floor*4:15+G.floor*2;
   replay(document.getElementById('qmon'),'die');qfxKill(!!m.boss);sfx(m.boss?'done':'win');
   fx(`<small>${esc(m.n)}を たおした！</small>+${xp} XP`,'qdmg win',1400);
   if(m.boss&&!RM())setTimeout(confetti,200);
@@ -3292,8 +3295,8 @@ function badgeCheck(extra={}){
   if(got.length){save();if(Z&&view!=='game'){Z.newBadges=(Z.newBadges||[]).concat(got)}setTimeout(()=>sfx('badge'),500)}
   return got;
 }
-/* 書く問題はむずかしいので XP を多めに：コード・SQLを書く ×3、単語を書く・穴埋め ×2、選択 ×1 */
-const xpMul=q=>q&&q.t==='d'?3:q&&q.t==='w'?2:1;
+/* 書く問題はむずかしいので XP を多めに：コード・SQLを書く ×5、単語を書く・穴埋め ×3、選択 ×1 */
+const xpMul=q=>q&&q.t==='d'?5:q&&q.t==='w'?3:1;
 function gainXP(ok,q){
   if(!ok){Z.combo=0;return 0}
   Z.combo=(Z.combo||0)+1;Z.maxCombo=Math.max(Z.maxCombo||0,Z.combo);S.maxCombo=Math.max(S.maxCombo||0,Z.combo);

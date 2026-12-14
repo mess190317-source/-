@@ -1111,7 +1111,7 @@ R(4,9,`データグリッドに連結するとき、DataMember プロパティ�
 R(4,10,`コンボボックスやリストに連結するとき、データテーブル名と列名を指定するプロパティはどれですか？`,[`DisplayMember`,`DataSource`,`DataSet`,`DisplaySet`],`コンボボックスやリストは特定の列と連結します。"テーブル名.列名" を DisplayMember に指定します。`);
 /* 第5回 レコードの移動 */
 R(5,1,`あるコントロールのレコード位置を動かすと、他のコントロールも連動して動きます。これを管理しているのは何オブジェクトですか？`,[`BindingManagerBase`,`CurrentManager`,`Binding`,`Position`],`BindingManagerBase の下位にある CurrencyManager がカレント（今の行）の情報を管理しています。`);
-R(5,2,`問1のオブジェクトを取得するには、フォームの何プロパティを参照しますか？`,[`BindingContext`,`ManagementContent`,`FormBind`,`DataSource`],`フォームの BindingContext プロパティを参照すると、BindingManagerBase が返ってきます。`);
+R(5,2,`BindingManagerBase オブジェクトを取得するには、フォームの何プロパティを参照しますか？`,[`BindingContext`,`ManagementContent`,`FormBind`,`DataSource`],`フォームの BindingContext プロパティを参照すると、BindingManagerBase が返ってきます。`);
 R(5,3,`今表示されているレコードの位置（行番号）を取得するプロパティはどれですか？`,[`Position`,`Current`,`this`,`Record`],`Position はレコード番号を整数で返します。0 から始まります。`);
 R(5,4,`Position プロパティの開始値はいくつですか？`,[`0`,`1`,`-1`,`Count と同じ`],`Position は 0 から、Count は 1 から数えます。このズレに気をつけよう。`);
 R(5,5,`バインドされているデータテーブルのレコード数を取得するプロパティはどれですか？`,[`Count`,`Record`,`Number`,`Length`],`行が追加・削除されるたびに、最新のレコード数に更新されます。`);
@@ -1122,15 +1122,15 @@ R(5,9,`レコードを「最終レコード」へ移動するコードとして�
 R(5,10,`BindingManagerBase のオブジェクト変数を「bindMB」という名前で private で宣言するコードはどれですか？`,[`private BindingManagerBase bindMB;`,`private BindingManagerBase bindMB = new BindingManagerBase();`,`private bindMB BindingManagerBase;`,`BindingManagerBase private bindMB;`],`インスタンスは自動で作られるので、new で生成する必要はありません。`);
 /* 第6回 Dockプロパティとパネルの利用 */
 R(6,1,`コントロールをフォームの大きさに合わせて自動的に拡大・縮小させるプロパティはどれですか？`,[`Dock`,`Docking`,`AutoSize`,`Stretch`],`Dock は Top・Bottom・Right・Left・Fill の5つを設定できます。`);
-R(6,2,`問1のプロパティで、フォームの真ん中いっぱいに広げる設定値はどれですか？`,[`Fill`,`Left`,`Bottom`,`Right`],`Fill にすると、フォームの大きさに合わせてコントロールが大きくなったり小さくなったりします。`);
+R(6,2,`Dock プロパティで、コントロールをフォームの真ん中いっぱいに広げる設定値はどれですか？`,[`Fill`,`Left`,`Bottom`,`Right`],`Fill にすると、フォームの大きさに合わせてコントロールが大きくなったり小さくなったりします。`);
 R(6,3,`フォームの上部や下部に、複数のコントロールをまとめて表示したいときに使うコントロールはどれですか？`,[`Panel（パネル）`,`Label`,`TextBox`,`StatusBar`],`Panel は複数のコントロールをまとめて扱うためのコンテナです。`);
-R(6,4,`さらに上部や下部を細かく分けたいときに使うコントロールはどれですか？`,[`SplitContainer`,`StatusBar`,`Label`,`List`],`SplitContainer を使うと、領域を2つに分けてまとめて管理できます。`);
+R(6,4,`パネルで分けたフォームの上部や下部を、さらに細かく分けたいときに使うコントロールはどれですか？`,[`SplitContainer`,`StatusBar`,`Label`,`List`],`SplitContainer を使うと、領域を2つに分けてまとめて管理できます。`);
 R(6,5,`SplitContainer の分割方向を設定するプロパティはどれですか？`,[`Orientation`,`Direction`,`Split`,`Container`],`分割の向きは Orientation プロパティで決めます。`);
-R(6,6,`SplitContainer を縦方向（垂直）に分割したいとき、問5のプロパティに設定する値はどれですか？`,[`Vertical`,`Horizontal`,`East`,`West`],`Vertical は「垂直」、Horizontal は「水平」です。`);
+R(6,6,`SplitContainer を縦方向（垂直）に分割したいとき、Orientation プロパティに設定する値はどれですか？`,[`Vertical`,`Horizontal`,`East`,`West`],`Vertical は「垂直」、Horizontal は「水平」です。`);
 R(6,7,`コンテナの中でコントロールを右端や下端に固定するときに使うプロパティはどれですか？`,[`Anchor`,`Dock`,`Fixed`,`Position`],`アンカー＝錨（いかり）。右・左・上・下の端からの距離が固定されます。スペルに注意。`);
 R(6,8,`フォームの最小サイズを設定するプロパティはどれですか？`,[`MinimumSize`,`CurrentSize`,`AutoSize`,`MaximumSize`],`ユーザが変えられるフォームサイズの下限を決めます。最大は MaximumSize です。`);
 R(6,9,`フォームの最大化ボタンを表示／非表示にするプロパティはどれですか？`,[`MaximizeBox`,`MinimizeBox`,`SizeBox`,`MaximBox`],`Maximum ではなく MaximizeBox です。最小化は MinimizeBox。`);
-R(6,10,`問9のプロパティで、ボタンを表示したいときに設定する値はどれですか？`,[`true`,`false`,`Show`,`Visible`],`MaximizeBox・MinimizeBox の値は true か false です。`);
+R(6,10,`フォームの最大化ボタンの表示を決める MaximizeBox プロパティで、ボタンを表示したいときに設定する値はどれですか？`,[`true`,`false`,`Show`,`Visible`],`MaximizeBox・MinimizeBox の値は true か false です。`);
 /* 第7回 DataViewオブジェクト */
 R(7,1,`DataTable をもとに作るオブジェクトで、コントロールに連結して検索プログラムを作るときに便利なものはどれですか？`,[`DataView`,`DataSet`,`DataGrid`,`DataSynonym`],`条件で検索した結果をデータグリッドなどに表示したいときは、DataView が便利です。`);
 R(7,2,`DataView を使うとできることはどれですか？`,[`フィルタリング（抽出）やソート（並べ替え）`,`データベースへの接続と切断`,`SQL の INSERT 文の実行`,`画像ファイルの読み込み`],`元の DataTable は変えずに、必要なデータだけを取り出せます。Distinct（重複の除去）もできます。`);
@@ -1145,7 +1145,7 @@ R(7,10,`JOB列が TextBox1 の文字列、かつ SAL列が TextBox2 の値、と
 /* 第8回 データベースへの接続とデータの表示 */
 R(8,1,`ConnectionString プロパティは、どのオブジェクトのプロパティですか？`,[`Connection`,`DataAdapter`,`DataSet`,`DataGrid`],`DataAdapter で接続していても、接続情報を持っているのは Connection オブジェクトです。`);
 R(8,2,`データベースに接続し、データセットにデータを取得するメソッドはどれですか？`,[`Fill`,`Open`,`Get`,`Read`],`Fill は「満たす」。データセットをデータでいっぱいにします。`);
-R(8,3,`問2のメソッドは、何オブジェクトのメソッドですか？`,[`DataAdapter`,`Connection`,`DataSet`,`DataGrid`],`データセットとデータベースの橋渡しをする DataAdapter のメソッドです。`);
+R(8,3,`データベースに接続し、データセットにデータを取得する Fill メソッドは、何オブジェクトのメソッドですか？`,[`DataAdapter`,`Connection`,`DataSet`,`DataGrid`],`データセットとデータベースの橋渡しをする DataAdapter のメソッドです。`);
 R(8,4,`Fill メソッドの動作①「【　】オブジェクトを使って、自動的に接続を開始」の空欄はどれですか？`,[`Connection`,`SelectCommand`,`InsertCommand`,`データセット`],`Fill は接続や切断も自動で行ってくれます。`);
 R(8,5,`Fill メソッドの動作②「DataAdapter 内の【　】を使って、データベースに問い合わせ」の空欄はどれですか？`,[`SelectCommand`,`InsertCommand`,`Connection`,`データセット`],`DataAdapter は4つの Command を持てます。SELECT を実行するのは SelectCommand です。`);
 R(8,6,`Fill メソッドの動作③「【　】内に、テーブルのデータを取得」の空欄はどれですか？`,[`データセット`,`Connection`,`SelectCommand`,`InsertCommand`],`SELECT の結果をデータセットの中のデータテーブルに取得します。`);
@@ -1166,23 +1166,23 @@ R(9,9,`部分一致の検索で、0文字以上、何文字でもどんな文字
 R(9,10,`名前に「藤」を含むデータを問い合わせるSQLの空欄に入るものはどれですか？\nSELECT * FROM EMP WHERE EMPNAME 【　】;`,[`LIKE '%藤%'`,`= '%藤%'`,`LIKE '藤'`,`LIKE "%藤%"`],`まず基本のSQLを考えて、そこから「藤」の部分を CmbName.Text などに置きかえていきます。`);
 /* 第10回 選択項目の変更イベントとエラー源の特定 */
 R(10,1,`コンボボックスの選択項目が変更されたときに起こるイベントはどれですか？`,[`SelectedIndexChanged`,`Click`,`Select`,`ChangedItem`],`DataSource の違うコントロールを連動させたいときなどに使います。`);
-R(10,2,`問1のイベントを使うときに注意する点はどれですか？`,[`FormLoad イベント実行時にも呼び出されることがある`,`ボタンの Click イベント実行時にも呼び出されることがある`,`DataSource と DisplayMember の設定時に2回呼び出される`,`条件によっては呼び出されないことがある`],`コンボボックスの設定が途中の状態で呼び出されるとエラーになることがあるので、判定処理を書きます。`);
+R(10,2,`コンボボックスの SelectedIndexChanged イベントを使うときに注意する点はどれですか？`,[`FormLoad イベント実行時にも呼び出されることがある`,`ボタンの Click イベント実行時にも呼び出されることがある`,`DataSource と DisplayMember の設定時に2回呼び出される`,`条件によっては呼び出されないことがある`],`コンボボックスの設定が途中の状態で呼び出されるとエラーになることがあるので、判定処理を書きます。`);
 R(10,3,`ds という名前のオブジェクトがインスタンス化されているときに true になる条件式はどれですか？`,[`ds != null`,`ds = null`,`ds == null`,`ds(!null)`],`C# では == や != で null と比べて、インスタンス化されているか調べます。`);
 R(10,4,`データベースにバインドされたコントロールを連動させたいとき、何プロパティを同じにしておけばよいですか？`,[`DataSource`,`Text`,`DataBase`,`Binding`],`同じ DataSource にバインドされたコントロールは、いつも同じ行を表示します。`);
 R(10,5,`コンボボックスの項目を変えたとき、DataSource が違う別のコントロールの表示を連動させるには、何イベントを使いますか？`,[`SelectedIndexChanged`,`FormLoad`,`Click`,`ComboChanged`],`項目の選択を変えたときに処理したいときは SelectedIndexChanged に書きます。`);
 R(10,6,`ユーザがいろいろな条件を設定してから検索を実行する場合、どのコントロールの何イベントで処理しますか？`,[`Button の Click イベント`,`TextBox の Changed イベント`,`Label の Click イベント`,`Form の FormLoad イベント`],`プログラムを実行するきっかけには Button を使います。Label は情報を見せるためのものです。`);
 R(10,7,`player表と item表を結合する文の空欄に入るものはどれですか？\nSELECT player_name, item_name FROM player 【　】 item USING (item_no);`,[`JOIN`,`UNION`,`WITH`,`AND`],`1999構文の結合では、FROM 句で JOIN の左右に表名を書きます。`);
 R(10,8,`結合列が同名のとき、結合条件をシンプルに書ける句はどれですか？\nFROM player JOIN item 【　】 (item_no)`,[`USING`,`ON`,`WHERE`,`HAVING`],`ON 句ならどんな結合も書けますが、同名列なら USING が簡単です。`);
-R(10,9,`問7・8と同じ結果を ON 句で書くとき、正しいものはどれですか？`,[`ON player.item_no = item.item_no`,`ON item_no`,`ON (item_no)`,`ON player = item`],`ON 句では、同名列は表名（または表の別名）で修飾します。`);
-R(10,10,`問9の条件を書きやすくするために表の別名をつけるには、どうしますか？`,[`FROM 句の表名の後ろに半角スペースを入れて、別名を書く`,`FROM 句の表名の後ろに AS をつけて別名を書く`,`SELECT 句で表名の前に別名を書く`,`WHERE 句で別名を宣言する`],`標準SQLでは AS が推奨ですが、Oracle は FROM 句の AS に対応していません。`);
+R(10,9,`次の文と同じ結果を ON 句で書くとき、正しいものはどれですか？\nSELECT player_name, item_name FROM player JOIN item USING (item_no);`,[`ON player.item_no = item.item_no`,`ON item_no`,`ON (item_no)`,`ON player = item`],`ON 句では、同名列は表名（または表の別名）で修飾します。`);
+R(10,10,`「ON player.item_no = item.item_no」のような結合条件を書きやすくするために、表の別名をつけるには、どうしますか？`,[`FROM 句の表名の後ろに半角スペースを入れて、別名を書く`,`FROM 句の表名の後ろに AS をつけて別名を書く`,`SELECT 句で表名の前に別名を書く`,`WHERE 句で別名を宣言する`],`標準SQLでは AS が推奨ですが、Oracle は FROM 句の AS に対応していません。`);
 /* 第11回 検索のSELECT文 */
 R(11,1,`player表(pl) と item表(it) を item_no 列で結合する文の空欄に入るものはどれですか？\nFROM player pl JOIN item it ON 【　】`,[`pl.item_no = it.item_no`,`item_no = item_no`,`player.item_no = item.item_no`,`(item_no)`],`FROM 句で表の別名をつけたら、ON 句でも別名で修飾します。`);
-R(11,2,`問1の文の SELECT 句「SELECT player_name, item_no, item_name」はエラーになります。正しい直し方はどれですか？`,[`item_no を pl.item_no（または it.item_no）にする`,`item_no を消す`,`item_name を it.item_name にする`,`player_name を pl.player_name にする`],`両方の表にある同名列 item_no は、SELECT 文全体で修飾します。pl. でも it. でもOK。`);
+R(11,2,`次の文はエラーになります。正しい直し方はどれですか？\nSELECT player_name, item_no, item_name FROM player pl JOIN item it ON pl.item_no = it.item_no;`,[`item_no を pl.item_no（または it.item_no）にする`,`item_no を消す`,`item_name を it.item_name にする`,`player_name を pl.player_name にする`],`両方の表にある同名列 item_no は、SELECT 文全体で修飾します。pl. でも it. でもOK。`);
 R(11,3,`ON 句を使うとき、表名修飾しなければならないものを2つ選びなさい。`,[`結合条件になっている列のうち、2表にある同名列`,`結合条件になっていない列のうち、2表にある同名列`,`結合条件になっている列のうち、同名でない列`,`同名でない列`],`ON 句では、2表にある同名の列は必ず修飾します（結合条件の列でなくても）。`,2);
 R(11,4,`USING 句を使うとき、表名修飾してはいけないものはどれですか？`,[`結合条件になっている列`,`結合条件になっていない、2表にある同名列`,`同名でない列`],`USING の結合条件の列だけは修飾してはいけません。ほかの同名列は修飾します。`);
 R(11,5,`goods表に単価（unit_price）、売上表に数量（quantity）があります。売上金額を求める式はどれですか？`,[`unit_price * quantity`,`unit_price + quantity`,`SUM(unit_price)`,`COUNT(quantity)`],`売上額＝単価 × 数量。かけ算は * です。`);
-R(11,6,`問5と同じ表で、売上金額の総額を求める式はどれですか？`,[`SUM(unit_price * quantity)`,`SUM(unit_price)`,`SUM(quantity)`,`SUM(unit_price + quantity)`],`問5の式を SUM 関数の引数にします。`);
-R(11,7,`問5と同じ表で、売上個数の総計を求める式はどれですか？`,[`SUM(quantity)`,`COUNT(*)`,`COUNT(quantity)`,`COUNT(unit_price * quantity)`],`個数は quantity 列に入っているので SUM で合計します。COUNT だと行数になってしまいます。`);
+R(11,6,`goods表に単価（unit_price）、売上表に数量（quantity）があります。売上金額の総額を求める式はどれですか？`,[`SUM(unit_price * quantity)`,`SUM(unit_price)`,`SUM(quantity)`,`SUM(unit_price + quantity)`],`売上金額の式 unit_price * quantity を、SUM 関数の引数にします。`);
+R(11,7,`goods表に単価（unit_price）、売上表に数量（quantity）があります。売上個数の総計を求める式はどれですか？`,[`SUM(quantity)`,`COUNT(*)`,`COUNT(quantity)`,`COUNT(unit_price * quantity)`],`個数は quantity 列に入っているので SUM で合計します。COUNT だと行数になってしまいます。`);
 R(11,8,`SELECT 句に計算式を使うとき、プログラムからその列のデータにアクセスするにはどうしますか？`,[`計算列に列別名をつける`,`計算列をもとにビューを作る`,`計算したデータを表に保存する`,`計算列をもとに表を作る`],`式に列別名をつけないと、プログラムからアクセスできません。`);
 R(11,9,`item_no でグループ化して、商品ごとの売上合計を求めたいとき、どの句を使いますか？`,[`GROUP BY 句`,`WHERE 句`,`HAVING 句`,`ORDER BY 句`],`グループ関数でグループごとに集計するときは GROUP BY 句を使います。`);
 R(11,10,`SELECT 文の句を、書く順番どおりに並べたものはどれですか？`,[`SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY`,`SELECT → WHERE → FROM → GROUP BY → ORDER BY → HAVING`,`FROM → SELECT → WHERE → HAVING → GROUP BY → ORDER BY`,`SELECT → FROM → GROUP BY → WHERE → HAVING → ORDER BY`],`表を決める(FROM) → 行を絞る(WHERE) → グループ化(GROUP BY) → さらに絞る(HAVING)。ORDER BY は最後です。`);
@@ -1194,7 +1194,7 @@ R(12,4,`Command オブジェクトのプロパティのうち、SQL文字列を�
 R(12,5,`データベースとの接続を開始するメソッドはどれですか？（cn は Connection）`,[`Open()`,`Connect()`,`Exec()`,`Play()`],`いったん Open した接続は Close するまで続きます（接続型処理）。`);
 R(12,6,`「問合せなしで実行」という意味の、SQLコマンドを実行するメソッドはどれですか？`,[`ExecuteNonQuery`,`ExecuteSelect`,`ExecuteNonSelect`,`ExecuteNonSQL`],`Execute＝実行、Non＝否定、Query＝問合せ。データを戻さない単純なSQLの実行です。`);
 R(12,7,`データベースと切断するコードはどれですか？（コネクションオブジェクトは cn）`,[`cn.Close();`,`cn.End();`,`cn.Disconnect();`,`Close(cn);`],`Open したままだと、コミットされなかったり行ロックが続いたりするので、すぐに Close しましょう。`);
-R(12,8,`問6のメソッドの戻り値はどれですか？`,[`変更された行数`,`実行したSQL文`,`変更されたデータ`,`true か false`],`INSERT 文ではこの値が 1 なら成功、0 なら失敗です。`);
+R(12,8,`SQLコマンドを実行する ExecuteNonQuery メソッドの戻り値はどれですか？`,[`変更された行数`,`実行したSQL文`,`変更されたデータ`,`true か false`],`INSERT 文ではこの値が 1 なら成功、0 なら失敗です。`);
 R(12,9,`次のコマンドテキストは実行時にエラーになりました。まちがいはどこですか？（lblNo は数値、lblName は文字列）\nstrSQL = "INSERT INTO TEST VALUES(" + lblNo.Text + ", '" + lblName.Text + ")";`,[`lblName.Text の前には ' があるのに、後ろに ' がない`,`lblNo.Text を ' で囲んでいない`,`VALUES の後ろの ( が不要`,`INSERT INTO の後ろに列名がない`],`文字列型は ' ' で囲みます。閉じる ' を忘れているのでエラーです。`);
 R(12,10,`strSQL の中身を、実行時にイミディエイト（出力）ウィンドウに出して調べるコードはどれですか？`,[`Debug.WriteLine(strSQL);`,`printf(strSQL);`,`Error.WriteLine(strSQL);`,`System.OutPut(strSQL);`],`Debug.WriteLine は Release ではコンパイルされないので、埋め込んだままリリースできます。`);
 /* 第13回 主キーと順序オブジェクト */
@@ -1207,7 +1207,7 @@ R(13,6,`順序で新しい番号を採番する擬似列はどれですか？`,[
 R(13,7,`順序名が seqNo のとき、INSERT 文の中で採番する正しい書き方はどれですか？\nINSERT INTO test (id, name) VALUES (【　】, 'AAA');`,[`seqNo.NEXTVAL`,`seqNo.CURRVAL`,`NEXTVAL(seqNo)`,`seqNo + 1`],`NEXTVAL・CURRVAL 擬似列は、INSERT・UPDATE・SELECT 文などにそのまま書けます。`);
 R(13,8,`順序で直近に採番された番号を調べる擬似列はどれですか？`,[`CURRVAL`,`THISVAL`,`PREVAL`,`OLDVAL`],`直近の番号で、複数のテーブル間のデータを連動させるときに使います。`);
 R(13,9,`順序名が seqNo のとき、直近に採番された番号を調べる SELECT 文はどれですか？`,[`SELECT seqNo.CURRVAL FROM dual;`,`SELECT seqNo.NEXTVAL FROM dual;`,`SELECT CURRVAL FROM seqNo;`,`SELECT seqNo.CURRVAL;`],`順序は表と関連づいていないので、調べるときは DUAL 表を使います。`);
-R(13,10,`問9の文を実行するときの説明として正しいものはどれですか？`,[`セッション確立後すぐに実行するとエラーが戻される`,`異なるセッションで実行しても同じ結果が戻される`,`最後に実行されたトランザクションが採番した番号が返される`,`セッション確立後すぐに実行すると、前回のセッションの最後の番号が戻される`],`同じセッションで1度も NEXTVAL を参照していないと、CURRVAL は参照できずエラーになります。`);
+R(13,10,`直近に採番された番号を調べる「SELECT seqNo.CURRVAL FROM dual;」を実行するときの説明として正しいものはどれですか？`,[`セッション確立後すぐに実行するとエラーが戻される`,`異なるセッションで実行しても同じ結果が戻される`,`最後に実行されたトランザクションが採番した番号が返される`,`セッション確立後すぐに実行すると、前回のセッションの最後の番号が戻される`],`同じセッションで1度も NEXTVAL を参照していないと、CURRVAL は参照できずエラーになります。`);
 /* 第14回 画像登録とファイルダイアログ */
 R(14,1,`OpenFileDialog コントロールを使うと、どのようなことができますか？`,[`Windows標準の「ファイルを開く」ダイアログを表示し、ファイル名を取得できる`,`自由にコントロールを組み合わせたダイアログを作れる`,`「ファイルを開く」ダイアログを表示し、ファイルを開くことができる`,`ファイルの中身を編集できる`],`ファイルダイアログの目的は、ユーザが指定したファイル名を取得することです（ファイルを開くわけではない）。`);
 R(14,2,`OpenFileDialog コントロールを使うメリットはどれですか？`,[`正確なファイル名を取得できる`,`ファイルの容量を小さくできる`,`ファイルを自動で保存できる`,`画像を自動で表示できる`],`ユーザが手で入力するとまちがえることがあります。ダイアログならプログラムも簡単になります。`);
@@ -1215,9 +1215,9 @@ R(14,3,`ファイルダイアログで、複数のファイル名を選べるよ
 R(14,4,`ファイルダイアログで、ファイルの種類（拡張子）を限定するプロパティはどれですか？`,[`Filter`,`File`,`Source`,`Dialog`],`表示するテキストと拡張子を | で区切って指定します。複数設定もできます。`);
 R(14,5,`Title プロパティは何を設定するプロパティですか？`,[`ダイアログのタイトルバーの文字`,`選んだファイルの名前`,`ダイアログに表示する拡張子`,`ダイアログを開く最初のフォルダ`],`ふつうは「ファイルを開く」などと表示されます。変えたいときに Title を設定します。`);
 R(14,6,`ファイルダイアログなどのダイアログを表示するメソッドはどれですか？`,[`ShowDialog`,`Show`,`ViewDialog`,`CommDialog`],`ShowDialog はモーダル。ダイアログを閉じないと呼び出し元を操作できません。`);
-R(14,7,`問6のメソッドで呼び出したダイアログを「OK」ボタンで閉じたとき、どんな値が返されますか？`,[`DialogResult.OK`,`DialogResult.Cancel`,`Return(DialogResult)`,`OkCancel`],`キャンセルボタンや × ボタンで閉じると DialogResult.Cancel が返ります。`);
+R(14,7,`ShowDialog メソッドで呼び出したダイアログを「OK」ボタンで閉じたとき、どんな値が返されますか？`,[`DialogResult.OK`,`DialogResult.Cancel`,`Return(DialogResult)`,`OkCancel`],`キャンセルボタンや × ボタンで閉じると DialogResult.Cancel が返ります。`);
 R(14,8,`ファイルダイアログで、複数のファイル名が入るプロパティはどれですか？`,[`FileNames`,`FileName`,`Files`,`DialogResult`],`FileNames は string 型の配列です。1つなら FileName。`);
-R(14,9,`問8のファイル名を入れる List 型の変数 collections を宣言してインスタンス化するコードはどれですか？`,[`List<string> collections = new List<string>();`,`List collections = new List();`,`string[] collections = new List<string>();`,`List<string> collections = List<string>();`],`ジェネリクス <string> を忘れずに。キャストがいらなくなり、プログラムがすっきりします。`);
+R(14,9,`ファイルダイアログの FileNames プロパティにあるファイル名を入れる、List 型の変数 collections を宣言してインスタンス化するコードはどれですか？`,[`List<string> collections = new List<string>();`,`List collections = new List();`,`string[] collections = new List<string>();`,`List<string> collections = List<string>();`],`ジェネリクス <string> を忘れずに。キャストがいらなくなり、プログラムがすっきりします。`);
 R(14,10,`foreach (string st in listItem) { … } の st には、ループ中どんなデータが入りますか？（listItem は List 型）`,[`listItem の項目のひとつ`,`ループのカウンタ変数`,`listItem の項目の Index`,`true か false`],`foreach は、リストや配列の要素を1つずつ in の前の変数に入れてループします。`);
 /* 第15回 SELECT文の実行 */
 R(15,1,`Oracle に接続するためのオブジェクトはどれですか？`,[`Connection（OracleConnection）`,`Command`,`DataReader`,`DataAdapter`],`ConnectionString に設定したユーザ名・パスワードで接続し、セッションを管理します。`);
@@ -1225,7 +1225,7 @@ R(15,2,`SQL を実行するためのオブジェクトはどれですか？`,[`C
 R(15,3,`レコードを読み込むためのオブジェクトはどれですか？`,[`DataReader（OracleDataReader）`,`Command`,`Connection`,`DataView`],`ExecuteReader の戻り値として作られ、Read メソッドで1行ずつ読み込みます。`);
 R(15,4,`コマンドを実行するメソッドのうち、SELECT 文以外の DML 文を実行するものはどれですか？`,[`ExecuteNonQuery`,`ExecuteReader`,`ExecuteSQL`,`ExecuteCommand`],`「問合せなしで実行」。問合せとは SELECT 文のことです。`);
 R(15,5,`コマンドを実行するメソッドのうち、SELECT 文を実行するものはどれですか？`,[`ExecuteReader`,`ExecuteNonQuery`,`GetDataReader`,`SetDataReader`],`SELECT を実行し、結果を読み込むための DataReader を返します。`);
-R(15,6,`問5のメソッドの戻り値はどれですか？`,[`DataReader`,`DataAdapter`,`int`,`DataWriter`],`DataReader は1行分だけメモリに持つので、データセットよりリソースを使いません。`);
+R(15,6,`SELECT 文を実行する ExecuteReader メソッドの戻り値はどれですか？`,[`DataReader`,`DataAdapter`,`int`,`DataWriter`],`DataReader は1行分だけメモリに持つので、データセットよりリソースを使いません。`);
 R(15,7,`DataReader（dr）を使って、次の行を読み込む文はどれですか？`,[`dr.Read();`,`Read(dr);`,`dr = Read();`,`dr.Next();`],`Read を実行するたびに、次の1レコードを取得します。`);
 R(15,8,`Oracle で NUMBER 型の値は、C# では何型として戻されますか？`,[`OracleDecimal 型`,`string 型`,`number 型`,`double 型`],`10進数型なので計算誤差がなく、お金の計算などに使われます。int にするにはキャストします。`);
 R(15,9,`Read が成功したとき、SELECT 文の1列目のデータを int 型の変数 num に読み込むコードはどれですか？`,[`num = (int)dr.GetOracleDecimal(0);`,`num = dr.GetOracleDecimal(1);`,`num = (int)dr.GetOracleDecimal(1);`,`num = dr.Read(0);`],`キャストを忘れずに。1列目は (0) で指定します。`);
@@ -1243,7 +1243,7 @@ R(16,9,`パラメータオブジェクト prm をコマンドオブジェクト 
 R(16,10,`Command オブジェクトのメソッドで、INSERT 文を実行するものはどれですか？`,[`ExecuteNonQuery`,`Execute`,`ExecuteINSERT`,`ExecuteReader`],`INSERT・UPDATE・DELETE など、結果のレコードを返さない SQL はすべて ExecuteNonQuery です。`);
 /* 第17回 データベースオブジェクトの作成(復習) */
 R(17,1,`PokemonImage 表（pid：主キー・NUMBER型4桁、pimage：BLOB型）を作る文として正しいものはどれですか？`,[`CREATE TABLE PokemonImage (pid NUMBER(4) PRIMARY KEY, pimage BLOB);`,`CREATE TABLE PokemonImage (pid NUMBER(4), pimage BLOB PRIMARY KEY);`,`CREATE PokemonImage TABLE (pid NUMBER(4) PRIMARY KEY, pimage BLOB);`,`CREATE TABLE PokemonImage (pid PRIMARY KEY NUMBER(4), pimage BLOB);`],`列名 → データ型 → 制約 の順に書きます。`);
-R(17,2,`問1の表で、pid 列を主キーにする制約はどれですか？`,[`PRIMARY KEY`,`UNIQUE`,`NOT NULL`,`FOREIGN KEY`],`主キーは PRIMARY KEY 制約。CONSTRAINT 句で名前をつけてもOKです。`);
+R(17,2,`PokemonImage 表（pid：NUMBER型4桁、pimage：BLOB型）で、pid 列を主キーにする制約はどれですか？`,[`PRIMARY KEY`,`UNIQUE`,`NOT NULL`,`FOREIGN KEY`],`主キーは PRIMARY KEY 制約。CONSTRAINT 句で名前をつけてもOKです。`);
 R(17,3,`列の値に何も指定しなかったとき、決めておいた値を入れるオプションはどれですか？`,[`DEFAULT`,`DATA`,`SYSTEM`,`STRING`],`列名とデータ型のあとに DEFAULT 値（または式）と書きます。`);
 R(17,4,`DROP TABLE 文で表を削除したときの説明で正しいものはどれですか？`,[`表の構造ごとデータが削除され、ROLLBACK はできない`,`データはすべて削除されるが、表の構造は残る`,`表の構造ごと削除されるが、ROLLBACK で元に戻る`,`特定の行を選んで削除できる`],`DROP TABLE は DDL なので ROLLBACK できません。特定の行を消すのは DELETE 文です。`);
 R(17,5,`データだけを高速に削除する DDL 文はどれですか？`,[`TRUNCATE TABLE`,`DROP TABLE`,`DELETE TABLE`,`ALTER TABLE`],`TRUNCATE は「切り捨て」。これも DDL なので ROLLBACK できません。`);
@@ -1254,11 +1254,11 @@ R(17,9,`zukann 表の pname 列に索引 idx_pname をつける文の空欄に�
 R(17,10,`Oracle で、オブジェクトの別名をつけるときに使うオブジェクトはどれですか？`,[`SYNONYM`,`SEQUENCE`,`INDEX`,`VIEW`],`長い表名を短くしたり、スキーマ名なしでアクセスできるようにしたりします。`);
 /* 第18回 DBからのデータの取得と、画像の表示 */
 R(18,1,`BLOB データを取得するときに使う、データリーダーのメソッドはどれですか？`,[`GetBytes()`,`GetString()`,`GetBlob()`,`GetOracleDecimal()`],`GetBytes は BLOB 列のデータを、第3引数のバイト型配列に読み込みます。`);
-R(18,2,`問1のメソッドの第1引数の意味はどれですか？`,[`読み込む列の位置を表す数値`,`読み込むデータの列名`,`読み込むバイト数`,`読み込み先のバイト型配列`],`インデックスと呼びます。SELECT 句で指定した順に 0 から始まります。`);
-R(18,3,`問1のメソッドを使うと、データはどのように取得されますか？`,[`第3引数に指定したバイト型配列に入る`,`戻り値として Image オブジェクトが返る`,`第1引数の変数に入る`,`DataSet に自動で入る`],`1回で読みきれないときは、オフセットを指定してもう一度呼び出します。`);
-R(18,4,`問1のメソッドの戻り値はどれですか？`,[`読み込んだバイト数`,`Image オブジェクト`,`読み込むデータの列名`,`バイト配列`],`読み込んだバイト数を long 型で返します。配列の大きさを決めるときにも使います。`);
+R(18,2,`BLOB データを取得するデータリーダーの GetBytes() メソッドで、第1引数の意味はどれですか？`,[`読み込む列の位置を表す数値`,`読み込むデータの列名`,`読み込むバイト数`,`読み込み先のバイト型配列`],`インデックスと呼びます。SELECT 句で指定した順に 0 から始まります。`);
+R(18,3,`データリーダーの GetBytes() メソッドを使うと、BLOB データはどのように取得されますか？`,[`第3引数に指定したバイト型配列に入る`,`戻り値として Image オブジェクトが返る`,`第1引数の変数に入る`,`DataSet に自動で入る`],`1回で読みきれないときは、オフセットを指定してもう一度呼び出します。`);
+R(18,4,`データリーダーの GetBytes() メソッドの戻り値はどれですか？`,[`読み込んだバイト数`,`Image オブジェクト`,`読み込むデータの列名`,`バイト配列`],`読み込んだバイト数を long 型で返します。配列の大きさを決めるときにも使います。`);
 R(18,5,`ストリームオブジェクトから Image オブジェクトを作るメソッドはどれですか？`,[`FromStream`,`FromImage`,`ToImage`,`ToStream`],`ストリームから作るので FromStream。ファイルからなら FromFile です。`);
-R(18,6,`問5のメソッドの引数にするために、バイト配列をもとに作るオブジェクトはどれですか？`,[`MemoryStream`,`MemoryString`,`MemoryImage`,`FileImage`],`大きなデータをメモリを通して少しずつ読み込むときに使います。`);
+R(18,6,`ストリームから Image オブジェクトを作る FromStream メソッドの引数にするために、バイト配列をもとに作るオブジェクトはどれですか？`,[`MemoryStream`,`MemoryString`,`MemoryImage`,`FileImage`],`大きなデータをメモリを通して少しずつ読み込むときに使います。`);
 R(18,7,`接続文字列をプロパティに持ち、Open や Close などのメソッドを持つ、データベースに接続するためのオブジェクトはどれですか？`,[`Connection`,`DataAdapter`,`DataReader`,`Command`],`接続と切断で使い、セッションを管理します。`);
 R(18,8,`SQL 文を実行するためのオブジェクトの名前はどれですか？`,[`Command（OracleCommand）`,`Connection`,`DataReader`,`DataSet`],`SQLコマンドを実行するので Command オブジェクトです。`);
 R(18,9,`コマンド実行後にデータベースのデータを読み込む説明として正しいものはどれですか？`,[`戻り値として作られた DataReader の Read() メソッドで1行ずつ読み込む`,`コマンドオブジェクトの Read() メソッドで1行ずつ読み込む`,`戻り値の DataReader の中にすべての行が入っている`,`DataReader の ReadToAll() メソッドで全行を一度に読み込む`],`ふつうは Read() を while 文の条件にして1行ずつ読み込みます。`);
@@ -1268,19 +1268,19 @@ R(19,1,`データベースのデータを DataSet に保存するために、デ
 R(19,2,`Fill メソッドと Update メソッドで実行される SQL の組み合わせとして正しいものはどれですか？`,[`Fill：SELECT 文　／　Update：INSERT・UPDATE・DELETE 文`,`Fill：INSERT・UPDATE・DELETE 文　／　Update：SELECT 文`,`Fill：CREATE TABLE 文　／　Update：SELECT 文`,`Fill：CONNECT 文　／　Update：INSERT・UPDATE・DELETE 文`],`Fill は SELECT の結果をデータテーブルに入れ、Update はデータセットの内容をデータベースに反映します。`);
 R(19,3,`Fill メソッドと Update メソッドを持つオブジェクトはどれですか？`,[`データアダプタ`,`データセット`,`データリーダー`,`データロー`],`どちらもデータアダプタのメソッドです。`);
 R(19,4,`データセット内の行が変更されたかどうかは、DataRow オブジェクトの何プロパティでわかりますか？`,[`RowState`,`RowFilter`,`RowData`,`ColState`],`Row＝行、State＝状態。追加は Added、削除は Deleted、未変更は Unchanged です。`);
-R(19,5,`問4のプロパティで、データが変更されたときにとる値はどれですか？`,[`Modified`,`Unchanged`,`Added`,`Deleted`],`Modify は「変更」。データグリッドで直接書きかえると Modified になります。`);
+R(19,5,`DataRow オブジェクトの RowState プロパティで、データが変更されたときにとる値はどれですか？`,[`Modified`,`Unchanged`,`Added`,`Deleted`],`Modify は「変更」。データグリッドで直接書きかえると Modified になります。`);
 R(19,6,`DataAdapter はいくつのコマンドオブジェクトを持ちますか？`,[`4つ`,`1つ`,`2つ`,`3つ`],`SelectCommand・InsertCommand・UpdateCommand・DeleteCommand の4つです。`);
 R(19,7,`データアダプタのコマンドオブジェクトを自動的に作るためのオブジェクトはどれですか？`,[`CommandBuilder`,`BindingManagerBase`,`Command`,`Connection`],`GetInsertCommand()・GetUpdateCommand()・GetDeleteCommand() で、それぞれのコマンドを作ります。`);
-R(19,8,`問7のオブジェクトをインスタンス化するとき、引数に指定するオブジェクトはどれですか？`,[`DataAdapter`,`BindingManagerBase`,`Command`,`DataReader`],`コマンドビルダはデータアダプタごとに必要です。`);
-R(19,9,`問7のオブジェクトのメソッドで、UpdateCommand を自動生成するものはどれですか？`,[`GetUpdateCommand()`,`GetCommand()`,`GetCreateCommand()`,`CreateCommand()`],`da.UpdateCommand = builder.GetUpdateCommand(); で、データアダプタの UpdateCommand に代入します。`);
-R(19,10,`問9のメソッドは、どんな情報をもとに UpdateCommand を作りますか？`,[`DataAdapter オブジェクトの SelectCommand の CommandText プロパティ`,`DataSet オブジェクトの RowState プロパティ`,`Connection オブジェクトの ConnectionString プロパティ`,`DataReader オブジェクトの Read メソッド`],`データアダプタを作るときに指定した SQL が SelectCommand の CommandText になり、それをもとに作ります。`);
+R(19,8,`データアダプタのコマンドを自動で作る CommandBuilder オブジェクトをインスタンス化するとき、引数に指定するオブジェクトはどれですか？`,[`DataAdapter`,`BindingManagerBase`,`Command`,`DataReader`],`コマンドビルダはデータアダプタごとに必要です。`);
+R(19,9,`CommandBuilder オブジェクトのメソッドで、UpdateCommand を自動生成するものはどれですか？`,[`GetUpdateCommand()`,`GetCommand()`,`GetCreateCommand()`,`CreateCommand()`],`da.UpdateCommand = builder.GetUpdateCommand(); で、データアダプタの UpdateCommand に代入します。`);
+R(19,10,`CommandBuilder の GetUpdateCommand() メソッドは、どんな情報をもとに UpdateCommand を作りますか？`,[`DataAdapter オブジェクトの SelectCommand の CommandText プロパティ`,`DataSet オブジェクトの RowState プロパティ`,`Connection オブジェクトの ConnectionString プロパティ`,`DataReader オブジェクトの Read メソッド`],`データアダプタを作るときに指定した SQL が SelectCommand の CommandText になり、それをもとに作ります。`);
 
 
 /* ===== アプリの版と自動更新 =====
   公開ページ（github.io）では version.json を見て、新しい版があれば
   問題を解いていないタイミングでローディング画面を出して自動で読み直す。
   版を上げるときは APP_VER と version.json を同じ値にする。 */
-const APP_VER='2026-12-14.1';
+const APP_VER='2026-12-14.2';
 let UPD=null;
 const SAFE_VIEWS=['home','lessons','lesson','gram','test','record','setup'];
 const isPages=/\.github\.io$/.test(location.hostname);
@@ -1307,6 +1307,7 @@ setInterval(checkUpdate,5*60*1000);
 
 /* ===== お知らせ（アップデート内容）。新しいものを上に足す ===== */
 const NEWS=[
+ {v:'2026-12-14.2',d:'12月14日',t:'カルテの問題を1問だけで分かるようにしました',items:['「問1のオブジェクトを〜」のように、前の問題を覚えていないと解けない問題を26問直しました','かわりに「BindingManagerBase オブジェクトを〜」のように、何のことか問題文に書くようにしました','答えは変わっていません。今までの記録もそのまま残ります']},
  {v:'2026-12-14.1',d:'12月14日',t:'DB4 クエストにレベルが反映されるようになりました',items:['アプリのレベルが、そのまま勇者のレベルになります。レベルが高いほど HP と攻撃力が上がります','レベルに合わせて「見習い → 戦士 → 騎士 → 勇者 → 英雄 → 伝説の勇者」と称号が変わります','Lv.3・5・7・10・13・16 で特技をおぼえます（ふっかつ など）','ゲーム中にレベルが上がると、その場で HP 全回復！ ふだんの勉強の XP もちゃんと役に立ちます']},
  {v:'2026-12-13.8',d:'12月13日',t:'DB4 クエストに新しいモンスターが来ました',items:['キャッシュ・バット、ミミック・テーブル、無限ループ・ワーム、タイムアウト・アイ、例外ロボ など12体がふえました（ぜんぶで20体）','新しいボス「トランザクション・クラーケン」「コミット大魔王」なども登場します（ボスは6体）','「モンスター図鑑」ができました。会ったモンスターが登録されます。ぜんぶ集めよう']},
  {v:'2026-12-13.7',d:'12月13日',t:'ゲーム「DB4 クエスト」ができました',items:['問題に正解するとモンスターに攻撃、まちがえると攻撃されるダンジョンRPGです（ホームか「テスト」タブから）','連続で正解すると強くなり、会心の一撃も出ます','5階ごとにボスが出ます。たおすたびに剣・盾・薬などのパワーアップを1つえらべます','まちがえたときは答えと解説が出るので、遊びながら覚えられます','前のゲーム（60秒タイムアタック）はなくなりました']},
@@ -1446,7 +1447,7 @@ async function rankCard(el,compact){
 }
 
 /* ===== 問題文を直した問題は、前と同じIDを使う（記録を引き継ぐため） ===== */
-const IDFIX={};
+const IDFIX={q4ko09r:'qwoue4',q16pepu7:'q1s8zzhk',q3im8zd:'q146d222',q1u0i2oa:'q1260j74',q1w68ok4:'qv81fdu',q1wgrn3b:'qgjjz6t',qf2tj57:'qpt4vbr',q1u60q21:'qhlln6l',qw7fw1p:'qsn1p2r',qb7snpx:'q1wug1wd',qe7nes5:'q5sbr2y',q1k0rvm5:'q1blg7wy',q1vup5sr:'qx0kx8c',q1sum2oc:'qnyvpmf',q1tr9vzw:'qdeaeim',qx898jb:'q9d0o0b',q1omdpx6:'q1wg81ku',qwickxh:'qdqzuce',q18lqq80:'q1iylreu',q1uslr7:'q7isqnc',q14szsrd:'q1goewn1',q1xjam8n:'qtpi2f0',qejryli:'q1aewki0',q1xngi3r:'qbksvtt',q1rbkmo1:'q1uttvf3',qc4n674:'q1iaifcf'};
 QS.forEach(q=>{if(IDFIX[q.id])q.id=IDFIX[q.id]});
 
 /* ===== 保存（このブラウザだけ） ===== */

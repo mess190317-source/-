@@ -249,6 +249,8 @@ body[data-view="game"] .gq .opt{padding:8px 12px;min-height:46px;font-size:15px;
 .qs-clear{display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px 0}
 .qs-clear span{font-size:26px;font-weight:700;color:hsl(42 100% 70%)}.qs-clear small{font-size:14px;color:#fff}
 .qrw{display:flex;flex-direction:column;gap:10px}
+.qrw-b[data-own]{border-color:var(--gold);background:linear-gradient(135deg,hsla(42 90% 60%/.16),var(--card) 60%)}
+.qrw-tag{font-style:normal;font-size:11px;font-weight:700;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--gold);color:hsl(252 40% 13%);vertical-align:2px;white-space:nowrap}
 .qrw-b{display:flex;align-items:center;gap:14px;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:14px 16px;min-height:64px;box-shadow:var(--shadow)}
 .qrw-b:hover,.qrw-b:focus-visible{border-color:var(--accent)}
 .qrw-b .ri{font-size:30px;line-height:1}
@@ -1411,7 +1413,7 @@ R(19,10,`CommandBuilder の GetUpdateCommand() メソッドは、どんな情報
   公開ページ（github.io）では version.json を見て、新しい版があれば
   問題を解いていないタイミングでローディング画面を出して自動で読み直す。
   版を上げるときは APP_VER と version.json を同じ値にする。 */
-const APP_VER='2026-12-14.9';
+const APP_VER='2026-12-14.10';
 let UPD=null;
 const SAFE_VIEWS=['home','lessons','lesson','gram','test','record','setup'];
 const isPages=/\.github\.io$/.test(location.hostname);
@@ -1438,6 +1440,7 @@ setInterval(checkUpdate,5*60*1000);
 
 /* ===== お知らせ（アップデート内容）。新しいものを上に足す ===== */
 const NEWS=[
+ {v:'2026-12-14.10',d:'12月14日',t:'ボスと、職業ごとのパワーアップがふえました',items:['新しいボスが9体（ナル・ファントム、デッドロック・キメラ、ロールバック・フェニックス、正規化の熾天使 など）。ぜんぶで18体','階をクリアしたときのパワーアップに、自分の職業だけの「専用」が1つ追加されます（金色のカード）','職業ごとに専用のパワーアップがあります（例：戦士の鍛錬・魔力の結晶・天使の羽・竜の卵・星のかけら・勇者の紋章）']},
  {v:'2026-12-14.9',d:'12月14日',t:'Lv.16 の進化と Lv.20 の最終進化ができました',items:['Lv.16 でまた進化し、Lv.20 で最終進化します（例：竜騎士 → 竜王 → 神竜帝、剣豪 → 剣聖 → 剣神）','最終進化すると、その職業だけの奥義をおぼえます（剣神の太刀・神竜の息吹・永遠の時・大奇跡 など）','隠し職業も Lv.20 で最終進化します（神話の勇者・万獣の神・コードの創造主・魔神皇）','ゲーム中に進化すると、主人公の見た目もその場で変わります']},
  {v:'2026-12-14.8',d:'12月14日',t:'3回目の進化ができました',items:['Lv.12 で、さらに2つの道に分かれます（例：剣士 → 剣豪 か 二刀流、狂戦士 → 鬼神 か 竜騎士）','ぜんぶで12の新しい職業。Lv.16 でまた名前が変わります（剣聖・双剣の覇者・竜王・精霊王・星の賢者・聖光の騎士・賢者の石 など）','新しい特技：二刀の構え・乱れ斬り・竜のうろこ・ドラゴンブレス・精霊の加護・星の導き・流星・聖なる剣・裁きの光・薬の知識・エリクサー','すでに Lv.12 以上の人は、タイトル画面の「3回目の進化をえらぶ」からえらべます']},
  {v:'2026-12-14.7',d:'12月14日',t:'選択肢を消すわざをなくしました',items:['ゲームも勉強のためなので、まちがいの選択肢を消すわざ（魔法使い・賢者の「見やぶり」、デバッガーの「ブレークポイント」で1つ消す）をなくしました','魔法使いは、かわりに【わざ】「ファイア」（魔法で敵の最大HPの20%のダメージ）をおぼえます。賢者は「連続魔法」「メテオ」で強くなります','ブレークポイントは、時間を止めるだけになりました']},
@@ -2396,8 +2399,11 @@ const MONS=[
  {n:'カーソル・ウィスプ',h:192,f:'wisp'},{n:'SQLインジェクション・スネーク',h:142,f:'snake'},{n:'主キー・ナイト',h:42,f:'knight'},{n:'外部キー・スパイダー',h:280,f:'spider'},
  {n:'ビュー・ミラー',h:222,f:'mirror'},{n:'トリガー・ボム',h:8,f:'bomb'},{n:'順序カウンター',h:30,f:'clock'},{n:'BLOBゼリー',h:320,f:'blob'},
  {n:'ストリーム・フィッシュ',h:200,f:'fish'},{n:'パラメータ・パペット',h:20,f:'puppet'},{n:'重複キー・スライム',h:100,f:'slime'},{n:'シノニム・ドッペル',h:262,f:'mirror'}];
-const BOSSES=[{n:'テーブル・ドラゴン',f:'dragon',h:8},{n:'トランザクション・クラーケン',f:'kraken',h:192},{n:'コミット大魔王',f:'demon',h:280},{n:'データベース魔神',f:'demon',h:42},{n:'結合ドラゴン',f:'dragon',h:142},{n:'副問合せクラーケン',f:'kraken',h:330},
- {n:'ジョイン・ヒュドラ',f:'hydra',h:150},{n:'インデックス・リッチ',f:'lich',h:262},{n:'トリガー大将軍',f:'titan',h:8}];
+/* ボス：5階ごと。ぜんぶ倒すと「改」（強いバージョン）で2周目 */
+const BOSSES=[
+ {n:'テーブル・ドラゴン',f:'dragon',h:8},{n:'ナル・ファントム',f:'phantom',h:262},{n:'トランザクション・クラーケン',f:'kraken',h:192},{n:'デッドロック・キメラ',f:'chimera',h:20},{n:'コミット大魔王',f:'demon',h:280},{n:'カーソル・ワイバーン',f:'wyvern',h:172},
+ {n:'データベース魔神',f:'demon',h:42},{n:'ロールバック・フェニックス',f:'phoenix',h:24},{n:'結合ドラゴン',f:'dragon',h:142},{n:'ビュー・スフィンクス',f:'sphinx',h:44},{n:'副問合せクラーケン',f:'kraken',h:330},{n:'スキーマ・コロッサス',f:'colossus',h:212},
+ {n:'ジョイン・ヒュドラ',f:'hydra',h:150},{n:'コネクション・ベヒーモス',f:'behemoth',h:300},{n:'インデックス・リッチ',f:'lich',h:262},{n:'シーケンス・リヴァイアサン',f:'leviathan',h:200},{n:'トリガー大将軍',f:'titan',h:8},{n:'正規化の熾天使',f:'seraph',h:50}];
 /* 隠しボス：隠し職業を1つでも解放していると、15階ごとのボスの階に出る */
 const QSECRET={n:'ORA-00600',f:'ora',h:0};
 const SPR={
@@ -2436,7 +2442,37 @@ const REWARDS=[
  {id:'def',i:'🛡️',n:'鉄の盾',d:'受けるダメージ -15%',ok:()=>G.def<.6,f:()=>{G.def=Math.min(.6,G.def+.15)}},
  {id:'time',i:'⏳',n:'砂時計',d:'考える時間 +5秒',ok:()=>G.qt<40,f:()=>{G.qt+=5}},
  {id:'life',i:'❤️',n:'命の実',d:'最大HP +25（その分回復）',ok:()=>true,f:()=>{G.max+=25;G.hp+=25}},
- {id:'crit',i:'🍀',n:'幸運のお守り',d:'会心の一撃が出やすくなる',ok:()=>G.luck<.5,f:()=>{G.luck+=.15}}
+ {id:'crit',i:'🍀',n:'幸運のお守り',d:'会心の一撃が出やすくなる',ok:()=>G.luck<.5,f:()=>{G.luck+=.15}},
+ /* ここから職業ごとの専用パワーアップ（c の道を通った人だけに出る） */
+ {id:'c_war',c:'war',i:'🏋️',n:'戦士の鍛錬',d:'強打が各階 +1回',ok:()=>G.ap.smash>0&&G.ap.smash<4,f:()=>{G.ap.smash++}},
+ {id:'c_war2',c:'war',i:'🥩',n:'戦士の肉',d:'最大HP +35（その分回復）',ok:()=>true,f:()=>{G.max+=35;G.hp+=35}},
+ {id:'c_mage',c:'mage',i:'🔷',n:'魔力の結晶',d:'ファイアが各階 +1回',ok:()=>G.ap.fire>0&&G.ap.fire<5,f:()=>{G.ap.fire++}},
+ {id:'c_mage2',c:'mage',i:'🎩',n:'魔法の帽子',d:'ファイアのダメージ +5%（敵の最大HPに対して）',ok:()=>(G.fireX||.2)<.5,f:()=>{G.fireX=(G.fireX||.2)+.05}},
+ {id:'c_cleric',c:'cleric',i:'💧',n:'聖なる水',d:'ヒールが各階 +1回',ok:()=>G.ap.heal>0&&G.ap.heal<4,f:()=>{G.ap.heal++}},
+ {id:'c_cleric2',c:'cleric',i:'📿',n:'祈りの数珠',d:'受けるダメージ -10%',ok:()=>G.def<.6,f:()=>{G.def=Math.min(.6,G.def+.1)}},
+ {id:'c_sword',c:'sword',i:'🪨',n:'研ぎ石',d:'会心の一撃のダメージ +0.3倍',ok:()=>(G.critX||1.7)<3.5,f:()=>{G.critX=(G.critX||1.7)+.3}},
+ {id:'c_berserk',c:'berserk',i:'🎭',n:'怒りの仮面',d:'攻撃力 +40%',ok:()=>true,f:()=>{G.atk+=.4}},
+ {id:'c_sage',c:'sage',i:'📗',n:'賢者の書',d:'正解するとHPが +3 回復',ok:()=>(G.regen||0)<20,f:()=>{G.regen=(G.regen||0)+3}},
+ {id:'c_chrono',c:'chrono',i:'⏳',n:'時の砂',d:'考える時間 +8秒',ok:()=>G.qt<55,f:()=>{G.qt+=8}},
+ {id:'c_chrono2',c:'chrono',i:'⏸️',n:'止まった時計',d:'時よ止まれが各階 +1回',ok:()=>G.ap.stop>0&&G.ap.stop<5,f:()=>{G.ap.stop++}},
+ {id:'c_paladin',c:'paladin',i:'🛡️',n:'聖なる大盾',d:'各階でダメージ0になるまちがいが +1回',ok:()=>(G.shield||0)>0&&G.shield<3,f:()=>{G.shield++}},
+ {id:'c_priest',c:'priest',i:'🪶',n:'天使の羽',d:'たおれても1回立ち上がれる（+1回）',ok:()=>G.revive<3,f:()=>{G.revive++}},
+ {id:'c_kensei',c:'kensei',i:'🗡️',n:'名刀',d:'会心が出やすくなり、会心ダメージ +0.2倍',ok:()=>G.luck<.6,f:()=>{G.luck+=.08;G.critX=(G.critX||1.7)+.2}},
+ {id:'c_dual',c:'dual',i:'⚔️',n:'もう1本の剣',d:'連続正解のボーナスの上限が上がる',ok:()=>(G.comboCap||6)<24,f:()=>{G.comboCap=(G.comboCap||6)+3}},
+ {id:'c_kishin',c:'kishin',i:'🏏',n:'鬼の金棒',d:'強打のダメージ +0.5倍',ok:()=>(G.smashX||2)<5,f:()=>{G.smashX=(G.smashX||2)+.5}},
+ {id:'c_dragoon',c:'dragoon',i:'🥚',n:'竜の卵',d:'ドラゴンブレスのダメージ +5%（敵の最大HPに対して）',ok:()=>G.ap.breath>0&&(G.breathX||.25)<.6,f:()=>{G.breathX=(G.breathX||.25)+.05}},
+ {id:'c_archsage',c:'archsage',i:'🪄',n:'大賢者の杖',d:'ファイアのダメージ +8%（敵の最大HPに対して）',ok:()=>(G.fireX||.2)<.6,f:()=>{G.fireX=(G.fireX||.2)+.08}},
+ {id:'c_spirit',c:'spirit',i:'🍎',n:'精霊の実',d:'最大HP +20、正解でHP +2 回復',ok:()=>true,f:()=>{G.max+=20;G.hp+=20;G.regen=(G.regen||0)+2}},
+ {id:'c_cmaster',c:'chronomaster',i:'⌛',n:'永遠の砂時計',d:'考える時間 +10秒',ok:()=>G.qt<60,f:()=>{G.qt+=10}},
+ {id:'c_astro',c:'astro',i:'⭐',n:'星のかけら',d:'会心の一撃がとても出やすくなる',ok:()=>G.luck<.7,f:()=>{G.luck+=.12}},
+ {id:'c_guardian',c:'guardian',i:'🏯',n:'城壁',d:'受けるダメージ -10%（上限 70%）',ok:()=>G.def<.7,f:()=>{G.def=Math.min(.7,G.def+.1)}},
+ {id:'c_crusader',c:'crusader',i:'⚜️',n:'聖剣',d:'ボスにあたえるダメージ +20%',ok:()=>(G.bossX||1)<2.2,f:()=>{G.bossX=(G.bossX||1)+.2}},
+ {id:'c_hpriest',c:'highpriest',i:'👼',n:'女神の祝福',d:'HP 全回復、最大HP +20',ok:()=>true,f:()=>{G.max+=20;G.hp=G.max}},
+ {id:'c_alch',c:'alchemist',i:'🧫',n:'万能薬',d:'ヒールの回復量 +15%、いまHP 50 回復',ok:()=>(G.healX||.4)<1,f:()=>{G.healX=(G.healX||.4)+.15;G.hp=Math.min(G.max,G.hp+50)}},
+ {id:'c_hero',c:'hero',i:'🎖️',n:'勇者の紋章',d:'攻撃力 +30%',ok:()=>true,f:()=>{G.atk+=.3}},
+ {id:'c_tamer',c:'tamer',i:'🍖',n:'魔物のエサ',d:'なかま呼びのダメージ +8%（敵の最大HPに対して）',ok:()=>(G.allyX||.3)<.7,f:()=>{G.allyX=(G.allyX||.3)+.08}},
+ {id:'c_debug',c:'debugger',i:'📝',n:'ログファイル',d:'ブレークポイント（時間を止める）が各階 +1回',ok:()=>G.ap.bp>0&&G.ap.bp<5,f:()=>{G.ap.bp++}},
+ {id:'c_demon',c:'demon',i:'🔮',n:'闇の宝珠',d:'吸収 +5%（あたえたダメージでHP回復）',ok:()=>(G.drain||0)<.4,f:()=>{G.drain=(G.drain||0)+.05}}
 ];
 /* アプリのレベル（XP）がそのまま勇者のレベル。レベルが上がると強くなり、特技もふえる。
   進化（転職）：Lv.3 で1回目（戦士・魔法使い・僧侶）、Lv.8 で2回目（それぞれ2つ）の分かれ道。
@@ -2951,13 +2987,13 @@ function questKill(){
   fx(`<small>${esc(m.n)}を たおした！</small>+${xp} XP`,'qdmg win',1400);
   if(m.boss&&!RM())setTimeout(confetti,200);
   G.hp=Math.min(G.max,G.hp+10);questGain(xp);
-  setTimeout(()=>{if(!G||view!=='game')return;G.phase='reward';G.offer=shuffle(REWARDS.filter(r=>r.ok())).slice(0,G.choices);questReward();window.scrollTo(0,0)},m.boss?1600:1200);
+  setTimeout(()=>{if(!G||view!=='game')return;G.phase='reward';const pth=qPath().slice(0,G.lv>=12?3:G.lv>=8?2:G.lv>=3?1:0),cr=shuffle(REWARDS.filter(r=>r.c&&pth.includes(r.c)&&r.ok()));G.offer=shuffle(REWARDS.filter(r=>!r.c&&r.ok())).slice(0,G.choices).concat(cr.slice(0,1));questReward();window.scrollTo(0,0)},m.boss?1600:1200);
 }
 function questReward(){
   app.innerHTML=`
   <section class="qscene calm"><div class="qs-clear"><span>${G.floor}階 クリア！</span><small>HP ${G.hp} / ${G.max} ・ 次は ${G.floor+1}階${(G.floor+1)%5===0?'（ボス！）':''}</small></div></section>
   <p class="sec-t">パワーアップを1つえらぼう</p>
-  <section class="qrw">${G.offer.map((r,i)=>`<button class="qrw-b" data-rw="${i}"><span class="ri">${r.i}</span><span class="tx"><b>${r.n}</b><span>${r.d}</span></span></button>`).join('')}</section>
+  <section class="qrw">${G.offer.map((r,i)=>`<button class="qrw-b" data-rw="${i}"${r.c?' data-own="1"':''}><span class="ri">${r.i}</span><span class="tx"><b>${r.n}${r.c?`<em class="qrw-tag">${QCLS[r.c].n}専用</em>`:''}</b><span>${r.d}</span></span></button>`).join('')}</section>
   <p class="small muted">Lv.${G.lv} ${qTitle(G.lv)} ・ 攻撃力 ×${G.atk.toFixed(2)} ・ 盾 ${Math.round(G.def*100)}% ・ 考える時間 ${G.qt}秒</p>`;
   app.querySelectorAll('[data-rw]').forEach(b=>b.onclick=()=>{const r=G.offer[+b.dataset.rw];r.f();G.got.push(r.i);sfx(r.id==='heal'||r.id==='life'?'heal':'on');questFloor()});
 }

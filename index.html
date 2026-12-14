@@ -346,8 +346,8 @@ p{margin:0}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .label{font-size:12px;letter-spacing:.06em;color:var(--sub);font-weight:700}
 .wentry{border:1.5px solid var(--accent)!important;background:var(--accent-soft)!important}
-.wsteps{list-style:none;display:flex;gap:4px;padding:0;margin:8px 0 0}.wsteps li{flex:1;text-align:center;font-size:12px;font-weight:700;color:var(--sub);padding:6px 2px;border-radius:10px;background:var(--quiet-surface,var(--card));border:1px solid var(--line)}
-.wsteps li b{display:block;font-size:14px}.wsteps li.cur{background:var(--accent);color:#fff;border-color:transparent}.wsteps li.done{color:var(--ok,#1E7A4C)}
+.wsteps{list-style:none;display:flex;gap:4px;padding:0;margin:8px 0 0}.wsteps li{flex:1;display:flex}.wsteps button{flex:1;text-align:center;font-size:12px;font-weight:700;color:var(--sub);padding:6px 2px;border-radius:10px;background:var(--quiet-surface,var(--card));border:1px solid var(--line)}
+.wsteps button b{display:block;font-size:14px}.wsteps button.cur{background:var(--accent);color:#fff;border-color:transparent}.wsteps button.done{color:var(--ok,#1E7A4C)}
 .wq p{margin:4px 0 0;font-weight:700;line-height:1.55}.wbody{display:flex;flex-direction:column;gap:12px}
 .wmodel{font-size:15px}.wtype{border-radius:10px;padding:10px 12px;background:var(--accent-soft);font-size:13.5px}.wtype div{font-family:var(--f-code);overflow-wrap:anywhere;margin-top:2px}
 .wparts{display:flex;flex-direction:column;gap:6px}.wpart{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:baseline;font-size:13.5px;line-height:1.5}
@@ -1423,7 +1423,7 @@ R(19,10,`CommandBuilder の GetUpdateCommand() メソッドは、どんな情報
   公開ページ（github.io）では version.json を見て、新しい版があれば
   問題を解いていないタイミングでローディング画面を出して自動で読み直す。
   版を上げるときは APP_VER と version.json を同じ値にする。 */
-const APP_VER='2026-12-14.13';
+const APP_VER='2026-12-14.14';
 let UPD=null;
 const SAFE_VIEWS=['home','lessons','lesson','gram','test','record','setup'];
 const isPages=/\.github\.io$/.test(location.hostname);
@@ -1450,6 +1450,7 @@ setInterval(checkUpdate,5*60*1000);
 
 /* ===== お知らせ（アップデート内容）。新しいものを上に足す ===== */
 const NEWS=[
+ {v:'2026-12-14.14',d:'12月14日',t:'書き方教室を直しました',items:['授業ページの「この回のコードの書き方を習う」をおしても開かなかったのを直しました','書き方教室の ①見本 ②写す ③穴うめ ④何も見ずに をタップして、好きなステップにとべるようにしました']},
  {v:'2026-12-14.13',d:'12月14日',t:'書き方教室ができました',items:['授業に出ていなくても、コード・SQLを1つずつ書けるように練習できます','① 見本と部品の意味を見る → ② 見本を写す → ③ 穴うめ → ④ 何も見ずに書く の4ステップ','テストの「コード・SQL書き込み」と、各回の授業ページから入れます']},
  {v:'2026-12-14.12',d:'12月14日',t:'書く問題の経験値（XP）をふやしました',items:['コード・SQLを書く問題は、XP が3倍になりました','単語を書く問題・コードの穴埋めは、XP が2倍になりました','むずかしい問題ほどレベルが上がりやすくなり、DB4 クエストの主人公も早く進化します']},
  {v:'2026-12-14.11',d:'12月14日',t:'バッジがふえました',items:['「3日連続」「7日連続」のバッジはなくしました','新しいバッジ19こ：50問正解・30問連続正解・10回クリア・全問制覇・正確な答え・コード書きの達人・模擬テスト90点／満点・レベル15・最終進化','ゲームのバッジ：はじめての勝利・10／20／30階とうたつ・ボスたいじ・ボスハンター・100体たいじ・モンスター博士・ひみつの職業（ゲームのおわりにもらえます）']},
@@ -2154,13 +2155,14 @@ function renderWclass(){
     ${WC.tries>=2?`<button class="btn ghost" id="wback1">見本にもどる（ステップ1）</button>`:''}`;
   app.innerHTML=`
   <section class="phead"><span class="label">${lname(WC.l)} ・ ${esc(LT[WC.l]||'')} ・ ${WC.i+1} / ${L.length}</span>
-    <ol class="wsteps">${steps.map((s,j)=>`<li class="${j+1<WC.step?'done':j+1===WC.step?'cur':''}"><b>${j+1<WC.step?'✓':j+1}</b>${s}</li>`).join('')}</ol></section>
+    <ol class="wsteps">${steps.map((s,j)=>`<li><button class="${j+1<WC.step?'done':j+1===WC.step?'cur':''}" data-wst="${j+1}"><b>${j+1<WC.step?'✓':j+1}</b>${s}</button></li>`).join('')}</ol></section>
   <section class="card wq"><span class="label">書くもの</span><p>${esc(q.q)}</p>${wDone(q)?'<span class="pill ok">✓ 書けた</span>':''}</section>
   <section class="card wbody">${body}</section>
   <div class="row between">${WC.i>0?`<button class="btn ghost" id="wprev">‹ 前のコード</button>`:'<span></span>'}${WC.i<L.length-1?`<button class="btn ghost" id="wnxq">次のコード ›</button>`:`<button class="btn ghost" id="wlist">一覧へ ›</button>`}</div>`;
   const $=id=>document.getElementById(id),fb=(ok,html)=>{$('wfb').innerHTML=`<div class="wfb ${ok?'ok':'ng'}">${html}</div>`;sfx(ok?'ok':'ng')};
   const step=s=>{WC.step=s;WC.tries=0;renderWclass();window.scrollTo(0,0)};
   if($('wnext'))$('wnext').onclick=()=>step(2);
+  app.querySelectorAll('[data-wst]').forEach(b=>b.onclick=()=>step(+b.dataset.wst));
   if($('wprev'))$('wprev').onclick=()=>wOpen(WC.l,WC.i-1);
   if($('wnxq'))$('wnxq').onclick=()=>wOpen(WC.l,WC.i+1);
   if($('wlist'))$('wlist').onclick=()=>{WC.l=null;renderWclass();window.scrollTo(0,0)};
@@ -2189,7 +2191,7 @@ function renderWlist(){
   const ls=wLessons(),all=WQ(),dn=all.filter(wDone).length;
   app.innerHTML=`
   <section class="card"><h2 style="margin:0 0 6px">✏️ 書き方教室</h2>
-    <p class="small" style="margin:0">授業に出ていなくても大丈夫。テストに出るコード・SQLを1つずつ、<b>① 見本 → ② 写す → ③ 穴うめ → ④ 何も見ずに書く</b> の順で練習します。</p>
+    <p class="small" style="margin:0">授業に出ていなくても大丈夫。テストに出るコード・SQLを1つずつ、<b>① 見本 → ② 写す → ③ 穴うめ → ④ 何も見ずに書く</b> の順で練習します。上の ①〜④ をタップすると、好きなステップにとべます。</p>
     <div class="row" style="gap:10px;margin-top:10px"><div class="bar2 ${dn===all.length?'ok':''}" style="flex:1"><i style="width:${dn/all.length*100}%"></i></div><span class="small muted num">${dn} / ${all.length}</span></div></section>
   ${ls.map(l=>{const L=all.filter(q=>q.l===l),d=L.filter(wDone).length;return `<p class="sec-t">${lname(l)} ${esc(LT[l]||'')}（${d} / ${L.length}）</p>
   <section class="list">${L.map((q,i)=>`<button class="nrow" data-wl="${l}" data-wi="${i}"><span class="ic">${wDone(q)?'✓':i+1}</span><span class="tx"><b>${esc(q.q.replace(/を?書きなさい。?$/,'').replace(/するコード$/,'する'))}</b><span><code>${esc(q.a[0].length>46?q.a[0].slice(0,46)+'…':q.a[0])}</code></span></span>${chev}</button>`).join('')}</section>`}).join('')}`;
@@ -2209,6 +2211,7 @@ function renderLesson(){
       <p>${s.desc}</p>
       <button class="btn ${cur?'primary big':''}" data-s="${s.id}">${cur?(inf.tried?'続きからはじめる ›':'はじめる ›'):inf.done?'もう一度':'ひらく'}</button></div></li>`}).join('')}</ol>
   <div class="row between">${pv!=null?`<button class="btn ghost" data-go="${pv}">‹ ${lname(pv)}</button>`:'<span></span>'}${nl!=null?`<button class="btn ghost" data-go="${nl}">${lname(nl)} ›</button>`:''}</div>`;
+  {const lw=document.getElementById('l-wc');if(lw)lw.onclick=()=>wOpen(CUR,0)}
   app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>startStep(l,b.dataset.s));
   app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go('lesson',{l:+b.dataset.go,replace:true}));
   app.querySelectorAll('[data-gw]').forEach(b=>b.onclick=()=>gramSheet(l,b.dataset.gw));

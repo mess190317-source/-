@@ -1402,7 +1402,7 @@ R(19,10,`CommandBuilder の GetUpdateCommand() メソッドは、どんな情報
   公開ページ（github.io）では version.json を見て、新しい版があれば
   問題を解いていないタイミングでローディング画面を出して自動で読み直す。
   版を上げるときは APP_VER と version.json を同じ値にする。 */
-const APP_VER='2026-12-14.6';
+const APP_VER='2026-12-14.7';
 let UPD=null;
 const SAFE_VIEWS=['home','lessons','lesson','gram','test','record','setup'];
 const isPages=/\.github\.io$/.test(location.hostname);
@@ -1429,6 +1429,7 @@ setInterval(checkUpdate,5*60*1000);
 
 /* ===== お知らせ（アップデート内容）。新しいものを上に足す ===== */
 const NEWS=[
+ {v:'2026-12-14.7',d:'12月14日',t:'選択肢を消すわざをなくしました',items:['ゲームも勉強のためなので、まちがいの選択肢を消すわざ（魔法使い・賢者の「見やぶり」、デバッガーの「ブレークポイント」で1つ消す）をなくしました','魔法使いは、かわりに【わざ】「ファイア」（魔法で敵の最大HPの20%のダメージ）をおぼえます。賢者は「連続魔法」「メテオ」で強くなります','ブレークポイントは、時間を止めるだけになりました']},
  {v:'2026-12-14.6',d:'12月14日',t:'DB4 クエストに隠し要素と新しい敵が来ました',items:['隠し職業が4つあります。バッジ・最高の階・モンスター図鑑・たおした数・ボスをたおした回数などで解放されます（タイトル画面の「隠し職業」にヒントがあります）','隠し職業だけの【わざ】：ギガスラッシュ・なかま呼び・ブレークポイント など','新しいモンスター12体とボス3体がふえました。ふつうの階は、いろいろなモンスターがまざって出ます','どこかに隠しボスがいるらしい…']},
  {v:'2026-12-14.5',d:'12月14日',t:'ゲームの問題を見やすい字にもどしました',items:['DB4 クエストの問題・選択肢・答えと解説は、ふだんと同じまるい字にしました','モンスターの名前や HP、タイトル画面などはRPG風の字のままです']},
  {v:'2026-12-14.4',d:'12月14日',t:'DB4 クエストで進化できるようになりました',items:['Lv.3 で「戦士・魔法使い・僧侶」、Lv.8 でさらに2つの道（剣士・狂戦士／賢者・時の魔導士／聖騎士・大神官）からえらんで進化します。Lv.12・16 で名前と見た目がもっと強くなります','えらんだ道でしかおぼえない特技があります。バトル中に押して使う【わざ】（見やぶり・ヒール・強打・時よ止まれ）も','主人公が登場して、職業ごとに攻撃のしかたが変わります。会心・強打・たおしたときの演出もパワーアップ','文字を変えました：アプリ全体はまるい字、ゲームはRPG風のドット文字です','進化はタイトル画面の「進化をえらびなおす」で、いつでもやりなおせます']},
@@ -2432,11 +2433,11 @@ const REWARDS=[
   えらんだ道は S.quest.c1 / S.quest.c2 に保存（タイトル画面でえらびなおせる）。 */
 const QCLS={
  war:{i:'⚔️',n:'戦士',lv:3,d:'攻撃が得意。正解をかさねて一気にたおす'},
- mage:{i:'🔮',n:'魔法使い',lv:3,d:'知恵で戦う。まちがいの選択肢を消せる'},
+ mage:{i:'🔮',n:'魔法使い',lv:3,d:'魔法で戦う。ファイアで敵に直接ダメージをあたえる'},
  cleric:{i:'✨',n:'僧侶',lv:3,d:'守りと回復が得意。長く生き残る'},
  sword:{up:'war',i:'🗡️',n:'剣士',ns:['剣豪','剣聖'],lv:8,d:'連続正解と会心の一撃で大ダメージ'},
  berserk:{up:'war',i:'🪓',n:'狂戦士',ns:['鬼神','破壊神'],lv:8,d:'攻撃力がとても高い。ピンチになるほど強い（受けるダメージは少しふえる）'},
- sage:{up:'mage',i:'📘',n:'賢者',ns:['大賢者','知の王'],lv:8,d:'見やぶりがふえ、正解するとHPも回復する'},
+ sage:{up:'mage',i:'📘',n:'賢者',ns:['大賢者','知の王'],lv:8,d:'ファイアがふえ、正解するとHPも回復する'},
  chrono:{up:'mage',i:'⏱️',n:'時の魔導士',ns:['クロノマスター','時の神'],lv:8,d:'時間をあやつる。時間を止めてじっくり考えられる'},
  paladin:{up:'cleric',i:'🛡️',n:'聖騎士',ns:['守護騎士','不落の聖騎士'],lv:8,d:'かたい守り。各階の最初のまちがいはダメージ0'},
  priest:{up:'cleric',i:'🕊️',n:'大神官',ns:['ハイプリースト','奇跡の使い手'],lv:8,d:'回復の達人。ヒールがふえ、たおれても立ち上がる'},
@@ -2445,7 +2446,7 @@ const QCLS={
    un:s=>s.bd>=10&&s.best>=10,hint:s=>`バッジを10こ集めて（今 ${s.bd}こ）、10階までたどりつく（最高 ${s.best}階）`},
  tamer:{hid:1,i:'🐾',n:'モンスター使い',ns:['ビーストマスター','魔物の王'],lv:8,d:'図鑑のモンスターが仲間。なかまを呼んで攻撃する',
    un:s=>s.dex>=20,hint:s=>`モンスター図鑑に20種類のせる（今 ${s.dex}種類）`},
- debugger:{hid:1,i:'🐛',n:'デバッガー',ns:['バグハンター','神デバッガー'],lv:8,d:'バグを見つける達人。ブレークポイントで時間を止めて、まちがいを消す',
+ debugger:{hid:1,i:'🐛',n:'デバッガー',ns:['バグハンター','神デバッガー'],lv:8,d:'バグを見つける達人。ブレークポイントで時間を止めて、じっくり考える',
    un:s=>s.sql&&s.kills>=100,hint:s=>`「コード書きの見習い」バッジをとって（${s.sql?'とった':'まだ'}）、モンスターを合計100体たおす（今 ${s.kills}体）`},
  demon:{hid:1,i:'😈',n:'魔王',ns:['大魔王','終焉の魔王'],lv:8,d:'闇の力で攻撃がとても強い。あたえたダメージでHPを回復する',
    un:s=>s.bossK>=8,hint:s=>`ボスを合計8回たおす（今 ${s.bossK}回）`}};
@@ -2464,7 +2465,7 @@ const QSK=[
  {c:'war',lv:3,i:'💪',n:'力じまん',d:'攻撃力 +15%',f:g=>{g.atk+=.15}},
  {c:'war',lv:3,i:'💥',n:'強打',a:'smash',d:'【わざ】次の正解のダメージが2倍（各階1回）',f:g=>{g.ap.smash=(g.ap.smash||0)+1}},
  {c:'mage',lv:3,i:'⏳',n:'集中',d:'考える時間 +5秒',f:g=>{g.qt+=5}},
- {c:'mage',lv:3,i:'👁️',n:'見やぶり',a:'peek',d:'【わざ】まちがいの選択肢を2つ消す（各階1回）',f:g=>{g.ap.peek=(g.ap.peek||0)+1}},
+ {c:'mage',lv:3,i:'🔥',n:'ファイア',a:'fire',d:'【わざ】魔法で敵の最大HPの20%のダメージ（各階1回）',f:g=>{g.ap.fire=(g.ap.fire||0)+1}},
  {c:'cleric',lv:3,i:'🙏',n:'祈りの守り',d:'受けるダメージ -10%',f:g=>{g.def=Math.min(.6,g.def+.1)}},
  {c:'cleric',lv:3,i:'💚',n:'ヒール',a:'heal',d:'【わざ】HPを最大HPの40%回復（各階1回）',f:g=>{g.ap.heal=(g.ap.heal||0)+1}},
  {c:'sword',lv:8,i:'🌀',n:'連続斬り',d:'連続正解のボーナスが大きくなり、会心も出やすい',f:g=>{g.comboCap=10;g.luck+=.1}},
@@ -2475,8 +2476,8 @@ const QSK=[
  {c:'berserk',lv:12,i:'👹',n:'鬼の連打',d:'強打が各階2回になる',f:g=>{g.ap.smash=(g.ap.smash||0)+1}},
  {c:'berserk',lv:16,i:'☄️',n:'破壊の一撃',d:'強打のダメージが 2倍 → 3倍',f:g=>{g.smashX=3}},
  {c:'sage',lv:8,i:'💡',n:'ひらめき',d:'正解するとHPが5回復',f:g=>{g.regen=(g.regen||0)+5}},
- {c:'sage',lv:12,i:'🔭',n:'千里眼',d:'見やぶりが各階2回になる',f:g=>{g.ap.peek=(g.ap.peek||0)+1}},
- {c:'sage',lv:16,i:'📚',n:'全知',d:'見やぶりで、まちがいの選択肢を全部消す',f:g=>{g.peekAll=1}},
+ {c:'sage',lv:12,i:'🔭',n:'連続魔法',d:'ファイアが各階2回になる',f:g=>{g.ap.fire=(g.ap.fire||0)+1}},
+ {c:'sage',lv:16,i:'☄️',n:'メテオ',d:'ファイアのダメージが 敵の最大HPの20% → 35%',f:g=>{g.fireX=.35}},
  {c:'chrono',lv:8,i:'⏸️',n:'時よ止まれ',a:'stop',d:'【わざ】この問題の時間を止める（各階2回）',f:g=>{g.ap.stop=(g.ap.stop||0)+2}},
  {c:'chrono',lv:12,i:'⌛',n:'時のゆとり',d:'考える時間 +5秒',f:g=>{g.qt+=5}},
  {c:'chrono',lv:16,i:'🌌',n:'時の支配',d:'時よ止まれが各階3回、考える時間 +5秒',f:g=>{g.ap.stop=(g.ap.stop||0)+1;g.qt+=5}},
@@ -2495,7 +2496,7 @@ const QSK=[
  {c:'tamer',lv:8,i:'📖',n:'図鑑の知識',d:'ボスにあたえるダメージ +30%',f:g=>{g.bossX=1.3}},
  {c:'tamer',lv:12,i:'🐺',n:'群れのきずな',d:'なかま呼びが各階2回になる',f:g=>{g.ap.ally=(g.ap.ally||0)+1}},
  {c:'tamer',lv:16,i:'🛡️',n:'なかまの守り',d:'受けるダメージ -15%',f:g=>{g.def=Math.min(.6,g.def+.15)}},
- {c:'debugger',lv:8,i:'🔴',n:'ブレークポイント',a:'bp',d:'【わざ】時間を止めて、まちがいの選択肢を1つ消す（各階2回）',f:g=>{g.ap.bp=(g.ap.bp||0)+2}},
+ {c:'debugger',lv:8,i:'🔴',n:'ブレークポイント',a:'bp',d:'【わざ】この問題の時間を止める（各階2回）',f:g=>{g.ap.bp=(g.ap.bp||0)+2}},
  {c:'debugger',lv:8,i:'🧯',n:'例外処理',d:'各階で最初のまちがいは、ダメージ0',f:g=>{g.shield=1}},
  {c:'debugger',lv:12,i:'🔍',n:'デバッグ眼',d:'会心の一撃が出やすい',f:g=>{g.luck+=.15}},
  {c:'debugger',lv:16,i:'♻️',n:'リファクタリング',d:'攻撃力 +30%',f:g=>{g.atk+=.3}},
@@ -2503,7 +2504,7 @@ const QSK=[
  {c:'demon',lv:8,i:'🩸',n:'吸収',d:'あたえたダメージの10%だけHPが回復',f:g=>{g.drain=.1}},
  {c:'demon',lv:12,i:'👁️‍🗨️',n:'威圧',d:'受けるダメージ -20%',f:g=>{g.def=Math.min(.6,g.def+.2)}},
  {c:'demon',lv:16,i:'👑',n:'魔王の覇気',d:'攻撃力 +20%、吸収が20%に',f:g=>{g.atk+=.2;g.drain=.2}}];
-const QACT={smash:'強打',peek:'見やぶり',heal:'ヒール',stop:'時よ止まれ',giga:'ギガスラッシュ',ally:'なかま呼び',bp:'ブレークポイント'};
+const QACT={smash:'強打',fire:'ファイア',heal:'ヒール',stop:'時よ止まれ',giga:'ギガスラッシュ',ally:'なかま呼び',bp:'ブレークポイント'};
 const qPath=()=>{const d=S.quest||{};return [d.c1,d.c2].filter(Boolean)};
 const qHas=(s,lv,p)=>s.lv<=lv&&(!s.c||(p||qPath()).includes(s.c));
 /* 今の職業（見た目もこれで変わる）：見習い → 1回目の職業 → 2回目の職業 → Lv.12・16 で名前が変わる */
@@ -2723,12 +2724,12 @@ function questSkills(){const w=document.getElementById('qacts');if(!w||!G||!G.cu
     return `<button type="button" class="qact${on||stop?' on':''}" data-act="${a}" ${left<=0||G.cur.done||on||stop?'disabled':''} data-nosnd>${QSK.find(s=>s.a===a).i} ${QACT[a]}<b class="num">${on?'ため中':stop?'停止中':left}</b></button>`}).join('');
   w.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>questAct(b.dataset.act))}
 function questAct(a){const c=G.cur;if(!c||c.done||G.lock)return;if((G.au[a]||0)>=G.ap[a])return;
-  if(a==='peek'){const bs=[...document.querySelectorAll('#qopts [data-go]')].filter(b=>+b.dataset.go>=c.q.n&&!b.disabled);if(!bs.length)return;
-    shuffle(bs).slice(0,G.peekAll?bs.length:2).forEach(b=>{b.disabled=true;b.classList.add('gone')});sfx('on');questBanner('見やぶり！','まちがいの選択肢を消した','peek','👁️',1100)}
+  if(a==='fire'){const m=G.mon,d=Math.max(1,Math.round(m.max*(G.fireX||.2)));m.hp=Math.max(0,m.hp-d);sfx('crit');questBanner('ファイア！',`魔法で ${d} のダメージ`,'smash','🔥',1000);qfxHit({cls:G.cls||'mage',dmg:d});replay(document.getElementById('qmon'),'hit');const mb=document.getElementById('mhp');if(mb)mb.style.width=bar(m.hp,m.max);
+    if(m.hp<=0){G.lock=true;c.done=true;clearInterval(G.iv);document.querySelectorAll('#qopts [data-go]').forEach(b=>b.disabled=true);questBig();setTimeout(questKill,700)}}
   else if(a==='heal'){if(G.hp>=G.max)return;const v=Math.min(G.max-G.hp,Math.round(G.max*.4));G.hp+=v;sfx('heal');questBanner('ヒール！',`HP が ${v} 回復した`,'heal','💚',1100);questHUD()}
   else if(a==='smash'){G.smashOn=true;sfx('on');questBanner('強打の力をためた！','次の正解で大きな一撃','smash','💥',1000);qfxCharge('smash')}
   else if(a==='giga'){G.gigaOn=true;sfx('on');questBanner('ギガスラッシュ！','次の正解は必ず会心の一撃','giga','⚡',1000);qfxCharge('giga')}
-  else if(a==='bp'){c.stop=true;const bs=[...document.querySelectorAll('#qopts [data-go]')].filter(b=>+b.dataset.go>=c.q.n&&!b.disabled);if(bs.length){const b=shuffle(bs)[0];b.disabled=true;b.classList.add('gone')}sfx('on');questBanner('ブレークポイント！','時間を止めて、まちがいを1つ消した','bp','🔴',1100);qfxBreakpoint();const t=document.getElementById('qtime');if(t)t.classList.add('stop')}
+  else if(a==='bp'){c.stop=true;sfx('on');questBanner('ブレークポイント！','時間を止めた。じっくり考えよう','bp','🔴',1100);qfxBreakpoint();const t=document.getElementById('qtime');if(t)t.classList.add('stop')}
   else if(a==='ally'){const m=G.mon,d=Math.max(1,Math.round(m.max*.3));m.hp=Math.max(0,m.hp-d);sfx('hit');questBanner('なかま呼び！',`仲間のモンスターが ${d} のダメージ`,'ally','🐾',1100);qfxAlly();fx(`${d}`,'qdmg',1000);replay(document.getElementById('qmon'),'hit');const mb=document.getElementById('mhp');if(mb)mb.style.width=bar(m.hp,m.max);
     if(m.hp<=0){G.lock=true;c.done=true;clearInterval(G.iv);document.querySelectorAll('#qopts [data-go]').forEach(b=>b.disabled=true);questBig();setTimeout(questKill,700)}}
   else if(a==='stop'){c.stop=true;sfx('on');questBanner('時よ止まれ！','考える時間が止まった','stop','⏱️',1000);const t=document.getElementById('qtime');if(t)t.classList.add('stop')}

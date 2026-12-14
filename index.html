@@ -24,6 +24,7 @@
 <meta name="apple-mobile-web-app-title" content="DB4ドリル">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@800&text=_&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&family=DotGothic16&family=M+PLUS+Rounded+1c:wght@400;700&display=swap">
 <style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;padding:0}[hidden]{display:none!important}</style>
 </head>
@@ -37,7 +38,7 @@
   --sheet:#E2483A; --code-bg:#EDF0F6; --shadow:0 1px 2px rgba(27,33,48,.06),0 4px 14px rgba(27,33,48,.05);
   --scrim:rgba(14,18,28,.48);
   --f-ui:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",sans-serif;--f-game:"DotGothic16","M PLUS Rounded 1c","Hiragino Kaku Gothic ProN","Meiryo",sans-serif;
-  --f-code:"BIZ UDGothic","Consolas","Menlo","MS Gothic",monospace;
+  --f-code:"JetBrains Mono","BIZ UDGothic","Consolas","Menlo","MS Gothic",monospace;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --paper:#11141B; --card:#191E29; --ink:#E5E8EF; --sub:#9BA3B7; --line:#2B3243;
@@ -97,6 +98,8 @@ body[data-view="game"] .tabs{display:none}
 .qt-mons.small svg{width:96px;height:96px}
 .gbest{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .gbest span{background:hsla(0,0%,100%,.16);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700}
+.qsave{width:100%;display:flex;flex-direction:column;gap:2px;background:hsla(252,60%,96%,.1);border:1px solid hsla(42,90%,66%,.55);border-radius:14px;padding:10px 14px}.qsave b{color:hsl(42 90% 70%);font-size:15px}.qsave span{font-size:14px;color:hsl(252 30% 92%)}
+.qtitle .btn.sub{width:100%;background:transparent;color:#fff;border:1px solid hsla(252,60%,96%,.45)}
 .qtitle .btn.primary{background:var(--gold);color:hsl(252 40% 13%);border:0;font-size:18px;min-height:56px;width:100%}
 .grules{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px;font-size:14px}
 .qscene{position:relative;border-radius:var(--radius-card);overflow:hidden;color:#fff;background:radial-gradient(ellipse at 50% 78%,hsl(252 38% 30%),hsl(252 46% 11%) 72%);padding:12px 14px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--shadow)}
@@ -676,7 +679,7 @@ ol.ilist li::before{counter-increment:s;content:counter(s);width:24px;height:24p
 
 <style>
 /* ===== DB4 visual system: shared shell ===== */
-:root{--paper:#F3F5FA;--card:#FFF;--ink:#172033;--sub:#596780;--line:#D8DFEC;--accent:#5647C8;--accent-ink:#FFF;--accent-soft:#ECEAFF;--ok:#087E72;--ok-soft:#DDF5EF;--ng:#C53E54;--ng-soft:#FBE7EB;--sheet:#D95445;--code-bg:#111A2B;--shadow:0 2px 5px rgba(31,42,74,.05),0 14px 36px rgba(43,54,99,.08);--scrim:rgba(14,20,37,.58);--f-ui:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",sans-serif;--f-game:"DotGothic16","M PLUS Rounded 1c","Hiragino Kaku Gothic ProN","Meiryo",sans-serif;--f-code:"BIZ UDGothic","SFMono-Regular","Cascadia Code","Consolas",monospace;--radius-card:22px;--radius-control:15px}
+:root{--paper:#F3F5FA;--card:#FFF;--ink:#172033;--sub:#596780;--line:#D8DFEC;--accent:#5647C8;--accent-ink:#FFF;--accent-soft:#ECEAFF;--ok:#087E72;--ok-soft:#DDF5EF;--ng:#C53E54;--ng-soft:#FBE7EB;--sheet:#D95445;--code-bg:#111A2B;--shadow:0 2px 5px rgba(31,42,74,.05),0 14px 36px rgba(43,54,99,.08);--scrim:rgba(14,20,37,.58);--f-ui:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",sans-serif;--f-game:"DotGothic16","M PLUS Rounded 1c","Hiragino Kaku Gothic ProN","Meiryo",sans-serif;--f-code:"JetBrains Mono","BIZ UDGothic","SFMono-Regular","Cascadia Code","Consolas",monospace;--radius-card:22px;--radius-control:15px}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0C1220;--card:#141E30;--ink:#EAF0FC;--sub:#A8B6CE;--line:#293750;--accent:#A99CFF;--accent-ink:#17132F;--accent-soft:#282343;--ok:#63D5BD;--ok-soft:#173C3A;--ng:#FF8292;--ng-soft:#432531;--sheet:#FF7D6D;--code-bg:#080E19;--shadow:0 14px 36px rgba(0,0,0,.24);--scrim:rgba(0,0,0,.72);color-scheme:dark}}
 :root[data-theme="dark"]{--paper:#0C1220;--card:#141E30;--ink:#EAF0FC;--sub:#A8B6CE;--line:#293750;--accent:#A99CFF;--accent-ink:#17132F;--accent-soft:#282343;--ok:#63D5BD;--ok-soft:#173C3A;--ng:#FF8292;--ng-soft:#432531;--sheet:#FF7D6D;--code-bg:#080E19;--shadow:0 14px 36px rgba(0,0,0,.24);--scrim:rgba(0,0,0,.72);color-scheme:dark}
 html{background:var(--paper);scroll-behavior:smooth}body{background:var(--paper);font-size:16px;line-height:1.68;letter-spacing:.005em}.wrap{max-width:760px;padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
@@ -745,7 +748,7 @@ pre.code code,.qsql code,.code.tk code,.points .a code.nb code{color:inherit!imp
   --ng:hsl(8 62% 40%);--ng-soft:hsl(8 60% 95%);--ng-ink:hsl(0 0% 100%);
   --sheet:hsl(8 74% 50%);--code-bg:hsl(252 32% 12%);--code-ink:hsl(252 28% 96%);
   --shadow:0 2px 5px hsla(252,40%,20%,.06),0 14px 36px hsla(252,45%,25%,.09);--scrim:hsla(252,35%,8%,.62);
-  --f-ui:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",sans-serif;--f-game:"DotGothic16","M PLUS Rounded 1c","Hiragino Kaku Gothic ProN","Meiryo",sans-serif;--f-code:"BIZ UDGothic","SFMono-Regular","Cascadia Code","Consolas",monospace;--radius-card:22px;--radius-control:15px
+  --f-ui:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",sans-serif;--f-game:"DotGothic16","M PLUS Rounded 1c","Hiragino Kaku Gothic ProN","Meiryo",sans-serif;--f-code:"JetBrains Mono","BIZ UDGothic","SFMono-Regular","Cascadia Code","Consolas",monospace;--radius-card:22px;--radius-control:15px
 }
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --paper:hsl(252 32% 8%);--card:hsl(252 30% 13%);--ink:hsl(252 25% 95%);--sub:hsl(252 17% 74%);--line:hsl(252 23% 27%);
@@ -1432,7 +1435,7 @@ R(19,10,`CommandBuilder の GetUpdateCommand() メソッドは、どんな情報
   公開ページ（github.io）では version.json を見て、新しい版があれば
   問題を解いていないタイミングでローディング画面を出して自動で読み直す。
   版を上げるときは APP_VER と version.json を同じ値にする。 */
-const APP_VER='2026-12-14.15';
+const APP_VER='2026-12-14.16';
 let UPD=null;
 const SAFE_VIEWS=['home','lessons','lesson','gram','test','record','setup'];
 const isPages=/\.github\.io$/.test(location.hostname);
@@ -1459,6 +1462,7 @@ setInterval(checkUpdate,5*60*1000);
 
 /* ===== お知らせ（アップデート内容）。新しいものを上に足す ===== */
 const NEWS=[
+ {v:'2026-12-14.16',d:'12月14日',t:'クエストのセーブと「_」の見やすさ',items:['DB4クエストが自動でセーブされるようになりました。タイトルで「続きから」か「最初から」をえらべます','冒険中にもどるボタンをおすと「セーブしてぬける」もえらべます','コードを書くときの「_」（アンダーバー）を太くして、見やすくしました']},
  {v:'2026-12-14.15',d:'12月14日',t:'書き方教室の穴うめを見やすくしました',items:['穴は金色、正解は緑、まちがいは赤（アプリの色にそろえました）','白い四角をやめて、暗いコードの中でも読みやすくしました']},
  {v:'2026-12-14.14',d:'12月14日',t:'書き方教室を直しました',items:['授業ページの「この回のコードの書き方を習う」をおしても開かなかったのを直しました','書き方教室の ①見本 ②写す ③穴うめ ④何も見ずに をタップして、好きなステップにとべるようにしました']},
  {v:'2026-12-14.13',d:'12月14日',t:'書き方教室ができました',items:['授業に出ていなくても、コード・SQLを1つずつ書けるように練習できます','① 見本と部品の意味を見る → ② 見本を写す → ③ 穴うめ → ④ 何も見ずに書く の4ステップ','テストの「コード・SQL書き込み」と、各回の授業ページから入れます']},
@@ -2884,7 +2888,7 @@ function questTitle(){
     <h2>DB4 クエスト</h2>
     <p>問題に正解すると、モンスターに攻撃！<br>ダンジョンの奥をめざそう。</p>
     <div class="gbest"><span>最高 ${g.best||0}階</span><span>たおした数 ${g.kills||0}</span></div>
-    <button class="btn primary" id="gstart" ${n?'':'disabled'}>冒険に出る ›</button>
+    ${(()=>{const sv=S.qsave&&S.qsave.g;if(!sv)return `<button class="btn primary" id="gstart" ${n?'':'disabled'}>冒険に出る ›</button>`;return `<div class="qsave"><b>セーブした冒険があります</b><span>${S.qsave.phase==='reward'?sv.floor+'階 クリア':sv.floor+'階'} ・ HP ${sv.hp} / ${sv.max} ・ たおした数 ${sv.kills}</span></div><button class="btn primary" id="gcont">続きから ›</button><button class="btn sub" id="gstart" ${n?'':'disabled'}>最初から</button>`})()}
   </section>
   ${(()=>{const L=levelOf(S.xp||0),lv=L.lv,p=qPath(),k=qCls(lv),mine=QSK.filter(s=>!s.c||p.includes(s.c)),nx=mine.filter(s=>s.lv>lv).sort((a,b)=>a.lv-b.lv)[0],need=qNeedPick(lv);return `<section class="card qhero">
     <div class="qh-top"><span class="qh-hero" aria-hidden="true">${heroSprite(k,qTier(lv))}</span><div style="flex:1;min-width:0">
@@ -2923,7 +2927,8 @@ function questTitle(){
   </section>
   ${questDex()}`;
   app.querySelectorAll('[data-gc]').forEach(b=>b.onclick=()=>{S.gcat=+b.dataset.gc;save();questTitle()});
-  document.getElementById('gstart').onclick=questStart;
+  document.getElementById('gstart').onclick=()=>{if(!S.qsave)return questStart();modal(`<h2>最初からはじめますか？</h2><p class="muted">セーブした冒険（${S.qsave.g.floor}階）は消えます。</p><div class="row end"><button class="btn" id="nsn">やめる</button><button class="btn primary" id="nsy">最初から</button></div>`,()=>{document.getElementById('nsn').onclick=closeModal;document.getElementById('nsy').onclick=()=>{closeModal();questStart()}})};
+  {const gc=document.getElementById('gcont');if(gc)gc.onclick=qResume}
   const gp=document.getElementById('gpick');if(gp)gp.onclick=()=>qPickAll(()=>questTitle());
   app.querySelectorAll('[data-hcls]').forEach(b=>b.onclick=()=>{const k=b.dataset.hcls,go=()=>{const d=qdex();d.c2=k;delete d.c3;save();sfx('levelup');questTitle()};if(!qPath()[0])qPick(1,go);else go()});
   qHidNotice();
@@ -2932,10 +2937,38 @@ function questTitle(){
     document.getElementById('rpy').onclick=()=>{const d=qdex();delete d.c1;delete d.c2;delete d.c3;save();closeModal();qPickAll(()=>questTitle())};
   });
 }
+/* ===== クエストのセーブ：1問ごと・パワーアップ画面で自動セーブ。タイトルで「続きから／最初から」 =====
+  S.qsave={g:Gの数値など, pool:問題id, pi, miss:問題id, offer:ごほうびid, phase}。
+  モンスターをたおした直後（HP0）は保存しない（たおす処理の前にぬけたら、1つ前の問題からやり直し）。 */
+function qSave(){
+  if(!G||!G.pool||!G.mon||G.phase==='end'||G.phase==='start')return;
+  if(G.phase==='play'&&G.mon.hp<=0)return;
+  const skip={pool:1,miss:1,cur:1,offer:1,iv:1,last:1,lock:1,hold:1,intro:1,warned:1,left:1,newB:1},g={};
+  for(const k in G)if(!skip[k]&&typeof G[k]!=='function')g[k]=G[k];
+  const pend=G.phase==='play'&&G.cur&&!G.cur.done;
+  S.qsave={g:JSON.parse(JSON.stringify(g)),pool:G.pool.map(q=>q.id),pi:pend?G.pi-1:G.pi,miss:G.miss.map(q=>q.id),offer:G.phase==='reward'&&G.offer?G.offer.map(r=>r.id):null,phase:G.phase,at:Date.now()};
+  save();
+}
+function qResume(){
+  const s=S.qsave;if(!s||!s.g)return questTitle();
+  const lvNow=levelOf(S.xp||0).lv,need=qNeedPick(lvNow);if(need)return qPick(need,()=>qResume());
+  const M={};QS.forEach(q=>M[q.id]=q);
+  const pool=(s.pool||[]).map(i=>M[i]).filter(Boolean);
+  if(!pool.length||!s.g.mon){delete S.qsave;save();return questTitle()}
+  G=Object.assign({},s.g,{pool,pi:Math.max(0,Math.min(s.pi||0,pool.length)),miss:(s.miss||[]).map(i=>M[i]).filter(Boolean),ap:s.g.ap||{},au:s.g.au||{},got:s.g.got||[],lock:false,hold:false});
+  if(G.hp<=0){G.phase='play';return questOver('dead')}
+  sfx('start');
+  const offer=s.phase==='reward'&&s.offer?s.offer.map(id=>REWARDS.find(r=>r.id===id)).filter(Boolean):[];
+  if(offer.length){G.phase='reward';G.offer=offer;questReward();window.scrollTo(0,0)}
+  else if(s.phase==='reward')questFloor();
+  else{G.phase='play';G.intro=`${G.floor}階から再開！`;questNext()}
+  if(lvNow>G.lv)questLevelUp(G.lv,lvNow);
+}
 function questStart(){
   const pool=shuffle(gamePool());if(!pool.length)return;
   const lv=levelOf(S.xp||0).lv,need=qNeedPick(lv);
   if(need)return qPick(need,()=>questStart());
+  delete S.qsave;
   G={phase:'play',pool,pi:0,floor:0,lv,lv0:lv,hp:qHPof(lv),max:qHPof(lv),atk:qATKof(lv),def:0,qt:QTIME,luck:.15,choices:3,revive:0,combo:0,maxCombo:0,ok:0,ng:0,kills:0,xp:0,miss:[],got:[],ap:{},au:{},cls:qCls(lv)};
   {const p=qPath();QSK.filter(s=>qHas(s,lv,p)).forEach(s=>s.f(G))}
   sfx('start');questFloor();
@@ -2957,7 +2990,7 @@ function questFloor(){
 }
 function questNext(){
   if(G.pi>=G.pool.length){G.pool=shuffle(G.pool);G.pi=0}
-  const q=G.pool[G.pi++];G.cur={q,order:shuffle(q.o.map((_,i)=>i)),pick:null,done:false};G.left=G.qt;G.lock=false;
+  const q=G.pool[G.pi++];G.cur={q,order:shuffle(q.o.map((_,i)=>i)),pick:null,done:false};G.left=G.qt;G.lock=false;qSave();
   questDraw();window.scrollTo(0,0);if(!G.hold)questFit();
   clearInterval(G.iv);G.last=performance.now();G.iv=setInterval(questTick,100);
 }
@@ -3139,6 +3172,7 @@ function questAnswer(oi){
     const go=document.getElementById('qgo');go.onclick=()=>dead?questOver('dead'):questNext();
     window.scrollTo({top:0,behavior:RM()?'auto':'smooth'});if(matchMedia('(hover:hover)').matches)go.focus({preventScroll:true});
   }
+  qSave();
 }
 function questKill(){
   if(!G||view!=='game')return;const m=G.mon;
@@ -3148,7 +3182,7 @@ function questKill(){
   fx(`<small>${esc(m.n)}を たおした！</small>+${xp} XP`,'qdmg win',1400);
   if(m.boss&&!RM())setTimeout(confetti,200);
   G.hp=Math.min(G.max,G.hp+10);questGain(xp);
-  setTimeout(()=>{if(!G||view!=='game')return;G.phase='reward';const pth=qPath().slice(0,G.lv>=12?3:G.lv>=8?2:G.lv>=3?1:0),cr=shuffle(REWARDS.filter(r=>r.c&&pth.includes(r.c)&&r.ok()));G.offer=shuffle(REWARDS.filter(r=>!r.c&&r.ok())).slice(0,G.choices).concat(cr.slice(0,1));questReward();window.scrollTo(0,0)},m.boss?1600:1200);
+  setTimeout(()=>{if(!G||view!=='game')return;G.phase='reward';const pth=qPath().slice(0,G.lv>=12?3:G.lv>=8?2:G.lv>=3?1:0),cr=shuffle(REWARDS.filter(r=>r.c&&pth.includes(r.c)&&r.ok()));G.offer=shuffle(REWARDS.filter(r=>!r.c&&r.ok())).slice(0,G.choices).concat(cr.slice(0,1));qSave();questReward();window.scrollTo(0,0)},m.boss?1600:1200);
 }
 function questReward(){
   app.innerHTML=`
@@ -3159,14 +3193,15 @@ function questReward(){
   app.querySelectorAll('[data-rw]').forEach(b=>b.onclick=()=>{const r=G.offer[+b.dataset.rw];r.f();G.got.push(r.i);sfx(r.id==='heal'||r.id==='life'?'heal':'on');questFloor()});
 }
 function gameQuit(){
-  modal(`<h2>冒険をやめますか？</h2><p class="muted">ここまでの記録で終わりにします。</p><div class="row end"><button class="btn" id="gc">続ける</button><button class="btn primary" id="gq2">やめる</button></div>`,()=>{
+  modal(`<h2>冒険をぬけますか？</h2><p class="muted">「セーブしてぬける」なら、次は「続きから」で今の階から再開できます。「終わりにする」と、ここまでの記録で結果を出します。</p><div class="row end" style="flex-wrap:wrap"><button class="btn" id="gc">続ける</button><button class="btn" id="gq2">終わりにする</button><button class="btn primary" id="gsv">セーブしてぬける</button></div>`,()=>{
+    document.getElementById('gsv').onclick=()=>{closeModal();if(G){clearInterval(G.iv);qSave()}G={phase:'start'};questTitle();window.scrollTo(0,0)};
     document.getElementById('gc').onclick=()=>{closeModal();if(G)G.last=performance.now()};
     document.getElementById('gq2').onclick=()=>{closeModal();questOver('quit')};
   });
 }
 function questOver(why){
   if(!G||G.phase==='end')return;clearInterval(G.iv);G.phase='end';G.why=why;
-  const g=qdex();g.plays++;g.kills=(g.kills||0)+G.kills;
+  delete S.qsave;const g=qdex();g.plays++;g.kills=(g.kills||0)+G.kills;
   G.reach=G.floor;G.isBest=G.reach>(g.best||0);if(G.isBest)g.best=G.reach;
   const after=levelOf(S.xp||0).lv;G.lvUp=after>G.lv0?after:0;
   save();G.newB=badgeCheck();questEnd();window.scrollTo(0,0);

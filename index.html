@@ -164,8 +164,13 @@ body[data-view="game"] .gq .opt{padding:8px 12px;min-height:46px;font-size:15px;
 .qfx-vfx.qfx-mage{--fx:#e6d5ff;--fx2:#a891ff}.qfx-vfx.qfx-sage{--fx:#f7e8a2;--fx2:#c7f2ff}
 .qfx-vfx.qfx-chrono{--fx:#a4f2ff;--fx2:#72cfff}.qfx-vfx.qfx-cleric{--fx:#e6fff4;--fx2:#9cf2c5}
 .qfx-vfx.qfx-paladin{--fx:#fff0a8;--fx2:#ffd76b}.qfx-vfx.qfx-priest{--fx:#fff;--fx2:#b9ffe1}
+.qfx-vfx.qfx-hero{--fx:#fff1a8;--fx2:#54caff}.qfx-vfx.qfx-tamer{--fx:#d4ff9c;--fx2:#68e7a2}
+.qfx-vfx.qfx-debugger{--fx:#ff5365;--fx2:#ffc1b7}.qfx-vfx.qfx-demon{--fx:#ff456f;--fx2:#a44aff}
 .qfx-vfx.crit{filter:drop-shadow(0 0 10px hsl(42 100% 65%));animation-duration:.72s}
 .qfx-vfx.smash{filter:drop-shadow(0 0 12px hsl(8 100% 65%));animation-duration:.72s}
+.qfx-vfx.giga{filter:drop-shadow(0 0 16px hsl(192 100% 72%)) drop-shadow(0 0 8px hsl(42 100% 65%));animation-duration:.8s}
+.qfx-vfx .bolt{fill:none;stroke:#e9fbff;stroke-width:8;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 0 7px hsl(192 100% 70%));stroke-dasharray:220;stroke-dashoffset:220;animation:qfxDraw .32s ease-out forwards}
+.qfx-vfx.giga .bolt{stroke:hsl(42 100% 77%);stroke-width:10}
 .qfx-vfx.qfx-claw{--fx:#ff6478;--fx2:#ffb1a8}.qfx-vfx.qfx-shield{--fx:#fff0a8;--fx2:#82eaff}
 .qfx-vfx.qfx-kill{--fx:#fff1ac;--fx2:#c4f4ff}.qfx-vfx.qfx-kill.boss{animation-duration:.9s;filter:drop-shadow(0 0 16px hsl(42 100% 68%))}
 @keyframes qfxBurst{0%{opacity:0;transform:scale(.72)}22%{opacity:1;transform:scale(1.04)}100%{opacity:0;transform:scale(1.12)}}
@@ -175,6 +180,10 @@ body[data-view="game"] .gq .opt{padding:8px 12px;min-height:46px;font-size:15px;
 @keyframes qfxSpark{0%{transform:scale(.2);opacity:0}25%{opacity:1}100%{transform:scale(1.5) translateY(-10px);opacity:0}}
 .qfx-charge{position:absolute;inset:0;z-index:2;display:grid;place-items:center;color:#fff3b1;font-size:16px;font-weight:700;text-shadow:0 2px 8px #000;animation:qcharge .38s ease-out forwards;pointer-events:none}
 .qfx-charge::before{content:"";position:absolute;width:54px;height:54px;border:3px solid hsl(42 100% 70%);border-radius:50%;box-shadow:0 0 22px hsl(42 100% 64%);animation:qchargeRing .38s ease-out forwards}
+.qcharge-overlay{position:absolute;inset:0;z-index:10;display:grid;place-items:center;color:#fff4bc;font-size:17px;font-weight:700;text-shadow:0 2px 9px #090919;background:radial-gradient(ellipse at center,rgba(255,203,72,.32),transparent 64%);animation:qcharge .42s ease-out forwards;pointer-events:none}
+.qcharge-overlay::before{content:"";position:absolute;width:54px;height:54px;border:3px solid hsl(42 100% 70%);border-radius:50%;box-shadow:0 0 24px hsl(42 100% 64%);animation:qchargeRing .42s ease-out forwards}
+.qcharge-overlay.giga{color:#e8faff;background:radial-gradient(ellipse at center,rgba(77,206,255,.4),transparent 68%);text-shadow:0 0 10px #287cf0,0 2px 8px #080e19}
+.qcharge-overlay.giga::before{border-color:#d9f8ff;box-shadow:0 0 28px #46cfff,0 0 10px #fff}
 @keyframes qcharge{0%{opacity:0;transform:scale(.8)}28%{opacity:1;transform:scale(1)}100%{opacity:.2;transform:scale(1.12)}}
 @keyframes qchargeRing{to{transform:scale(1.7);opacity:0}}
 .qscene.crit{animation:qcritShake .24s ease-out}
@@ -199,7 +208,18 @@ body[data-view="game"] .gq .opt{padding:8px 12px;min-height:46px;font-size:15px;
 .qbanner.out{opacity:0;transform:scale(.97);transition:opacity .18s ease,transform .18s ease}
 @keyframes qbannerIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
 .qbanner.still,.qfx-vfx.still,.qfx-charge.still{animation:none!important;opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.qfx-vfx,.qfx-vfx *,.qfx-charge,.qfx-charge::before,.qscene.crit,.qscene.smash,.qscene.hurt::before,.qscene.hurt::after,.qbanner,.qscene .qdmg,.qslash,.qhero-battle.atk,.qhero-battle.hurt{animation:none!important;transition:none!important}.qscene .qdmg{opacity:1;transform:translateX(-50%)}.qfx-vfx.still,.qbanner.still{opacity:1}}
+.qallyfx{position:absolute;inset:0;z-index:9;overflow:hidden;pointer-events:none}
+.qallyfx svg{position:absolute;left:-72px;top:50%;width:64px;height:64px;filter:drop-shadow(0 0 10px hsl(142 100% 70%));animation:qallyRun .62s cubic-bezier(.2,.75,.2,1) forwards}
+@keyframes qallyRun{0%{transform:translateX(0) translateY(-50%) scale(.65);opacity:0}22%{opacity:1}70%{transform:translateX(calc(50vw - 34px)) translateY(-50%) scale(1.12);opacity:1}100%{transform:translateX(calc(100vw - 60px)) translateY(-50%) scale(.72);opacity:0}}
+.qbpflash{position:absolute;inset:0;z-index:9;pointer-events:none;background:rgba(202,207,217,.68);backdrop-filter:grayscale(1);animation:qbpFlash .42s steps(2,end) forwards}
+.qbpflash::before{content:"";position:absolute;left:50%;top:50%;width:24px;height:24px;margin:-12px;border-radius:50%;background:#f0183c;box-shadow:0 0 0 5px rgba(255,255,255,.85),0 0 22px 10px rgba(255,0,49,.75)}
+@keyframes qbpFlash{0%{opacity:0}18%,52%{opacity:1}100%{opacity:0}}
+.qscene.secret{background:radial-gradient(ellipse at 50% 70%,hsl(218 45% 26%),hsl(8 52% 8%) 75%);box-shadow:0 0 0 1px hsl(8 100% 62%),0 0 28px rgba(255,35,62,.55),var(--shadow)}
+.qscene.secret .qs-stage::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;background:repeating-linear-gradient(0deg,transparent 0 7px,rgba(255,31,61,.5) 8px 9px),linear-gradient(90deg,transparent 15%,rgba(82,210,255,.22) 48%,transparent 72%);animation:qsecretNoise .82s steps(4,end) forwards}
+.qs-intro.secret{z-index:4;color:#ff526a;font-size:26px;text-shadow:0 0 4px #ff203f,0 0 14px #ff062d,0 3px 8px #050812;animation:qsecretIntro .9s steps(3,end) forwards}
+@keyframes qsecretNoise{0%{opacity:0;transform:translateX(-5px)}18%{opacity:.72;transform:translateX(5px)}38%{opacity:.3;transform:translateX(-3px)}62%{opacity:.8;transform:translateX(4px)}100%{opacity:0;transform:translateX(0)}}
+@keyframes qsecretIntro{0%,100%{opacity:0;transform:translateX(0)}18%,55%{opacity:1;transform:translateX(-2px)}38%,76%{opacity:.65;transform:translateX(3px)}}
+@media(prefers-reduced-motion:reduce){.qfx-vfx,.qfx-vfx *,.qfx-charge,.qfx-charge::before,.qcharge-overlay,.qcharge-overlay::before,.qallyfx svg,.qbpflash,.qscene.secret .qs-stage::after,.qs-intro.secret,.qscene.crit,.qscene.smash,.qscene.hurt::before,.qscene.hurt::after,.qbanner,.qscene .qdmg,.qslash,.qhero-battle.atk,.qhero-battle.hurt{animation:none!important;transition:none!important}.qscene .qdmg{opacity:1;transform:translateX(-50%)}.qfx-vfx.still,.qbanner.still{opacity:1}}
 .qscene.qmini .qs-row{flex-wrap:wrap;row-gap:0}
 .qmon.grow{animation:qgrow .3s ease-out}
 @keyframes qgrow{0%{transform:scale(.55);opacity:.6}100%{transform:none;opacity:1}}
@@ -1382,7 +1402,7 @@ R(19,10,`CommandBuilder の GetUpdateCommand() メソッドは、どんな情報
   公開ページ（github.io）では version.json を見て、新しい版があれば
   問題を解いていないタイミングでローディング画面を出して自動で読み直す。
   版を上げるときは APP_VER と version.json を同じ値にする。 */
-const APP_VER='2026-12-14.5';
+const APP_VER='2026-12-14.6';
 let UPD=null;
 const SAFE_VIEWS=['home','lessons','lesson','gram','test','record','setup'];
 const isPages=/\.github\.io$/.test(location.hostname);
@@ -1409,6 +1429,7 @@ setInterval(checkUpdate,5*60*1000);
 
 /* ===== お知らせ（アップデート内容）。新しいものを上に足す ===== */
 const NEWS=[
+ {v:'2026-12-14.6',d:'12月14日',t:'DB4 クエストに隠し要素と新しい敵が来ました',items:['隠し職業が4つあります。バッジ・最高の階・モンスター図鑑・たおした数・ボスをたおした回数などで解放されます（タイトル画面の「隠し職業」にヒントがあります）','隠し職業だけの【わざ】：ギガスラッシュ・なかま呼び・ブレークポイント など','新しいモンスター12体とボス3体がふえました。ふつうの階は、いろいろなモンスターがまざって出ます','どこかに隠しボスがいるらしい…']},
  {v:'2026-12-14.5',d:'12月14日',t:'ゲームの問題を見やすい字にもどしました',items:['DB4 クエストの問題・選択肢・答えと解説は、ふだんと同じまるい字にしました','モンスターの名前や HP、タイトル画面などはRPG風の字のままです']},
  {v:'2026-12-14.4',d:'12月14日',t:'DB4 クエストで進化できるようになりました',items:['Lv.3 で「戦士・魔法使い・僧侶」、Lv.8 でさらに2つの道（剣士・狂戦士／賢者・時の魔導士／聖騎士・大神官）からえらんで進化します。Lv.12・16 で名前と見た目がもっと強くなります','えらんだ道でしかおぼえない特技があります。バトル中に押して使う【わざ】（見やぶり・ヒール・強打・時よ止まれ）も','主人公が登場して、職業ごとに攻撃のしかたが変わります。会心・強打・たおしたときの演出もパワーアップ','文字を変えました：アプリ全体はまるい字、ゲームはRPG風のドット文字です','進化はタイトル画面の「進化をえらびなおす」で、いつでもやりなおせます']},
  {v:'2026-12-14.3',d:'12月14日',t:'DB4 クエストが遊びやすくなりました',items:['答えを選ぶあいだは、モンスターが上の小さいバーになって、四択がぜんぶ画面に入るようにしました','答えを選ぶと、モンスターが大きく出てきて、攻撃のようすが見えます','新しい階に入ったときは、まずモンスターを大きく見せてから問題になります（そのあいだ時間はへりません）']},
@@ -2380,7 +2401,21 @@ const SPR={
  robot:h=>`<rect x="14" y="66" width="14" height="30" rx="6" fill="hsl(${h} 25% 45%)"/><rect x="92" y="66" width="14" height="30" rx="6" fill="hsl(${h} 25% 45%)"/><rect x="30" y="60" width="60" height="46" rx="8" fill="hsl(${h} 25% 56%)"/><path d="M60 22V10" stroke="hsl(${h} 25% 45%)" stroke-width="4"/><circle cx="60" cy="9" r="5" fill="hsl(8 90% 60%)"/><rect x="34" y="22" width="52" height="38" rx="9" fill="hsl(${h} 25% 66%)"/><rect x="40" y="30" width="40" height="20" rx="5" fill="#1a1530"/><circle cx="51" cy="40" r="4" fill="hsl(8 95% 62%)"/><circle cx="69" cy="40" r="4" fill="hsl(8 95% 62%)"/><rect x="44" y="70" width="32" height="22" rx="3" fill="hsl(42 95% 60%)"/><text x="60" y="87" text-anchor="middle" font-size="17" font-weight="700" font-family="monospace" fill="#1a1530">!</text>`,
  kraken:h=>`<g stroke="hsl(${h} 55% 36%)" stroke-width="9" fill="none" stroke-linecap="round"><path d="M34 70q-22 14-24 38M46 76q-8 18-4 34M74 76q8 18 4 34M86 70q22 14 24 38"/></g><path d="M24 66c0-30 16-48 36-48s36 18 36 48c0 10-16 14-36 14s-36-4-36-14z" fill="hsl(${h} 60% 48%)"/><ellipse cx="46" cy="52" rx="8" ry="10" fill="#fff"/><ellipse cx="74" cy="52" rx="8" ry="10" fill="#fff"/><circle cx="47" cy="54" r="4.5" fill="#1a1530"/><circle cx="75" cy="54" r="4.5" fill="#1a1530"/><path d="M38 40l11 6M82 40l-11 6" stroke="#1a1530" stroke-width="4" stroke-linecap="round"/><path d="M48 70q12 6 24 0" stroke="#1a1530" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="34" cy="62" r="3" fill="hsl(${h} 60% 72%)"/><circle cx="86" cy="60" r="4" fill="hsl(${h} 60% 72%)"/><circle cx="60" cy="30" r="3" fill="hsl(${h} 60% 72%)"/>`,
  demon:h=>`<path d="M14 110 40 52h40l26 58z" fill="hsl(${h} 50% 22%)"/><path d="M28 110 44 58h32l16 52z" fill="hsl(8 70% 42%)"/><path d="M40 34 24 8l24 18M80 34 96 8 72 26" fill="hsl(42 40% 85%)"/><circle cx="60" cy="44" r="22" fill="hsl(${h} 45% 56%)"/><path d="M43 26l6-12 6 8 5-11 5 11 6-8 6 12z" fill="hsl(42 95% 58%)"/><path d="M47 41l9 5M73 41l-9 5" stroke="#1a1530" stroke-width="3.5" stroke-linecap="round"/><circle cx="52" cy="48" r="3.5" fill="hsl(42 100% 60%)"/><circle cx="68" cy="48" r="3.5" fill="hsl(42 100% 60%)"/><path d="M51 57q9 6 18 0" stroke="#1a1530" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M54 58.5l2 4.5 2-3.5zM62 59.5l2 3.5 2-4.5z" fill="#fff"/>`,
- dragon:h=>`<path d="M8 30 40 52 30 78zM112 30 80 52l10 26z" fill="hsl(${h} 45% 32%)"/><path d="M14 36l20 16M106 36 86 52" stroke="hsl(${h} 45% 22%)" stroke-width="2.5"/><path d="M38 20l8 18M82 20l-8 18" stroke="hsl(42 60% 80%)" stroke-width="6" stroke-linecap="round"/><path d="M30 54c0-20 14-30 30-30s30 10 30 30c0 14-6 22-12 30l-4 24H46l-4-24c-6-8-12-16-12-30z" fill="hsl(${h} 62% 44%)"/><path d="M44 50l10 6M76 50l-10 6" stroke="#1a1530" stroke-width="4" stroke-linecap="round"/><circle cx="48" cy="60" r="5" fill="hsl(42 100% 60%)"/><circle cx="72" cy="60" r="5" fill="hsl(42 100% 60%)"/><path d="M46 86q14 10 28 0" fill="#2a0f14"/><path d="M48 86l4 6 4-5 4 6 4-6 4 5 4-6" fill="#fff"/><circle cx="54" cy="76" r="2" fill="#1a1530"/><circle cx="66" cy="76" r="2" fill="#1a1530"/>`
+ dragon:h=>`<path d="M8 30 40 52 30 78zM112 30 80 52l10 26z" fill="hsl(${h} 45% 32%)"/><path d="M14 36l20 16M106 36 86 52" stroke="hsl(${h} 45% 22%)" stroke-width="2.5"/><path d="M38 20l8 18M82 20l-8 18" stroke="hsl(42 60% 80%)" stroke-width="6" stroke-linecap="round"/><path d="M30 54c0-20 14-30 30-30s30 10 30 30c0 14-6 22-12 30l-4 24H46l-4-24c-6-8-12-16-12-30z" fill="hsl(${h} 62% 44%)"/><path d="M44 50l10 6M76 50l-10 6" stroke="#1a1530" stroke-width="4" stroke-linecap="round"/><circle cx="48" cy="60" r="5" fill="hsl(42 100% 60%)"/><circle cx="72" cy="60" r="5" fill="hsl(42 100% 60%)"/><path d="M46 86q14 10 28 0" fill="#2a0f14"/><path d="M48 86l4 6 4-5 4 6 4-6 4 5 4-6" fill="#fff"/><circle cx="54" cy="76" r="2" fill="#1a1530"/><circle cx="66" cy="76" r="2" fill="#1a1530"/>`,
+ wisp:h=>`<path d="M60 108C48 92 31 84 35 67q-14-17 2-31 5-18 23-25 18 10 22 28 16 17 2 32 7 19-24 37z" fill="hsl(${h} 70% 58%)" opacity=".82"/><path d="M60 100V27" stroke="hsl(${h} 90% 82%)" stroke-width="15" stroke-linecap="round"/><path d="M60 32v58" stroke="#fff" stroke-width="7" stroke-linecap="square"/><path d="M43 54q-11 8-4 18m42-18q11 8 4 18" fill="none" stroke="hsl(42 95% 68%)" stroke-width="4" stroke-linecap="round"/><circle cx="43" cy="34" r="3" fill="#fff"/><circle cx="80" cy="25" r="2.5" fill="#fff"/>`,
+ snake:h=>`<path d="M18 96q4-27 31-22t29-11q2-15-17-13t-20-15q0-19 24-23 23-4 39 14" fill="none" stroke="hsl(${h} 62% 40%)" stroke-width="23" stroke-linecap="round"/><path d="M18 96q4-27 31-22t29-11q2-15-17-13t-20-15q0-19 24-23 23-4 39 14" fill="none" stroke="hsl(${h} 66% 64%)" stroke-width="14" stroke-linecap="round" stroke-dasharray="2 7"/><path d="M86 19q13-14 25-4l4 13q-12 13-26 3z" fill="hsl(${h} 66% 48%)"/><circle cx="105" cy="19" r="2.5" fill="#fff"/><text x="54" y="83" text-anchor="middle" font-size="10" font-weight="700" font-family="monospace" fill="#fff">' OR 1=1 --</text><path d="M110 24l8 5-9 2" fill="hsl(8 95% 62%)"/>`,
+ knight:h=>`<path d="M30 55 60 41l30 14-5 42-25 14-25-14z" fill="hsl(${h} 42% 42%)" stroke="hsl(42 85% 65%)" stroke-width="4"/><path d="M42 63q1-21 18-21t18 21l-7 8H49z" fill="hsl(${h} 28% 70%)" stroke="#fff0b0" stroke-width="2"/><path d="M49 91V72q11-9 22 0v19l-11 8z" fill="hsl(${h} 50% 32%)" stroke="hsl(42 90% 67%)" stroke-width="2"/><circle cx="60" cy="79" r="5" fill="hsl(42 100% 65%)"/><path d="M60 82v11m0-8 7 5m-7-5-7 5m7-2-5 6m5-6 5 6" fill="none" stroke="#fff4c5" stroke-width="2.5" stroke-linecap="round"/><path d="M32 36 22 13m66 23 10-23" stroke="hsl(42 90% 70%)" stroke-width="5" stroke-linecap="round"/><path d="M60 12v26" stroke="#fff" stroke-width="3"/>`,
+ spider:h=>`<g fill="none" stroke="hsl(${h} 46% 39%)" stroke-width="5" stroke-linecap="round"><path d="m45 59-20-17-16 4m16-4-9-18m18 44-25-2-9 12m26-2-16 20m56-38 20-17 16 4m-16-4 9-18m-18 44 25-2 9 12m-26-2 16 20"/></g><ellipse cx="60" cy="70" rx="22" ry="25" fill="hsl(${h} 56% 50%)"/><circle cx="60" cy="43" r="17" fill="hsl(${h} 48% 43%)"/><circle cx="53" cy="42" r="4" fill="#fff"/><circle cx="67" cy="42" r="4" fill="#fff"/><circle cx="54" cy="43" r="2" fill="#211b32"/><circle cx="68" cy="43" r="2" fill="#211b32"/><path d="M60 14v13m-8-9 8 9 8-9" fill="none" stroke="hsl(42 95% 66%)" stroke-width="3"/><circle cx="60" cy="11" r="5" fill="none" stroke="hsl(42 95% 66%)" stroke-width="3"/><path d="M60 27v14" stroke="hsl(42 95% 66%)" stroke-width="2"/>`,
+ mirror:h=>`<ellipse cx="60" cy="62" rx="39" ry="49" fill="hsl(${h} 32% 35%)" stroke="hsl(${h} 75% 72%)" stroke-width="6"/><ellipse cx="60" cy="60" rx="29" ry="38" fill="hsl(${h} 62% 75%)"/><path d="M37 55q23-27 46 0v25q-23 23-46 0z" fill="hsl(${h} 45% 54%)" opacity=".8"/><circle cx="50" cy="62" r="4" fill="#fff"/><circle cx="70" cy="62" r="4" fill="#fff"/><circle cx="51" cy="63" r="1.8" fill="#211b32"/><circle cx="71" cy="63" r="1.8" fill="#211b32"/><path d="M51 75q9 7 18 0" fill="none" stroke="#211b32" stroke-width="2.5" stroke-linecap="round"/><path d="M44 16q-8-10-15 0m47 0q7-10 15 0" fill="none" stroke="hsl(42 90% 70%)" stroke-width="4"/><circle cx="60" cy="10" r="4" fill="#fff"/>`,
+ bomb:h=>`<path d="M59 30 67 14q8-7 16 1l-8 18" fill="none" stroke="hsl(30 32% 77%)" stroke-width="7" stroke-linecap="round"/><path d="M78 13q10-9 15 2" fill="none" stroke="hsl(42 98% 63%)" stroke-width="4"/><path d="m90 6 4 5-5 2" fill="hsl(8 96% 60%)"/><circle cx="60" cy="69" r="39" fill="hsl(${h} 63% 48%)" stroke="hsl(${h} 75% 77%)" stroke-width="4"/><path d="M35 50q7-16 20-18" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="6" stroke-linecap="round"/><circle cx="47" cy="68" r="4" fill="#fff"/><circle cx="72" cy="68" r="4" fill="#fff"/><path d="M48 82q12 8 24 0" fill="none" stroke="#351a28" stroke-width="3"/><rect x="29" y="94" width="62" height="19" rx="5" fill="#fff2d5" stroke="hsl(8 80% 50%)" stroke-width="2"/><text x="60" y="108" text-anchor="middle" font-size="10" font-family="monospace" font-weight="700" fill="#7b2430">ON INSERT</text>`,
+ clock:h=>`<circle cx="60" cy="60" r="45" fill="hsl(${h} 38% 32%)" stroke="hsl(42 90% 65%)" stroke-width="6"/><circle cx="60" cy="60" r="34" fill="hsl(${h} 24% 82%)" stroke="#fff" stroke-width="2"/><path d="M60 30v6m0 48v6M30 60h6m48 0h6M39 39l5 5m32 32 5 5m0-42-5 5M44 76l-5 5" stroke="hsl(${h} 45% 30%)" stroke-width="3"/><path d="M60 40v21l17 10" fill="none" stroke="hsl(8 72% 48%)" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="60" r="4" fill="hsl(8 72% 48%)"/><rect x="33" y="98" width="54" height="18" rx="5" fill="#161b2e" stroke="hsl(192 72% 68%)" stroke-width="2"/><text x="60" y="111" text-anchor="middle" font-size="11" font-family="monospace" font-weight="700" fill="#aaf4e3">NEXTVAL</text>`,
+ blob:h=>`<path d="M18 96q-8-20 4-38-1-31 24-38 19-18 39 0 26 7 22 37 15 18 5 39-8 20-31 19H45q-20 1-27-19z" fill="hsl(${h} 68% 58%)" stroke="hsl(${h} 72% 82%)" stroke-width="4"/><path d="M32 50q6-19 22-22" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="7" stroke-linecap="round"/><rect x="39" y="49" width="42" height="37" rx="5" fill="hsl(252 32% 24%)" stroke="#fff" stroke-width="3"/><circle cx="60" cy="67" r="9" fill="hsl(42 95% 67%)"/><path d="M44 81l10-10 7 6 7-8 10 12" fill="none" stroke="#d9f8ff" stroke-width="3"/><circle cx="24" cy="45" r="4" fill="#fff" opacity=".8"/><circle cx="94" cy="38" r="3" fill="#fff" opacity=".8"/>`,
+ fish:h=>`<path d="M20 61 5 38l4 28-4 27 17-21q26 27 55 12 18-9 25-23-7-16-25-23-29-14-57 3z" fill="hsl(${h} 66% 52%)" stroke="hsl(${h} 72% 82%)" stroke-width="3"/><path d="M50 48q18 12 0 27m13-30q18 15 0 33" fill="none" stroke="hsl(${h} 45% 35%)" stroke-width="3"/><circle cx="82" cy="56" r="5" fill="#fff"/><circle cx="83" cy="57" r="2.4" fill="#211b32"/><path d="M86 72q-6 6-12 3" fill="none" stroke="#211b32" stroke-width="2"/><circle cx="99" cy="34" r="11" fill="none" stroke="#d9f9ff" stroke-width="2"/><text x="99" y="38" text-anchor="middle" font-size="10" font-family="monospace" font-weight="700" fill="#fff">0</text><circle cx="108" cy="15" r="8" fill="none" stroke="#d9f9ff" stroke-width="2"/><text x="108" y="18" text-anchor="middle" font-size="9" font-family="monospace" font-weight="700" fill="#fff">1</text><circle cx="94" cy="13" r="4" fill="none" stroke="#d9f9ff" stroke-width="2"/>`,
+ puppet:h=>`<path d="M45 12 55 37m20-25L65 37" stroke="hsl(42 72% 76%)" stroke-width="3"/><circle cx="60" cy="53" r="18" fill="hsl(30 55% 78%)" stroke="hsl(${h} 45% 34%)" stroke-width="3"/><path d="M43 49q17-17 34 0" fill="hsl(${h} 60% 42%)"/><circle cx="54" cy="54" r="2.5" fill="#211b32"/><circle cx="66" cy="54" r="2.5" fill="#211b32"/><path d="M55 63q5 4 10 0" fill="none" stroke="#823f45" stroke-width="2"/><path d="M43 76q17-11 34 0l9 27H34z" fill="hsl(${h} 58% 52%)" stroke="hsl(${h} 65% 78%)" stroke-width="3"/><path d="M44 79 26 92m50-13 18 13m-47 8-8 17m27-17 8 17" stroke="hsl(30 55% 72%)" stroke-width="6" stroke-linecap="round"/><rect x="35" y="84" width="50" height="19" rx="4" fill="#fff1c5" stroke="hsl(42 75% 48%)" stroke-width="2"/><text x="60" y="98" text-anchor="middle" font-size="12" font-family="monospace" font-weight="700" fill="#3d2c45">:name</text>`,
+ hydra:h=>`<path d="M60 67q-5-26-32-42m32 42q0-31 0-50m0 50q9-27 34-39" fill="none" stroke="hsl(${h} 55% 40%)" stroke-width="12" stroke-linecap="round"/><path d="M28 34q-19 3-19-12l9-13 19 5 6 15zM51 25q-9-16 8-22l18 7 3 16zM83 35q0-18 20-19l12 13-9 14z" fill="hsl(${h} 62% 48%)" stroke="hsl(${h} 75% 77%)" stroke-width="3"/><circle cx="22" cy="19" r="3" fill="#ffe27b"/><circle cx="69" cy="15" r="3" fill="#ffe27b"/><circle cx="104" cy="28" r="3" fill="#ffe27b"/><path d="M42 54q18 12 36 0l17 42q-35 20-70 0z" fill="hsl(${h} 52% 34%)" stroke="hsl(42 86% 64%)" stroke-width="3"/><path d="M37 73q23 17 46 0m-42 9q19 14 38 0m-34 9q15 10 30 0" fill="none" stroke="hsl(42 83% 70%)" stroke-width="3" stroke-dasharray="4 4"/><rect x="39" y="96" width="42" height="17" rx="5" fill="#192037" stroke="hsl(42 86% 64%)" stroke-width="2"/><text x="60" y="108" text-anchor="middle" font-size="11" font-family="monospace" font-weight="700" fill="#fff2b0">JOIN</text>`,
+ lich:h=>`<path d="M27 53q3-36 33-40 30 4 33 40v42q-32 22-66 0z" fill="hsl(${h} 38% 24%)" stroke="hsl(${h} 50% 60%)" stroke-width="4"/><path d="M38 54q1-23 22-25 21 2 22 25v18q-22 19-44 0z" fill="hsl(42 25% 76%)"/><circle cx="49" cy="57" r="5" fill="hsl(262 90% 70%)"/><circle cx="71" cy="57" r="5" fill="hsl(262 90% 70%)"/><path d="m60 60-7 13h14zM49 83h22m-18 0v8m9-8v8m9-8v8" fill="none" stroke="#493c49" stroke-width="3"/><path d="M48 18 60 7l12 11" fill="none" stroke="hsl(42 90% 68%)" stroke-width="4"/><path d="M20 66q-12 10-7 35 14 10 31 2V68z" fill="hsl(252 42% 42%)" stroke="#e8d5a1" stroke-width="3"/><path d="M24 75h15m-15 7h15m-15 7h15" stroke="#fff0bd" stroke-width="2"/><path d="M82 79 97 95" stroke="hsl(42 90% 67%)" stroke-width="4"/>`,
+ titan:h=>`<path d="M22 54 11 39l14-18 24 7m49 26 11-15-14-18-24 7" fill="hsl(${h} 44% 42%)" stroke="hsl(42 83% 62%)" stroke-width="4"/><path d="M34 43q26-17 52 0l9 54q-35 22-70 0z" fill="hsl(${h} 44% 35%)" stroke="hsl(42 88% 65%)" stroke-width="4"/><path d="M42 52 60 44l18 8-7 17H49z" fill="hsl(8 55% 44%)" stroke="#ffe7a1" stroke-width="3"/><path d="M44 69h32l10 28-26 14-26-14z" fill="hsl(${h} 40% 49%)" stroke="hsl(42 90% 67%)" stroke-width="3"/><path d="M60 69v35m-13-18h26" stroke="#fff0b8" stroke-width="4"/><path d="M42 22q4-18 18-18t18 18l-7 17H49z" fill="hsl(${h} 38% 27%)" stroke="hsl(42 88% 69%)" stroke-width="4"/><path d="M48 27h24m-12-7v18" stroke="#fff0b8" stroke-width="3"/><path d="m15 9 12 11-8 9 14 7m72-27L93 20l8 9-14 7" fill="none" stroke="#c7edff" stroke-width="4" stroke-linejoin="round"/>`,
+ ora:h=>`<path d="M12 23 60 5l48 18v72l-48 20-48-20z" fill="hsl(218 48% 20%)" stroke="hsl(218 75% 68%)" stroke-width="5"/><path d="M19 30 60 15l41 15v58l-41 17-41-17z" fill="hsl(218 52% 27%)" stroke="hsl(218 65% 52%)" stroke-width="2"/><path d="M27 36q25 39 68 0M22 83q36-44 76 0M34 21q-16 39 4 77m48-77q16 39-4 77" fill="none" stroke="hsl(8 100% 61%)" stroke-width="4" opacity=".8"/><path d="M40 52q20-20 40 0v25q-20 22-40 0z" fill="hsl(8 75% 42%)"/><circle cx="51" cy="61" r="4" fill="#fff"/><circle cx="69" cy="61" r="4" fill="#fff"/><path d="M49 75q11-8 22 0" fill="none" stroke="#210b19" stroke-width="3"/><text x="60" y="94" text-anchor="middle" font-size="11" font-family="monospace" font-weight="700" fill="#ff787f">ORA-00600</text><path d="m17 18 7 4-7 4m86 68-7 4 7 4" fill="none" stroke="#ff626e" stroke-width="3"/>`
 };
 const sprite=(f,h)=>`<svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="112" rx="36" ry="6" fill="rgba(0,0,0,.35)"/>${(SPR[f]||SPR.slime)(h)}</svg>`;
 const REWARDS=[
@@ -2488,7 +2523,7 @@ function qPick(step,done){
 }
 /* 主人公の絵（職業と段階で変わる）。tier 0=なりたて 1=Lv.8〜 2=Lv.12〜 3=Lv.16〜 */
 function heroSprite(k,tier){
-  const hue={base:222,war:8,mage:252,cleric:142,sword:192,berserk:8,sage:252,chrono:192,paladin:42,priest:142};
+  const hue={base:222,war:8,mage:252,cleric:142,sword:192,berserk:8,sage:252,chrono:192,paladin:42,priest:142,hero:220,tamer:142,debugger:8,demon:282};
   const col=hue[k]??222,t=Math.max(0,Math.min(3,Number(tier)||0)),gold='hsl(42 96% 62%)';
   const cape=t>=1?`<path d="M42 58 31 67l5 38q24 9 48 0l5-38-11-9-18 9z" fill="hsl(${col} 56% ${t>=2?34:28}%)" stroke="hsl(${col} 70% 72%)" stroke-width="2"/>`:'';
   const halo=t>=2?`<circle cx="60" cy="61" r="48" fill="none" stroke="hsl(${col} 88% 76%)" stroke-width="2" opacity=".68"/><circle cx="60" cy="61" r="42" fill="hsl(${col} 85% 72%)" opacity=".12"/>`:'';
@@ -2505,7 +2540,11 @@ function heroSprite(k,tier){
     sage:`<path d="M42 36q2-19 18-19t18 19l-7-3-11 3-11-3z" fill="hsl(${col} 48% 44%)" stroke="${gold}" stroke-width="2"/><path d="M50 27h20" stroke="#fff" stroke-width="2"/>`,
     chrono:`<path d="M43 32q1-16 17-16t17 16l-8 5-9-5-9 5z" fill="hsl(${col} 55% 38%)" stroke="hsl(192 90% 78%)" stroke-width="2"/><circle cx="60" cy="27" r="7" fill="none" stroke="${gold}" stroke-width="2"/><path d="M60 22v5l4 2" fill="none" stroke="#fff" stroke-width="1.5"/>`,
     paladin:`<path d="M40 38V28q2-15 20-15t20 15v10l-8-5-12 5-12-5z" fill="hsl(${col} 47% 46%)" stroke="${gold}" stroke-width="2"/><path d="M60 17v19m-8-9h16" stroke="#fff4c2" stroke-width="3"/>`,
-    priest:`<path d="M40 36q4-20 20-20t20 20l-9-4-11 5-11-5z" fill="hsl(${col} 50% 42%)" stroke="#e7fff4" stroke-width="2"/><path d="M60 20v15m-7-7h14" stroke="${gold}" stroke-width="3"/>`
+    priest:`<path d="M40 36q4-20 20-20t20 20l-9-4-11 5-11-5z" fill="hsl(${col} 50% 42%)" stroke="#e7fff4" stroke-width="2"/><path d="M60 20v15m-7-7h14" stroke="${gold}" stroke-width="3"/>`,
+    hero:'<path d="M41 36q3-18 19-18t19 18l-7-4-12 5-12-5z" fill="hsl(220 62% 38%)" stroke="'+gold+'" stroke-width="3"/><path d="m60 17 4 8-4 8-4-8z" fill="#fff3aa"/><path d="m60 69 3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="'+gold+'"/>',
+    tamer:'<path d="M41 38q0-22 19-22t19 22l-9-4-10 5-10-5z" fill="hsl(142 48% 34%)" stroke="#dcffc0" stroke-width="2"/><path d="M62 18q16-11 17-3-8 4-13 13" fill="none" stroke="hsl(42 78% 62%)" stroke-width="4"/><g><path d="M28 62q-2-12 10-14 12 2 10 15l-6 5H34z" fill="hsl(142 65% 56%)" stroke="#eaffc8" stroke-width="2"/><circle cx="35" cy="57" r="2" fill="#fff"/><circle cx="42" cy="57" r="2" fill="#fff"/><path d="M36 63q3 2 6 0" fill="none" stroke="#173826" stroke-width="1.5"/></g>',
+    debugger:'<path d="M40 42q1-22 20-22t20 22l-7 6H47z" fill="hsl(8 40% 32%)" stroke="hsl(8 90% 72%)" stroke-width="2"/><rect x="43" y="39" width="15" height="11" rx="4" fill="hsl(8 70% 26%)" stroke="#ffb4a9" stroke-width="2"/><rect x="62" y="39" width="15" height="11" rx="4" fill="hsl(8 70% 26%)" stroke="#ffb4a9" stroke-width="2"/><path d="M58 43h4" stroke="#ffe6c7" stroke-width="3"/><circle cx="60" cy="81" r="8" fill="hsl(8 100% 54%)" stroke="#ffd5cd" stroke-width="3"/>',
+    demon:'<path d="M40 38q0-24 20-24t20 24l-8-5-12 5-12-5z" fill="hsl(282 44% 24%)" stroke="hsl(282 86% 66%)" stroke-width="2"/><path d="M44 27 25 7q-2 25 12 34m39-14L95 7q2 25-12 34" fill="hsl(282 55% 28%)" stroke="hsl(8 80% 69%)" stroke-width="3"/><path d="M34 61q-13 14-8 31m60-31q13 14 8 31" fill="none" stroke="hsl(282 90% 65%)" stroke-width="3" opacity=".85"/>'
   }[k]||'';
   const gear={
     base:`<path d="m82 76 18-35 5 3-14 38-7 4z" fill="hsl(42 28% 76%)" stroke="#fff" stroke-width="2"/><path d="m85 72 9 4m-14 5 10 4" stroke="${gold}" stroke-width="3"/><path d="M22 70q9-8 18 0v21q-9 8-18 0z" fill="hsl(192 32% 47%)" stroke="#c7eaff" stroke-width="2"/>`,
@@ -2517,7 +2556,11 @@ function heroSprite(k,tier){
     sage:`<path d="M20 70q13-10 26 0v23q-13 9-26 0z" fill="hsl(252 44% 47%)" stroke="#fff" stroke-width="2"/><path d="M33 68v28m-9-19 8 5 10-6" fill="none" stroke="${gold}" stroke-width="2"/><path d="M87 93 91 45" stroke="hsl(30 45% 48%)" stroke-width="4"/><circle cx="92" cy="38" r="9" fill="hsl(252 88% 80%)" stroke="#fff" stroke-width="2"/>`,
     chrono:`<circle cx="29" cy="70" r="17" fill="hsl(192 52% 35%)" stroke="${gold}" stroke-width="3"/><circle cx="29" cy="70" r="11" fill="none" stroke="#dffaff" stroke-width="1.5"/><path d="M29 62v8l6 4M91 47v42m-9-33h18l-18 22h18" fill="none" stroke="#fff" stroke-width="3"/><path d="M84 91h14" stroke="${gold}" stroke-width="3"/>`,
     paladin:`<path d="M18 64q12-12 24 0v32q-12 10-24 0z" fill="hsl(42 55% 49%)" stroke="#fff0b6" stroke-width="3"/><path d="M30 69v22m-8-11h16" stroke="#fff" stroke-width="3"/><path d="M88 94 91 38" stroke="hsl(30 45% 46%)" stroke-width="5"/><path d="m91 31 8 12-8 10-8-10z" fill="${gold}" stroke="#fff" stroke-width="2"/>`,
-    priest:`<path d="M89 95 92 36" stroke="hsl(30 45% 47%)" stroke-width="5"/><path d="M92 21q-14 8-8 19 8-2 8-10 4 8 13 8 5-12-13-17z" fill="hsl(142 56% 61%)" stroke="#eafff6" stroke-width="2"/><path d="M18 72q11-10 22 0v18q-11 8-22 0z" fill="hsl(142 42% 44%)" stroke="${gold}" stroke-width="2"/>`
+    priest:`<path d="M89 95 92 36" stroke="hsl(30 45% 47%)" stroke-width="5"/><path d="M92 21q-14 8-8 19 8-2 8-10 4 8 13 8 5-12-13-17z" fill="hsl(142 56% 61%)" stroke="#eafff6" stroke-width="2"/><path d="M18 72q11-10 22 0v18q-11 8-22 0z" fill="hsl(142 42% 44%)" stroke="${gold}" stroke-width="2"/>`,
+    hero:'<path d="m84 91 19-53 7 2-14 55-8 4z" fill="#e6f7ff" stroke="#fff" stroke-width="2"/><path d="m82 78 15 5m-19 0 13 6" stroke="'+gold+'" stroke-width="4"/><path d="m101 38 7-12 4 14z" fill="'+gold+'"/>',
+    tamer:'<path d="M87 92q23-10 16-38-2-10 8-17" fill="none" stroke="hsl(30 54% 68%)" stroke-width="4" stroke-linecap="round"/><path d="M17 88q14-20 21 0m-17-4-5-10m15 10 6-11" fill="none" stroke="hsl(42 85% 67%)" stroke-width="3" stroke-linecap="round"/>',
+    debugger:'<circle cx="27" cy="75" r="16" fill="none" stroke="hsl(42 90% 68%)" stroke-width="5"/><circle cx="27" cy="75" r="9" fill="hsl(8 58% 45%)" opacity=".72"/><path d="m38 87 13 12" stroke="hsl(42 90% 68%)" stroke-width="5" stroke-linecap="round"/>',
+    demon:'<path d="M88 95 92 43" stroke="hsl(282 30% 24%)" stroke-width="6"/><path d="m91 41 10-17 8 5-7 16 8 31-7 15-12-9-9 9-4-15 10-20z" fill="hsl(282 56% 33%)" stroke="hsl(8 82% 68%)" stroke-width="3"/>'
   }[k]||'';
   const tierMark=t>=3?`<path d="M43 55q-15-7-16-20m50 20q15-7 16-20" fill="none" stroke="${gold}" stroke-width="3" stroke-linecap="round"/><circle cx="26" cy="33" r="3" fill="#fff4b5"/><circle cx="94" cy="33" r="3" fill="#fff4b5"/>`:t>=2?`<path d="M43 57 31 45m46 12 12-12" stroke="${gold}" stroke-width="2.5"/>`:'';
   return `<svg viewBox="0 0 120 120" aria-hidden="true" class="hero hero-${k} tier-${t}"><ellipse cx="60" cy="112" rx="32" ry="5" fill="rgba(0,0,0,.4)"/>${halo}${cape}${gear}<path d="M43 94 40 108h14l5-14m7 0 5 14h14l-5-14" fill="hsl(252 24% 20%)" stroke="hsl(252 20% 80%)" stroke-width="2"/><path d="M41 60q19-10 38 0l7 34q-26 12-52 0z" fill="hsl(${col} 56% ${t>=2?48:42}%)" stroke="hsl(${col} 72% 78%)" stroke-width="2"/>${shoulders}${armor}<path d="M42 66 31 82l8 7 12-15m27-8 11 16-8 7-12-15" fill="hsl(30 60% 76%)" stroke="hsl(30 45% 52%)" stroke-width="2"/><circle cx="60" cy="44" r="18" fill="hsl(30 62% 82%)" stroke="hsl(30 45% 56%)" stroke-width="1.5"/><circle cx="53" cy="45" r="2.2" fill="#211b32"/><circle cx="67" cy="45" r="2.2" fill="#211b32"/><path d="M55 53q5 4 10 0" fill="none" stroke="#9c5050" stroke-width="1.8" stroke-linecap="round"/>${headgear}${tierMark}${crown}</svg>`
@@ -2651,11 +2694,11 @@ function bar(v,m){return Math.max(0,v/m*100)+'%'}
 function questDraw(){
   const c=G.cur,q=c.q,m=G.mon;
   app.innerHTML=`
-  <section class="qscene${m.boss?' boss':''}${G.intro?'':' qmini'}" id="qscene" aria-label="バトル">
+  <section class="qscene${m.boss?' boss':''}${G.intro==='隠しボス出現！？'?' secret':''}${G.intro?'':' qmini'}" id="qscene" aria-label="バトル">
     <div class="qs-top"><span class="qs-floor">${G.floor}階</span><span class="qs-name">${esc(m.n)}</span></div>
     <div class="qs-mhp" aria-label="モンスターの HP"><i id="mhp" style="width:${bar(m.hp,m.max)}"></i></div>
     <div class="qs-stage"><div class="qhero-battle" id="qhero" aria-hidden="true">${heroSprite(qCls(G.lv),qTier(G.lv))}</div><div class="qmon" id="qmon">${sprite(m.f,m.h)}</div><div id="qfx"></div>
-      ${G.intro?`<div class="qs-intro">${esc(G.intro)}</div>`:''}</div>
+      ${G.intro?`<div class="qs-intro${G.intro==='隠しボス出現！？'?' secret':''}">${esc(G.intro)}</div>`:''}</div>
     <div class="qs-me">
       <div class="qs-row"><b id="hlv">Lv.${G.lv} ${qTitle(G.lv)}</b><span class="num" id="hhp">HP ${G.hp} / ${G.max}</span>${G.combo>=2?`<span class="combo">🔥 ${G.combo}連続</span>`:''}</div>
       <div class="qs-hp"><i id="hhpb" style="width:${bar(G.hp,G.max)}"></i></div>
@@ -2683,10 +2726,10 @@ function questAct(a){const c=G.cur;if(!c||c.done||G.lock)return;if((G.au[a]||0)>
   if(a==='peek'){const bs=[...document.querySelectorAll('#qopts [data-go]')].filter(b=>+b.dataset.go>=c.q.n&&!b.disabled);if(!bs.length)return;
     shuffle(bs).slice(0,G.peekAll?bs.length:2).forEach(b=>{b.disabled=true;b.classList.add('gone')});sfx('on');questBanner('見やぶり！','まちがいの選択肢を消した','peek','👁️',1100)}
   else if(a==='heal'){if(G.hp>=G.max)return;const v=Math.min(G.max-G.hp,Math.round(G.max*.4));G.hp+=v;sfx('heal');questBanner('ヒール！',`HP が ${v} 回復した`,'heal','💚',1100);questHUD()}
-  else if(a==='smash'){G.smashOn=true;sfx('on');questBanner('強打の力をためた！','次の正解で大きな一撃','smash','💥',1000)}
-  else if(a==='giga'){G.gigaOn=true;sfx('on');questBanner('ギガスラッシュ！','次の正解は必ず会心の一撃','giga','⚡',1000)}
-  else if(a==='bp'){c.stop=true;const bs=[...document.querySelectorAll('#qopts [data-go]')].filter(b=>+b.dataset.go>=c.q.n&&!b.disabled);if(bs.length){const b=shuffle(bs)[0];b.disabled=true;b.classList.add('gone')}sfx('on');questBanner('ブレークポイント！','時間を止めて、まちがいを1つ消した','bp','🔴',1100);const t=document.getElementById('qtime');if(t)t.classList.add('stop')}
-  else if(a==='ally'){const m=G.mon,d=Math.max(1,Math.round(m.max*.3));m.hp=Math.max(0,m.hp-d);sfx('hit');questBanner('なかま呼び！',`仲間のモンスターが ${d} のダメージ`,'ally','🐾',1100);fx(`${d}`,'qdmg',1000);replay(document.getElementById('qmon'),'hit');const mb=document.getElementById('mhp');if(mb)mb.style.width=bar(m.hp,m.max);
+  else if(a==='smash'){G.smashOn=true;sfx('on');questBanner('強打の力をためた！','次の正解で大きな一撃','smash','💥',1000);qfxCharge('smash')}
+  else if(a==='giga'){G.gigaOn=true;sfx('on');questBanner('ギガスラッシュ！','次の正解は必ず会心の一撃','giga','⚡',1000);qfxCharge('giga')}
+  else if(a==='bp'){c.stop=true;const bs=[...document.querySelectorAll('#qopts [data-go]')].filter(b=>+b.dataset.go>=c.q.n&&!b.disabled);if(bs.length){const b=shuffle(bs)[0];b.disabled=true;b.classList.add('gone')}sfx('on');questBanner('ブレークポイント！','時間を止めて、まちがいを1つ消した','bp','🔴',1100);qfxBreakpoint();const t=document.getElementById('qtime');if(t)t.classList.add('stop')}
+  else if(a==='ally'){const m=G.mon,d=Math.max(1,Math.round(m.max*.3));m.hp=Math.max(0,m.hp-d);sfx('hit');questBanner('なかま呼び！',`仲間のモンスターが ${d} のダメージ`,'ally','🐾',1100);qfxAlly();fx(`${d}`,'qdmg',1000);replay(document.getElementById('qmon'),'hit');const mb=document.getElementById('mhp');if(mb)mb.style.width=bar(m.hp,m.max);
     if(m.hp<=0){G.lock=true;c.done=true;clearInterval(G.iv);document.querySelectorAll('#qopts [data-go]').forEach(b=>b.disabled=true);questBig();setTimeout(questKill,700)}}
   else if(a==='stop'){c.stop=true;sfx('on');questBanner('時よ止まれ！','考える時間が止まった','stop','⏱️',1000);const t=document.getElementById('qtime');if(t)t.classList.add('stop')}
   G.au[a]=(G.au[a]||0)+1;questSkills()}
@@ -2702,7 +2745,7 @@ function questBanner(title,detail,kind,icon,ms){
   e.innerHTML=`<span class="qbanner-icon" aria-hidden="true">${esc(icon||'✨')}</span><span class="qbanner-copy"><strong>${esc(title)}</strong><small>${esc(detail||'')}</small></span>`;scene.appendChild(e);
   setTimeout(()=>{if(!e.isConnected)return;if(RM()){e.remove();return}e.classList.add('out');setTimeout(()=>e.remove(),180)},ms||1100);
 }
-function qfxArt(cls,smash){
+function qfxArt(cls,smash,giga){
   const art={
     base:`<path class="cut" d="M26 34 91 91"/><path class="cut cut2" d="M89 30 37 91"/>`,
     war:`<path class="cut" d="M18 48 100 77"/><path class="cut cut2" d="m24 40 64 47"/><path class="ray" d="m29 93 14-12"/>`,
@@ -2713,23 +2756,41 @@ function qfxArt(cls,smash){
     chrono:`<circle class="ring" cx="60" cy="62" r="40"/><circle class="ring" cx="60" cy="62" r="26"/><path class="cut" d="M60 34v28l18 11m-18-42v8m28 23h-8m-20 27v-8m-28-19h8"/>`,
     cleric:`<path class="beam" d="M60 19v84M20 61h80"/><path class="ray" d="m34 35 52 52m0-52L34 87"/><circle class="orb" cx="60" cy="61" r="13"/>`,
     paladin:`<path class="cut" d="m60 21 31 12v29q-2 22-31 39Q31 84 29 62V33z"/><path class="ray" d="M60 36v42m-15-21h30"/><path class="beam" d="m16 92 26-15m62 15L78 77"/>`,
-    priest:`<path class="pillar" d="M53 9h14v39l13 59H40l13-59z"/><path class="beam" d="M42 27h36L69 48H51z"/><path class="ray" d="M25 42 43 53m52-11L77 53M21 77l25-4m53 4-25-4"/><circle class="orb" cx="60" cy="66" r="13"/>`
+    priest:`<path class="pillar" d="M53 9h14v39l13 59H40l13-59z"/><path class="beam" d="M42 27h36L69 48H51z"/><path class="ray" d="M25 42 43 53m52-11L77 53M21 77l25-4m53 4-25-4"/><circle class="orb" cx="60" cy="66" r="13"/>`,
+    hero:`<path class="cut" d="M20 33 95 87"/><path class="cut cut2" d="m86 24 9 7-9 3-4 10-4-12z"/><path class="ray" d="m37 20 3 9m45 62 4 9"/>`,
+    tamer:`<path class="cut" d="M17 29q45 8 71 47t18 20"/><path class="cut cut2" d="m87 70 16 5-5 15"/><path class="ray" d="m33 72 5-8 5 8m-10 5 5-8 5 8m43-17 5-8 5 8"/>`,
+    debugger:`<circle class="ring" cx="60" cy="61" r="34"/><path class="ray" d="M60 13v23m0 50v22M12 61h23m50 0h23"/><path class="cut" d="m34 83 18-22 10 10 22-30"/><circle class="orb" cx="60" cy="61" r="8"/>`,
+    demon:`<path class="cut" d="M20 36q55 0 79 48"/><path class="cut cut2" d="M97 28 34 93"/><path class="ring" d="M35 31q-27 26 0 53m50-53q27 26 0 53"/><path class="ray" d="m60 17 4 12-8 10 10 5-7 11"/>`
   }[cls]||`<path class="cut" d="M26 34 91 91"/>`;
   const ring=smash?'<ellipse class="ring" cx="60" cy="83" rx="43" ry="12"/>':'';
+  const thunder=giga?'<path class="bolt" d="m70 4-29 52h20l-11 60 40-70H67z"/>':'';
   const sparks='<path class="spark" d="m22 25 5 8-9-2z"/><path class="spark" d="m94 27 7-5-2 10z"/><path class="spark" d="m27 91 7-3-4 9z"/><path class="spark" d="m94 90 8 4-9 2z"/>';
-  return `<svg viewBox="0 0 120 120" aria-hidden="true">${ring}${art}${sparks}</svg>`;
+  return `<svg viewBox="0 0 120 120" aria-hidden="true">${ring}${thunder}${art}${sparks}</svg>`;
 }
-function qfxHit({crit,smash,cls,dmg}){
-  const k=['base','war','mage','cleric','sword','berserk','sage','chrono','paladin','priest'].includes(cls)?cls:'base';
+function qfxHit({crit,smash,cls,dmg,giga}){
+  const k=['base','war','mage','cleric','sword','berserk','sage','chrono','paladin','priest','hero','tamer','debugger','demon'].includes(cls)?cls:'base';
   const scene=document.getElementById('qscene');
   if(!RM()){
-    if(scene&&(crit||smash))replay(scene,crit?'crit':'smash');
-    fx(qfxArt(k,smash),`qfx-vfx qfx-${k}${crit?' crit':''}${smash?' smash':''}`,smash?760:650);
+    if(scene&&(crit||smash||giga))replay(scene,crit?'crit':'smash');
+    fx(qfxArt(k,smash,giga),`qfx-vfx qfx-${k}${crit?' crit':''}${smash?' smash':''}${giga?' giga':''}`,giga?800:smash?760:650);
   }
-  const labels=[crit?'会心の一撃！':'',smash?'強打！':''].filter(Boolean).join('・');
-  fx(`${labels?`<small>${labels}</small>`:''}${dmg}`,`qdmg${crit?' crit':''}${smash?' smash':''}${RM()?' still':''}`,1050);
+  const labels=[giga?'ギガスラッシュ！':'',crit?'会心の一撃！':'',smash?'強打！':''].filter(Boolean).join('・');
+  fx(`${labels?`<small>${labels}</small>`:''}${dmg}`,`qdmg${crit?' crit':''}${smash?' smash':''}${giga?' giga':''}${RM()?' still':''}`,1050);
 }
-function qfxCharge(){if(RM())return;fx('<span>力をためる…</span>','qfx-charge',420)}
+function qfxCharge(kind='smash'){
+  if(RM())return;const scene=document.getElementById('qscene');if(!scene)return;
+  scene.querySelectorAll('.qcharge-overlay').forEach(e=>e.remove());
+  const e=document.createElement('div');e.className='qcharge-overlay '+kind;e.setAttribute('aria-hidden','true');
+  e.innerHTML=kind==='giga'?'⚡ ギガスラッシュをためる…':'💥 強打をためる…';scene.appendChild(e);setTimeout(()=>e.remove(),440);
+}
+function qfxAlly(){
+  if(RM())return;const scene=document.getElementById('qscene');if(!scene)return;
+  const pet=MONS.find(m=>m.f==='wisp')||MONS[0],e=document.createElement('div');e.className='qallyfx';e.setAttribute('aria-hidden','true');e.innerHTML=sprite(pet.f,pet.h);scene.appendChild(e);setTimeout(()=>e.remove(),700);
+}
+function qfxBreakpoint(){
+  if(RM())return;const scene=document.getElementById('qscene');if(!scene)return;
+  const e=document.createElement('div');e.className='qbpflash';e.setAttribute('aria-hidden','true');scene.appendChild(e);setTimeout(()=>e.remove(),480);
+}
 function qfxHurt({shield,dmg}){
   if(!RM()){
     if(shield)fx('<svg viewBox="0 0 120 120"><path class="ring" d="M60 15 96 30v30q-3 28-36 45Q27 88 24 60V30z"/><path class="ray" d="M60 34v38m-13-19h26"/></svg>','qfx-vfx qfx-shield',720);
@@ -2755,7 +2816,7 @@ function questAnswer(oi){
     G.ok++;G.combo++;G.maxCombo=Math.max(G.maxCombo,G.combo);
     const giga=!!G.gigaOn;G.gigaOn=false;
     const crit=giga||(G.combo>=3&&Math.random()<G.luck+(G.combo>=6?.15:0)),smash=!!G.smashOn;G.smashOn=false;
-    if(smash)qfxCharge();
+    if(giga||smash)qfxCharge(giga?'giga':'smash');
     const rage=G.rage&&G.hp<=G.max/2?G.rage:1;
     let d=Math.round((26+Math.min(G.combo-1,G.comboCap||6)*4)*G.atk*rage*(crit?(G.critX||1.7):1)*(smash?(G.smashX||2):1)*(giga?1.5:1)*(m.boss&&G.bossX?G.bossX:1)*(.9+Math.random()*.2));
     if(G.drain)G.hp=Math.min(G.max,G.hp+Math.round(Math.min(d,m.hp)*G.drain));
@@ -2765,7 +2826,7 @@ function questAnswer(oi){
     setTimeout(()=>{if(!G||view!=='game')return;
     sfx(crit?'crit':'hit');
     questHeroAction('atk');
-    qfxHit({crit,smash,cls:G.cls||qCls(G.lv),dmg:d});
+    qfxHit({crit,smash,giga,cls:G.cls||qCls(G.lv),dmg:d});
     replay(document.getElementById('qmon'),'hit');
     const mb=document.getElementById('mhp');if(mb)mb.style.width=bar(m.hp,m.max)},wait);
     if(G.combo===5||G.combo%10===0){const n=G.combo;setTimeout(()=>sfx('combo',n),300)}

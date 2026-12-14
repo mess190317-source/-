@@ -24,7 +24,7 @@
 <meta name="apple-mobile-web-app-title" content="DB4ドリル">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&family=BIZ+UDPGothic:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&family=DotGothic16&family=M+PLUS+Rounded+1c:wght@400;700&display=swap">
 <style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;padding:0}[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -36,7 +36,7 @@
   --ok:#1E7A4C; --ok-soft:#E2F2E9; --ng:#C23B22; --ng-soft:#FBE7E2;
   --sheet:#E2483A; --code-bg:#EDF0F6; --shadow:0 1px 2px rgba(27,33,48,.06),0 4px 14px rgba(27,33,48,.05);
   --scrim:rgba(14,18,28,.48);
-  --f-ui:"BIZ UDPGothic","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",sans-serif;
+  --f-ui:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",sans-serif;--f-game:"DotGothic16","M PLUS Rounded 1c","Hiragino Kaku Gothic ProN","Meiryo",sans-serif;
   --f-code:"BIZ UDGothic","Consolas","Menlo","MS Gothic",monospace;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
@@ -83,6 +83,8 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var
 .seg{display:flex;flex-wrap:wrap;gap:8px}
 .seg .chip{min-height:44px;font-size:14px;padding:8px 16px}
 :root.calm *,:root.calm *::before,:root.calm *::after{animation:none!important;transition:none!important}
+/* ゲームの画面だけ RPG 風のドット文字（コードは等幅のまま） */
+body[data-view="game"] #app,body[data-view="game"] #modal,body[data-view="game"] .qdmg{font-family:var(--f-game)}
 /* ゲーム（DB4 クエスト）。バトル画面はライト・ダークどちらでも夜のダンジョン（白い文字） */
 body[data-view="game"] .tabs{display:none}
 .qtitle{background:radial-gradient(ellipse at 50% 120%,var(--hero-mid),var(--hero-start) 70%);color:#fff;border-radius:var(--radius-card);padding:22px 20px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow);text-align:center;align-items:center}
@@ -136,11 +138,66 @@ body[data-view="game"] .tabs{display:none}
 .qscene.qmini{padding:9px 98px 9px 14px;gap:4px;position:sticky;top:62px;z-index:5}
 /* ゲームの問題カードは少しつめて、四択がスマホの画面に入りやすくする（文字は13px以上・ボタンは44px以上） */
 body[data-view="game"] .gq{padding:12px 14px;gap:8px}
-body[data-view="game"] .gq .qtext{font-size:16px;line-height:1.55}
+body[data-view="game"] .gq .qtext{font-size:16px;line-height:1.45}
 body[data-view="game"] .gq .opts{gap:7px}
-body[data-view="game"] .gq .opt{padding:9px 12px;min-height:46px;font-size:15px;line-height:1.45}
+body[data-view="game"] .gq .opt{padding:8px 12px;min-height:46px;font-size:15px;line-height:1.35}
 .qscene.qmini .qs-stage{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:76px;height:76px}
 .qscene.qmini .qmon,.qscene.boss.qmini .qmon{width:72px;height:72px}
+.qhero-battle{position:absolute;left:4%;bottom:0;width:68px;height:68px;z-index:1;transform-origin:50% 100%;filter:drop-shadow(0 3px 5px rgba(0,0,0,.45));pointer-events:none}
+.qhero-battle svg{display:block;width:100%;height:100%;overflow:visible}
+.qhero-battle.atk{animation:qheroAtk .42s cubic-bezier(.2,.8,.25,1)}
+.qhero-battle.hurt{animation:qheroHurt .36s ease-out}
+@keyframes qheroAtk{0%{transform:translateX(0) scale(1)}38%{transform:translateX(20px) scale(1.08,.94)}70%{transform:translateX(11px) scale(.98,1.04)}100%{transform:translateX(0) scale(1)}}
+@keyframes qheroHurt{0%,100%{transform:translateX(0)}30%{transform:translateX(-9px) rotate(-7deg)}65%{transform:translateX(4px) rotate(3deg)}}
+.qscene.qmini .qhero-battle{display:none}
+.qfx-vfx{position:absolute;inset:0;z-index:2;display:grid;place-items:center;pointer-events:none;animation:qfxBurst .62s cubic-bezier(.16,.75,.24,1) forwards}
+.qfx-vfx svg{width:100%;height:100%;overflow:visible}
+.qfx-vfx .cut,.qfx-vfx .beam,.qfx-vfx .ray{fill:none;stroke:var(--fx,#fff);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:180;stroke-dashoffset:180;animation:qfxDraw .38s ease-out forwards}
+.qfx-vfx .cut2{animation-delay:.08s}.qfx-vfx .ring{fill:none;stroke:var(--fx2,#8eeaff);stroke-width:3;transform-box:view-box;transform-origin:50% 50%;animation:qfxRing .55s ease-out forwards}
+.qfx-vfx .orb{fill:var(--fx2,#baf6ff);stroke:#fff;stroke-width:2;transform-box:view-box;transform-origin:50% 50%;animation:qfxOrb .5s ease-out forwards}
+.qfx-vfx .pillar{fill:var(--fx2);opacity:.38;stroke:#fff;stroke-width:2;filter:drop-shadow(0 0 8px var(--fx2));transform-box:view-box;transform-origin:50% 50%;animation:qfxOrb .62s ease-out forwards}
+.qfx-vfx .spark{fill:var(--fx,#fff);stroke:#fff;stroke-width:1;animation:qfxSpark .48s ease-out forwards;transform-origin:center}
+.qfx-vfx.qfx-base{--fx:#fff;--fx2:#a5eaff}.qfx-vfx.qfx-war{--fx:#ffe49a;--fx2:#ff9d70}
+.qfx-vfx.qfx-sword{--fx:#d4f5ff;--fx2:#72dcff}.qfx-vfx.qfx-berserk{--fx:#ffb071;--fx2:#ffdd65}
+.qfx-vfx.qfx-mage{--fx:#e6d5ff;--fx2:#a891ff}.qfx-vfx.qfx-sage{--fx:#f7e8a2;--fx2:#c7f2ff}
+.qfx-vfx.qfx-chrono{--fx:#a4f2ff;--fx2:#72cfff}.qfx-vfx.qfx-cleric{--fx:#e6fff4;--fx2:#9cf2c5}
+.qfx-vfx.qfx-paladin{--fx:#fff0a8;--fx2:#ffd76b}.qfx-vfx.qfx-priest{--fx:#fff;--fx2:#b9ffe1}
+.qfx-vfx.crit{filter:drop-shadow(0 0 10px hsl(42 100% 65%));animation-duration:.72s}
+.qfx-vfx.smash{filter:drop-shadow(0 0 12px hsl(8 100% 65%));animation-duration:.72s}
+.qfx-vfx.qfx-claw{--fx:#ff6478;--fx2:#ffb1a8}.qfx-vfx.qfx-shield{--fx:#fff0a8;--fx2:#82eaff}
+.qfx-vfx.qfx-kill{--fx:#fff1ac;--fx2:#c4f4ff}.qfx-vfx.qfx-kill.boss{animation-duration:.9s;filter:drop-shadow(0 0 16px hsl(42 100% 68%))}
+@keyframes qfxBurst{0%{opacity:0;transform:scale(.72)}22%{opacity:1;transform:scale(1.04)}100%{opacity:0;transform:scale(1.12)}}
+@keyframes qfxDraw{to{stroke-dashoffset:0;opacity:.24}}
+@keyframes qfxRing{0%{transform:scale(.28) rotate(-25deg);opacity:0}35%{opacity:1}100%{transform:scale(1.16) rotate(18deg);opacity:0}}
+@keyframes qfxOrb{0%{transform:scale(.15);opacity:0}35%{transform:scale(1.5);opacity:1}100%{transform:scale(.7);opacity:0}}
+@keyframes qfxSpark{0%{transform:scale(.2);opacity:0}25%{opacity:1}100%{transform:scale(1.5) translateY(-10px);opacity:0}}
+.qfx-charge{position:absolute;inset:0;z-index:2;display:grid;place-items:center;color:#fff3b1;font-size:16px;font-weight:700;text-shadow:0 2px 8px #000;animation:qcharge .38s ease-out forwards;pointer-events:none}
+.qfx-charge::before{content:"";position:absolute;width:54px;height:54px;border:3px solid hsl(42 100% 70%);border-radius:50%;box-shadow:0 0 22px hsl(42 100% 64%);animation:qchargeRing .38s ease-out forwards}
+@keyframes qcharge{0%{opacity:0;transform:scale(.8)}28%{opacity:1;transform:scale(1)}100%{opacity:.2;transform:scale(1.12)}}
+@keyframes qchargeRing{to{transform:scale(1.7);opacity:0}}
+.qscene.crit{animation:qcritShake .24s ease-out}
+.qscene.smash{animation:qsmashShake .28s ease-out}
+@keyframes qcritShake{25%{transform:translateX(-3px)}55%{transform:translateX(3px)}80%{transform:translateX(-1px)}}
+@keyframes qsmashShake{20%{transform:translateY(2px) translateX(-2px)}50%{transform:translateY(-2px) translateX(2px)}80%{transform:translateY(1px)}}
+.qdmg.crit{font-size:44px;color:hsl(42 100% 72%);text-shadow:0 2px 0 hsl(252 46% 11%),0 0 16px hsl(42 100% 58%)}
+.qdmg.smash{font-size:38px;color:hsl(28 100% 74%)}
+.qdmg.still{animation:none!important;opacity:1;transform:translateX(-50%)}
+.qscene::before{content:"";position:absolute;inset:0;z-index:3;opacity:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 42%,rgba(140,0,28,.62) 100%)}
+.qscene.hurt::before{animation:qvignette .42s ease-out}
+@keyframes qvignette{0%{opacity:.9}100%{opacity:0}}
+.qbanner{position:absolute;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 18px;background:linear-gradient(110deg,rgba(32,25,77,.94),rgba(34,88,112,.94));border:1px solid rgba(255,255,255,.7);border-radius:inherit;color:#fff;box-shadow:inset 0 0 28px rgba(190,228,255,.26),0 0 20px rgba(50,34,120,.36);animation:qbannerIn .24s ease-out both;pointer-events:none;text-align:left}
+.qbanner.level,.qbanner.evolve{background:linear-gradient(110deg,rgba(89,55,7,.96),rgba(99,46,122,.96));box-shadow:inset 0 0 30px rgba(255,223,107,.42),0 0 24px rgba(255,205,82,.48)}
+.qbanner.heal,.qbanner.peek,.qbanner.stop{background:linear-gradient(110deg,rgba(31,49,100,.96),rgba(25,105,112,.96))}
+.qbanner.smash{background:linear-gradient(110deg,rgba(110,38,20,.96),rgba(70,32,94,.96))}
+.qbanner.shield{background:linear-gradient(110deg,rgba(84,63,16,.96),rgba(27,88,123,.96))}
+.qbanner-icon{font-size:30px;line-height:1;flex:none;filter:drop-shadow(0 0 8px rgba(255,236,160,.7))}
+.qbanner-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+.qbanner strong{font-size:18px;line-height:1.3;letter-spacing:.02em}
+.qbanner small{font-size:14px;line-height:1.35;color:#f2f5ff}
+.qbanner.out{opacity:0;transform:scale(.97);transition:opacity .18s ease,transform .18s ease}
+@keyframes qbannerIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+.qbanner.still,.qfx-vfx.still,.qfx-charge.still{animation:none!important;opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.qfx-vfx,.qfx-vfx *,.qfx-charge,.qfx-charge::before,.qscene.crit,.qscene.smash,.qscene.hurt::before,.qscene.hurt::after,.qbanner,.qscene .qdmg,.qslash,.qhero-battle.atk,.qhero-battle.hurt{animation:none!important;transition:none!important}.qscene .qdmg{opacity:1;transform:translateX(-50%)}.qfx-vfx.still,.qbanner.still{opacity:1}}
 .qscene.qmini .qs-row{flex-wrap:wrap;row-gap:0}
 .qmon.grow{animation:qgrow .3s ease-out}
 @keyframes qgrow{0%{transform:scale(.55);opacity:.6}100%{transform:none;opacity:1}}
@@ -148,6 +205,14 @@ body[data-view="game"] .gq .opt{padding:9px 12px;min-height:46px;font-size:15px;
 .qs-row .combo{margin-left:auto}
 .gq{display:flex;flex-direction:column;gap:12px}
 .gq .opt[disabled]{opacity:1}
+.gq-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.qacts{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.qact{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:4px 10px;border-radius:999px;border:1px solid var(--badge-border);background:var(--gold-soft);color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.qact b{font-size:13px;background:var(--card);border-radius:999px;padding:0 6px}
+.qact[disabled]{opacity:.55;cursor:default}.qact.on{opacity:1;background:var(--accent);color:#fff;border-color:var(--accent)}.qact.on b{color:var(--ink)}
+.gq .opt.gone{opacity:.28;text-decoration:line-through}
+.qs-tm i.stop{background:hsl(252 90% 80%)}
+.qdmg.heal{color:hsl(142 80% 72%)}
 .qmiss{background:var(--ng-soft);border:1px solid var(--ng);border-radius:12px;padding:10px 12px;font-size:14px}
 .qmiss b{color:var(--ng)}.qmiss p{margin:6px 0 0}
 #qafter{display:flex;flex-direction:column;gap:10px}#qafter:empty{display:none}
@@ -176,6 +241,27 @@ body[data-view="game"] .gq .opt{padding:9px 12px;min-height:46px;font-size:15px;
 .qperks li>span:last-child{display:flex;flex-direction:column;font-size:13px;line-height:1.5}
 .qperks b{font-size:14px}
 .qperks .pi{font-size:20px;width:26px;text-align:center}
+.qp-only{font-style:normal;font-size:13px;font-weight:700;color:var(--accent);margin-left:4px}
+.qh-top{display:flex;gap:12px;align-items:center}
+.qh-hero{width:72px;height:72px;flex:none;border-radius:16px;background:radial-gradient(ellipse at 50% 70%,hsl(252 38% 30%),hsl(252 46% 11%) 75%)}
+.qh-hero svg{width:100%;height:100%}
+.qh-h{font-size:15px;margin:4px 0 0}
+.qtree{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.qt-col{display:flex;flex-direction:column;gap:4px;border:1px solid var(--line);border-radius:12px;padding:8px;font-size:13px;text-align:center}
+.qt-col b{font-size:14px}
+.qt-col span{border-radius:8px;padding:2px 4px;color:var(--sub)}
+.qt-col.on{border-color:var(--badge-border);background:var(--gold-soft)}
+.qt-col.off{opacity:.75}
+.qt-col span.on{background:var(--accent);color:#fff;font-weight:700}
+.qpick{display:flex;flex-direction:column;gap:8px}
+.qpick-b{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer;min-height:44px}
+.qpick-b:hover{border-color:var(--accent)}
+.qp-hero{width:64px;height:64px;flex:none;border-radius:12px;background:radial-gradient(ellipse at 50% 70%,hsl(252 38% 30%),hsl(252 46% 11%) 75%)}
+.qp-hero svg{width:100%;height:100%}
+.qpick-b .tx{display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:1.5}
+.qpick-b .tx b{font-size:16px}
+.qp-sk{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
+.qp-sk i{font-style:normal;font-size:13px;border-radius:999px;padding:1px 8px;background:var(--gold-soft);color:var(--ink)}
 .qdmg small,.qdmg.lv{text-shadow:0 2px 0 hsl(252 46% 11%),0 0 10px #000}
 .qdmg.lv{font-size:28px;color:hsl(42 100% 70%);top:20%;animation-duration:1.8s}.qdmg.lv small{color:#fff;white-space:normal;text-align:center;max-width:300px}
 .qdex{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
@@ -186,7 +272,7 @@ body[data-view="game"] .gq .opt{padding:9px 12px;min-height:46px;font-size:15px;
 .qd b{font-size:13px;line-height:1.35;word-break:auto-phrase}
 .qd span{font-size:13px;color:var(--sub)}
 .qd.boss span{color:var(--gold-ink)}
-@media (prefers-reduced-motion:reduce){.qmon,.qmon.hit,.qmon.atk,.qscene.hurt{animation:none}}
+@media (prefers-reduced-motion:reduce){.qmon,.qmon.hit,.qmon.atk,.qscene.hurt,.qhero-battle{animation:none}}
 .ttl{text-align:center;font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .iconbtn{width:40px;height:40px;border:0;background:transparent;border-radius:10px;display:grid;place-items:center;color:var(--accent)}
 .iconbtn:hover{background:var(--accent-soft)}
@@ -536,7 +622,7 @@ ol.ilist li::before{counter-increment:s;content:counter(s);width:24px;height:24p
 
 <style>
 /* ===== DB4 visual system: shared shell ===== */
-:root{--paper:#F3F5FA;--card:#FFF;--ink:#172033;--sub:#596780;--line:#D8DFEC;--accent:#5647C8;--accent-ink:#FFF;--accent-soft:#ECEAFF;--ok:#087E72;--ok-soft:#DDF5EF;--ng:#C53E54;--ng-soft:#FBE7EB;--sheet:#D95445;--code-bg:#111A2B;--shadow:0 2px 5px rgba(31,42,74,.05),0 14px 36px rgba(43,54,99,.08);--scrim:rgba(14,20,37,.58);--f-ui:"BIZ UDPGothic","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",sans-serif;--f-code:"BIZ UDGothic","SFMono-Regular","Cascadia Code","Consolas",monospace;--radius-card:22px;--radius-control:15px}
+:root{--paper:#F3F5FA;--card:#FFF;--ink:#172033;--sub:#596780;--line:#D8DFEC;--accent:#5647C8;--accent-ink:#FFF;--accent-soft:#ECEAFF;--ok:#087E72;--ok-soft:#DDF5EF;--ng:#C53E54;--ng-soft:#FBE7EB;--sheet:#D95445;--code-bg:#111A2B;--shadow:0 2px 5px rgba(31,42,74,.05),0 14px 36px rgba(43,54,99,.08);--scrim:rgba(14,20,37,.58);--f-ui:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",sans-serif;--f-game:"DotGothic16","M PLUS Rounded 1c","Hiragino Kaku Gothic ProN","Meiryo",sans-serif;--f-code:"BIZ UDGothic","SFMono-Regular","Cascadia Code","Consolas",monospace;--radius-card:22px;--radius-control:15px}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0C1220;--card:#141E30;--ink:#EAF0FC;--sub:#A8B6CE;--line:#293750;--accent:#A99CFF;--accent-ink:#17132F;--accent-soft:#282343;--ok:#63D5BD;--ok-soft:#173C3A;--ng:#FF8292;--ng-soft:#432531;--sheet:#FF7D6D;--code-bg:#080E19;--shadow:0 14px 36px rgba(0,0,0,.24);--scrim:rgba(0,0,0,.72);color-scheme:dark}}
 :root[data-theme="dark"]{--paper:#0C1220;--card:#141E30;--ink:#EAF0FC;--sub:#A8B6CE;--line:#293750;--accent:#A99CFF;--accent-ink:#17132F;--accent-soft:#282343;--ok:#63D5BD;--ok-soft:#173C3A;--ng:#FF8292;--ng-soft:#432531;--sheet:#FF7D6D;--code-bg:#080E19;--shadow:0 14px 36px rgba(0,0,0,.24);--scrim:rgba(0,0,0,.72);color-scheme:dark}
 html{background:var(--paper);scroll-behavior:smooth}body{background:var(--paper);font-size:16px;line-height:1.68;letter-spacing:.005em}.wrap{max-width:760px;padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
@@ -605,7 +691,7 @@ pre.code code,.qsql code,.code.tk code,.points .a code.nb code{color:inherit!imp
   --ng:hsl(8 62% 40%);--ng-soft:hsl(8 60% 95%);--ng-ink:hsl(0 0% 100%);
   --sheet:hsl(8 74% 50%);--code-bg:hsl(252 32% 12%);--code-ink:hsl(252 28% 96%);
   --shadow:0 2px 5px hsla(252,40%,20%,.06),0 14px 36px hsla(252,45%,25%,.09);--scrim:hsla(252,35%,8%,.62);
-  --f-ui:"BIZ UDPGothic","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",sans-serif;--f-code:"BIZ UDGothic","SFMono-Regular","Cascadia Code","Consolas",monospace;--radius-card:22px;--radius-control:15px
+  --f-ui:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",sans-serif;--f-game:"DotGothic16","M PLUS Rounded 1c","Hiragino Kaku Gothic ProN","Meiryo",sans-serif;--f-code:"BIZ UDGothic","SFMono-Regular","Cascadia Code","Consolas",monospace;--radius-card:22px;--radius-control:15px
 }
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --paper:hsl(252 32% 8%);--card:hsl(252 30% 13%);--ink:hsl(252 25% 95%);--sub:hsl(252 17% 74%);--line:hsl(252 23% 27%);
@@ -1292,7 +1378,7 @@ R(19,10,`CommandBuilder の GetUpdateCommand() メソッドは、どんな情報
   公開ページ（github.io）では version.json を見て、新しい版があれば
   問題を解いていないタイミングでローディング画面を出して自動で読み直す。
   版を上げるときは APP_VER と version.json を同じ値にする。 */
-const APP_VER='2026-12-14.3';
+const APP_VER='2026-12-14.4';
 let UPD=null;
 const SAFE_VIEWS=['home','lessons','lesson','gram','test','record','setup'];
 const isPages=/\.github\.io$/.test(location.hostname);
@@ -1319,6 +1405,7 @@ setInterval(checkUpdate,5*60*1000);
 
 /* ===== お知らせ（アップデート内容）。新しいものを上に足す ===== */
 const NEWS=[
+ {v:'2026-12-14.4',d:'12月14日',t:'DB4 クエストで進化できるようになりました',items:['Lv.3 で「戦士・魔法使い・僧侶」、Lv.8 でさらに2つの道（剣士・狂戦士／賢者・時の魔導士／聖騎士・大神官）からえらんで進化します。Lv.12・16 で名前と見た目がもっと強くなります','えらんだ道でしかおぼえない特技があります。バトル中に押して使う【わざ】（見やぶり・ヒール・強打・時よ止まれ）も','主人公が登場して、職業ごとに攻撃のしかたが変わります。会心・強打・たおしたときの演出もパワーアップ','文字を変えました：アプリ全体はまるい字、ゲームはRPG風のドット文字です','進化はタイトル画面の「進化をえらびなおす」で、いつでもやりなおせます']},
  {v:'2026-12-14.3',d:'12月14日',t:'DB4 クエストが遊びやすくなりました',items:['答えを選ぶあいだは、モンスターが上の小さいバーになって、四択がぜんぶ画面に入るようにしました','答えを選ぶと、モンスターが大きく出てきて、攻撃のようすが見えます','新しい階に入ったときは、まずモンスターを大きく見せてから問題になります（そのあいだ時間はへりません）']},
  {v:'2026-12-14.2',d:'12月14日',t:'カルテの問題を1問だけで分かるようにしました',items:['「問1のオブジェクトを〜」のように、前の問題を覚えていないと解けない問題を26問直しました','かわりに「BindingManagerBase オブジェクトを〜」のように、何のことか問題文に書くようにしました','答えは変わっていません。今までの記録もそのまま残ります']},
  {v:'2026-12-14.1',d:'12月14日',t:'DB4 クエストにレベルが反映されるようになりました',items:['アプリのレベルが、そのまま勇者のレベルになります。レベルが高いほど HP と攻撃力が上がります','レベルに合わせて「見習い → 戦士 → 騎士 → 勇者 → 英雄 → 伝説の勇者」と称号が変わります','Lv.3・5・7・10・13・16 で特技をおぼえます（ふっかつ など）','ゲーム中にレベルが上がると、その場で HP 全回復！ ふだんの勉強の XP もちゃんと役に立ちます']},
@@ -2293,16 +2380,103 @@ const REWARDS=[
  {id:'life',i:'❤️',n:'命の実',d:'最大HP +25（その分回復）',ok:()=>true,f:()=>{G.max+=25;G.hp+=25}},
  {id:'crit',i:'🍀',n:'幸運のお守り',d:'会心の一撃が出やすくなる',ok:()=>G.luck<.5,f:()=>{G.luck+=.15}}
 ];
-/* アプリのレベル（XP）がそのまま勇者のレベル。レベルが上がると強くなり、特技もふえる */
-const QPERKS=[
- {lv:3,i:'🃏',n:'目利き',d:'パワーアップの候補が4つになる',f:g=>{g.choices=4}},
- {lv:5,i:'🍀',n:'幸運',d:'会心の一撃が出やすい',f:g=>{g.luck+=.1}},
- {lv:7,i:'🛡️',n:'鉄の守り',d:'受けるダメージ -10%',f:g=>{g.def=Math.min(.6,g.def+.1)}},
- {lv:10,i:'⏳',n:'落ち着き',d:'考える時間 +5秒',f:g=>{g.qt+=5}},
- {lv:13,i:'✨',n:'ふっかつ',d:'HPが0になっても、1回だけ半分で立ち上がる',f:g=>{g.revive++}},
- {lv:16,i:'⚔️',n:'達人',d:'攻撃力 +20%',f:g=>{g.atk+=.2}}];
-const QTITLES=[[1,'見習い'],[3,'戦士'],[5,'騎士'],[8,'勇者'],[12,'英雄'],[16,'伝説の勇者']];
-const qTitle=lv=>QTITLES.filter(t=>lv>=t[0]).pop()[1];
+/* アプリのレベル（XP）がそのまま勇者のレベル。レベルが上がると強くなり、特技もふえる。
+  進化（転職）：Lv.3 で1回目（戦士・魔法使い・僧侶）、Lv.8 で2回目（それぞれ2つ）の分かれ道。
+  名前は Lv.12・Lv.16 でさらに変わる。特技の多くは、その道を選んだときだけおぼえる。
+  えらんだ道は S.quest.c1 / S.quest.c2 に保存（タイトル画面でえらびなおせる）。 */
+const QCLS={
+ war:{i:'⚔️',n:'戦士',lv:3,d:'攻撃が得意。正解をかさねて一気にたおす'},
+ mage:{i:'🔮',n:'魔法使い',lv:3,d:'知恵で戦う。まちがいの選択肢を消せる'},
+ cleric:{i:'✨',n:'僧侶',lv:3,d:'守りと回復が得意。長く生き残る'},
+ sword:{up:'war',i:'🗡️',n:'剣士',ns:['剣豪','剣聖'],lv:8,d:'連続正解と会心の一撃で大ダメージ'},
+ berserk:{up:'war',i:'🪓',n:'狂戦士',ns:['鬼神','破壊神'],lv:8,d:'攻撃力がとても高い。ピンチになるほど強い（受けるダメージは少しふえる）'},
+ sage:{up:'mage',i:'📘',n:'賢者',ns:['大賢者','知の王'],lv:8,d:'見やぶりがふえ、正解するとHPも回復する'},
+ chrono:{up:'mage',i:'⏱️',n:'時の魔導士',ns:['クロノマスター','時の神'],lv:8,d:'時間をあやつる。時間を止めてじっくり考えられる'},
+ paladin:{up:'cleric',i:'🛡️',n:'聖騎士',ns:['守護騎士','不落の聖騎士'],lv:8,d:'かたい守り。各階の最初のまちがいはダメージ0'},
+ priest:{up:'cleric',i:'🕊️',n:'大神官',ns:['ハイプリースト','奇跡の使い手'],lv:8,d:'回復の達人。ヒールがふえ、たおれても立ち上がる'}};
+/* c があるものは、その道を選んだときだけ。a は【わざ】（バトル中に押して使う。回数は各階でもどる） */
+const QSK=[
+ {lv:5,i:'🃏',n:'目利き',d:'パワーアップの候補が4つになる',f:g=>{g.choices=4}},
+ {c:'war',lv:3,i:'💪',n:'力じまん',d:'攻撃力 +15%',f:g=>{g.atk+=.15}},
+ {c:'war',lv:3,i:'💥',n:'強打',a:'smash',d:'【わざ】次の正解のダメージが2倍（各階1回）',f:g=>{g.ap.smash=(g.ap.smash||0)+1}},
+ {c:'mage',lv:3,i:'⏳',n:'集中',d:'考える時間 +5秒',f:g=>{g.qt+=5}},
+ {c:'mage',lv:3,i:'👁️',n:'見やぶり',a:'peek',d:'【わざ】まちがいの選択肢を2つ消す（各階1回）',f:g=>{g.ap.peek=(g.ap.peek||0)+1}},
+ {c:'cleric',lv:3,i:'🙏',n:'祈りの守り',d:'受けるダメージ -10%',f:g=>{g.def=Math.min(.6,g.def+.1)}},
+ {c:'cleric',lv:3,i:'💚',n:'ヒール',a:'heal',d:'【わざ】HPを最大HPの40%回復（各階1回）',f:g=>{g.ap.heal=(g.ap.heal||0)+1}},
+ {c:'sword',lv:8,i:'🌀',n:'連続斬り',d:'連続正解のボーナスが大きくなり、会心も出やすい',f:g=>{g.comboCap=10;g.luck+=.1}},
+ {c:'sword',lv:12,i:'⚔️',n:'剣豪の腕',d:'攻撃力 +20%',f:g=>{g.atk+=.2}},
+ {c:'sword',lv:16,i:'🌟',n:'奥義・一閃',d:'会心の一撃のダメージが 1.7倍 → 2.5倍',f:g=>{g.critX=2.5}},
+ {c:'berserk',lv:8,i:'🔥',n:'いかり',d:'HPが半分以下のとき、攻撃力 1.8倍',f:g=>{g.rage=1.8}},
+ {c:'berserk',lv:8,i:'🩸',n:'捨て身',d:'攻撃力 +30%（受けるダメージ +10%）',f:g=>{g.atk+=.3;g.def-=.1}},
+ {c:'berserk',lv:12,i:'👹',n:'鬼の連打',d:'強打が各階2回になる',f:g=>{g.ap.smash=(g.ap.smash||0)+1}},
+ {c:'berserk',lv:16,i:'☄️',n:'破壊の一撃',d:'強打のダメージが 2倍 → 3倍',f:g=>{g.smashX=3}},
+ {c:'sage',lv:8,i:'💡',n:'ひらめき',d:'正解するとHPが5回復',f:g=>{g.regen=(g.regen||0)+5}},
+ {c:'sage',lv:12,i:'🔭',n:'千里眼',d:'見やぶりが各階2回になる',f:g=>{g.ap.peek=(g.ap.peek||0)+1}},
+ {c:'sage',lv:16,i:'📚',n:'全知',d:'見やぶりで、まちがいの選択肢を全部消す',f:g=>{g.peekAll=1}},
+ {c:'chrono',lv:8,i:'⏸️',n:'時よ止まれ',a:'stop',d:'【わざ】この問題の時間を止める（各階2回）',f:g=>{g.ap.stop=(g.ap.stop||0)+2}},
+ {c:'chrono',lv:12,i:'⌛',n:'時のゆとり',d:'考える時間 +5秒',f:g=>{g.qt+=5}},
+ {c:'chrono',lv:16,i:'🌌',n:'時の支配',d:'時よ止まれが各階3回、考える時間 +5秒',f:g=>{g.ap.stop=(g.ap.stop||0)+1;g.qt+=5}},
+ {c:'paladin',lv:8,i:'🔰',n:'聖なる盾',d:'各階で最初のまちがいは、ダメージ0',f:g=>{g.shield=1}},
+ {c:'paladin',lv:12,i:'🏰',n:'鉄壁',d:'受けるダメージ -15%',f:g=>{g.def=Math.min(.6,g.def+.15)}},
+ {c:'paladin',lv:16,i:'💎',n:'不落',d:'最大HP +50',f:g=>{g.max+=50;g.hp+=50}},
+ {c:'priest',lv:8,i:'💖',n:'ヒールの達人',d:'ヒールが各階2回になる',f:g=>{g.ap.heal=(g.ap.heal||0)+1}},
+ {c:'priest',lv:8,i:'✨',n:'ふっかつ',d:'HPが0になっても、1回だけ半分で立ち上がる',f:g=>{g.revive++}},
+ {c:'priest',lv:12,i:'🌿',n:'祝福',d:'正解するとHPが4回復',f:g=>{g.regen=(g.regen||0)+4}},
+ {c:'priest',lv:16,i:'🌈',n:'奇跡',d:'ふっかつが2回になる',f:g=>{g.revive++}}];
+const QACT={smash:'強打',peek:'見やぶり',heal:'ヒール',stop:'時よ止まれ'};
+const qPath=()=>{const d=S.quest||{};return [d.c1,d.c2].filter(Boolean)};
+const qHas=(s,lv,p)=>s.lv<=lv&&(!s.c||(p||qPath()).includes(s.c));
+/* 今の職業（見た目もこれで変わる）：見習い → 1回目の職業 → 2回目の職業 → Lv.12・16 で名前が変わる */
+function qCls(lv){const [c1,c2]=qPath();if(c2&&lv>=8)return c2;if(c1&&lv>=3)return c1;return 'base'}
+function qTier(lv){return lv>=16?3:lv>=12?2:lv>=8?1:0}
+function qTitle(lv){const k=qCls(lv),c=QCLS[k];if(!c)return '見習い';if(c.ns&&lv>=16)return c.ns[1];if(c.ns&&lv>=12)return c.ns[0];return c.n}
+/* 分かれ道で、まだえらんでいないもの（なければ null） */
+function qNeedPick(lv){const [c1,c2]=qPath();if(lv>=3&&!c1)return 1;if(lv>=8&&!c2)return 2;return null}
+function qPick(step,done){
+  const [c1]=qPath(),keys=Object.keys(QCLS).filter(k=>step===1?!QCLS[k].up:QCLS[k].up===c1);
+  modal(`<h2>${step===1?'進化の時！ 道をえらぼう':'2回目の進化！ さらに道をえらぼう'}</h2>
+    <p class="muted" style="margin:0 0 10px">えらんだ道でしか、おぼえられない特技があります（あとでタイトル画面からえらびなおせます）。</p>
+    <div class="qpick">${keys.map(k=>{const c=QCLS[k],sk=QSK.filter(s=>s.c===k);return `<button class="qpick-b" data-cls="${k}"><span class="qp-hero" aria-hidden="true">${heroSprite(k,step===1?0:1)}</span><span class="tx"><b>${c.i} ${c.n}</b><span>${c.d}</span><span class="qp-sk">${sk.map(s=>`<i>${s.i} ${s.n}</i>`).join('')}</span></span></button>`}).join('')}</div>`,()=>{
+    document.querySelectorAll('[data-cls]').forEach(b=>b.onclick=()=>{const d=qdex();d[step===1?'c1':'c2']=b.dataset.cls;if(step===1)delete d.c2;save();closeModal();sfx('levelup');done&&done(b.dataset.cls)});
+  });
+  const o=document.getElementById('ovl');if(o)o.onclick=null; /* 外をタップしても閉じない（えらぶまで進まない） */
+}
+/* 主人公の絵（職業と段階で変わる）。tier 0=なりたて 1=Lv.8〜 2=Lv.12〜 3=Lv.16〜 */
+function heroSprite(k,tier){
+  const hue={base:222,war:8,mage:252,cleric:142,sword:192,berserk:8,sage:252,chrono:192,paladin:42,priest:142};
+  const col=hue[k]??222,t=Math.max(0,Math.min(3,Number(tier)||0)),gold='hsl(42 96% 62%)';
+  const cape=t>=1?`<path d="M42 58 31 67l5 38q24 9 48 0l5-38-11-9-18 9z" fill="hsl(${col} 56% ${t>=2?34:28}%)" stroke="hsl(${col} 70% 72%)" stroke-width="2"/>`:'';
+  const halo=t>=2?`<circle cx="60" cy="61" r="48" fill="none" stroke="hsl(${col} 88% 76%)" stroke-width="2" opacity=".68"/><circle cx="60" cy="61" r="42" fill="hsl(${col} 85% 72%)" opacity=".12"/>`:'';
+  const shoulders=t>=1?`<path d="m41 61-13 4 5 13 13-3m33-14 13 4-5 13-13-3" fill="hsl(${col} 65% 58%)" stroke="hsl(${col} 88% 82%)" stroke-width="2"/>`:'';
+  const armor=t>=2?`<path d="m48 66 12 6 12-6 5 25-17 8-17-8z" fill="hsl(${col} 48% 68%)" stroke="hsl(${col} 70% 88%)" stroke-width="2"/><path d="m60 74 5 6-5 7-5-7z" fill="${gold}"/>`:'';
+  const crown=t>=3?`<path d="m46 29 2-13 10 8 7-12 7 16 5-8 1 13q-16 8-32 0z" fill="${gold}" stroke="#fff0ac" stroke-width="2"/><circle cx="62" cy="27" r="3" fill="#fff"/>`:'';
+  const headgear={
+    base:`<path d="M43 37q2-16 17-16t17 16q-17-8-34 0" fill="hsl(${col} 48% 36%)"/>`,
+    war:`<path d="M40 39q0-21 20-21t20 21l-8-5-12 5-12-5z" fill="hsl(${col} 56% 42%)" stroke="hsl(${col} 75% 76%)" stroke-width="2"/><path d="M51 22 60 13l9 9m-9 7v9" fill="none" stroke="${gold}" stroke-width="3"/>`,
+    mage:`<path d="m39 37 8-8 3-21 11 12 12-13 3 22 6 8q-21-8-43 0z" fill="hsl(${col} 54% 38%)" stroke="hsl(${col} 86% 78%)" stroke-width="2"/><path d="M49 30q11 5 22 0" fill="none" stroke="${gold}" stroke-width="3"/>`,
+    cleric:`<path d="M41 36q5-17 19-17t19 17l-8 3-11-6-11 6z" fill="hsl(${col} 43% 46%)" stroke="${gold}" stroke-width="2"/><path d="M60 21v14m-6-7h12" stroke="#fff4c2" stroke-width="3"/>`,
+    sword:`<path d="M41 34q19-17 38 0l-3 6q-16-8-32 0z" fill="hsl(${col} 58% 42%)" stroke="${gold}" stroke-width="2"/><path d="M47 31q13 5 26 0" stroke="#fff" stroke-width="2"/>`,
+    berserk:`<path d="M39 37q1-23 21-23t21 23l-8-4-6-12-7 10-7-10-6 12z" fill="hsl(${col} 56% 35%)" stroke="hsl(8 90% 76%)" stroke-width="2"/><path d="m43 22-8-9m42 9 8-9" stroke="${gold}" stroke-width="4"/>`,
+    sage:`<path d="M42 36q2-19 18-19t18 19l-7-3-11 3-11-3z" fill="hsl(${col} 48% 44%)" stroke="${gold}" stroke-width="2"/><path d="M50 27h20" stroke="#fff" stroke-width="2"/>`,
+    chrono:`<path d="M43 32q1-16 17-16t17 16l-8 5-9-5-9 5z" fill="hsl(${col} 55% 38%)" stroke="hsl(192 90% 78%)" stroke-width="2"/><circle cx="60" cy="27" r="7" fill="none" stroke="${gold}" stroke-width="2"/><path d="M60 22v5l4 2" fill="none" stroke="#fff" stroke-width="1.5"/>`,
+    paladin:`<path d="M40 38V28q2-15 20-15t20 15v10l-8-5-12 5-12-5z" fill="hsl(${col} 47% 46%)" stroke="${gold}" stroke-width="2"/><path d="M60 17v19m-8-9h16" stroke="#fff4c2" stroke-width="3"/>`,
+    priest:`<path d="M40 36q4-20 20-20t20 20l-9-4-11 5-11-5z" fill="hsl(${col} 50% 42%)" stroke="#e7fff4" stroke-width="2"/><path d="M60 20v15m-7-7h14" stroke="${gold}" stroke-width="3"/>`
+  }[k]||'';
+  const gear={
+    base:`<path d="m82 76 18-35 5 3-14 38-7 4z" fill="hsl(42 28% 76%)" stroke="#fff" stroke-width="2"/><path d="m85 72 9 4m-14 5 10 4" stroke="${gold}" stroke-width="3"/><path d="M22 70q9-8 18 0v21q-9 8-18 0z" fill="hsl(192 32% 47%)" stroke="#c7eaff" stroke-width="2"/>`,
+    war:`<path d="m84 80 21-42 4 3-15 45-8 3z" fill="hsl(210 18% 82%)" stroke="#fff" stroke-width="2"/><path d="M84 73 98 78m-18 0 12 5" stroke="${gold}" stroke-width="3"/><path d="M18 68q11-10 22 0v25q-11 9-22 0z" fill="hsl(${col} 55% 42%)" stroke="${gold}" stroke-width="2"/><path d="M30 72v17m-7-9h14" stroke="#fff" stroke-width="2"/>`,
+    mage:`<path d="M85 92 91 31" stroke="hsl(30 43% 46%)" stroke-width="5"/><path d="M91 39q-15-5-10-17 13-2 16 9 3-11 15-8 1 14-14 18z" fill="hsl(${col} 72% 68%)" stroke="#e5d9ff" stroke-width="2"/><circle cx="91" cy="28" r="7" fill="hsl(252 90% 88%)"/>`,
+    cleric:`<path d="M88 95 92 32" stroke="hsl(30 45% 48%)" stroke-width="5"/><circle cx="92" cy="27" r="11" fill="none" stroke="${gold}" stroke-width="3"/><path d="M92 14v6m-13 7h6m14 0h6" stroke="#fff4c2" stroke-width="3"/><path d="M19 74q8-10 17 0v15q-9 7-17 0z" fill="hsl(${col} 50% 54%)" stroke="#eafff6" stroke-width="2"/>`,
+    sword:`<path d="M28 79 17 38l5-2 17 40-6 5zM86 79l17-42 5 2-11 43-8 1z" fill="hsl(192 18% 85%)" stroke="#fff" stroke-width="2"/><path d="m24 53 9-4m59 4 9 4" stroke="${gold}" stroke-width="3"/>`,
+    berserk:`<path d="m24 89 7-47" stroke="hsl(30 45% 42%)" stroke-width="6"/><path d="M28 48q-22-23-7-31 11 0 12 16 5-18 19-13 7 12-17 31z" fill="hsl(8 66% 54%)" stroke="${gold}" stroke-width="3"/><path d="m30 53 15 4" stroke="#ffe2a1" stroke-width="2"/>`,
+    sage:`<path d="M20 70q13-10 26 0v23q-13 9-26 0z" fill="hsl(252 44% 47%)" stroke="#fff" stroke-width="2"/><path d="M33 68v28m-9-19 8 5 10-6" fill="none" stroke="${gold}" stroke-width="2"/><path d="M87 93 91 45" stroke="hsl(30 45% 48%)" stroke-width="4"/><circle cx="92" cy="38" r="9" fill="hsl(252 88% 80%)" stroke="#fff" stroke-width="2"/>`,
+    chrono:`<circle cx="29" cy="70" r="17" fill="hsl(192 52% 35%)" stroke="${gold}" stroke-width="3"/><circle cx="29" cy="70" r="11" fill="none" stroke="#dffaff" stroke-width="1.5"/><path d="M29 62v8l6 4M91 47v42m-9-33h18l-18 22h18" fill="none" stroke="#fff" stroke-width="3"/><path d="M84 91h14" stroke="${gold}" stroke-width="3"/>`,
+    paladin:`<path d="M18 64q12-12 24 0v32q-12 10-24 0z" fill="hsl(42 55% 49%)" stroke="#fff0b6" stroke-width="3"/><path d="M30 69v22m-8-11h16" stroke="#fff" stroke-width="3"/><path d="M88 94 91 38" stroke="hsl(30 45% 46%)" stroke-width="5"/><path d="m91 31 8 12-8 10-8-10z" fill="${gold}" stroke="#fff" stroke-width="2"/>`,
+    priest:`<path d="M89 95 92 36" stroke="hsl(30 45% 47%)" stroke-width="5"/><path d="M92 21q-14 8-8 19 8-2 8-10 4 8 13 8 5-12-13-17z" fill="hsl(142 56% 61%)" stroke="#eafff6" stroke-width="2"/><path d="M18 72q11-10 22 0v18q-11 8-22 0z" fill="hsl(142 42% 44%)" stroke="${gold}" stroke-width="2"/>`
+  }[k]||'';
+  const tierMark=t>=3?`<path d="M43 55q-15-7-16-20m50 20q15-7 16-20" fill="none" stroke="${gold}" stroke-width="3" stroke-linecap="round"/><circle cx="26" cy="33" r="3" fill="#fff4b5"/><circle cx="94" cy="33" r="3" fill="#fff4b5"/>`:t>=2?`<path d="M43 57 31 45m46 12 12-12" stroke="${gold}" stroke-width="2.5"/>`:'';
+  return `<svg viewBox="0 0 120 120" aria-hidden="true" class="hero hero-${k} tier-${t}"><ellipse cx="60" cy="112" rx="32" ry="5" fill="rgba(0,0,0,.4)"/>${halo}${cape}${gear}<path d="M43 94 40 108h14l5-14m7 0 5 14h14l-5-14" fill="hsl(252 24% 20%)" stroke="hsl(252 20% 80%)" stroke-width="2"/><path d="M41 60q19-10 38 0l7 34q-26 12-52 0z" fill="hsl(${col} 56% ${t>=2?48:42}%)" stroke="hsl(${col} 72% 78%)" stroke-width="2"/>${shoulders}${armor}<path d="M42 66 31 82l8 7 12-15m27-8 11 16-8 7-12-15" fill="hsl(30 60% 76%)" stroke="hsl(30 45% 52%)" stroke-width="2"/><circle cx="60" cy="44" r="18" fill="hsl(30 62% 82%)" stroke="hsl(30 45% 56%)" stroke-width="1.5"/><circle cx="53" cy="45" r="2.2" fill="#211b32"/><circle cx="67" cy="45" r="2.2" fill="#211b32"/><path d="M55 53q5 4 10 0" fill="none" stroke="#9c5050" stroke-width="1.8" stroke-linecap="round"/>${headgear}${tierMark}${crown}</svg>`
+}
 const qHPof=lv=>QHP+(lv-1)*8,qATKof=lv=>1+(lv-1)*.05;
 function questGain(n){
   if(!n||!G)return;const b=levelOf(S.xp).lv;S.xp=(S.xp||0)+n;G.xp+=n;save();
@@ -2310,11 +2484,15 @@ function questGain(n){
 }
 function questLevelUp(b,a){
   G.max+=qHPof(a)-qHPof(b);G.atk+=qATKof(a)-qATKof(b);G.hp=G.max;G.lv=a;
-  const np=QPERKS.filter(p=>p.lv>b&&p.lv<=a);np.forEach(p=>p.f(G));
+  const p=qPath(),np=QSK.filter(s=>s.lv>b&&s.lv<=a&&qHas(s,a,p));np.forEach(s=>s.f(G));
   setTimeout(()=>{if(!G||view!=='game')return;sfx('levelup');
-    fx(`<small>${np.length?`特技「${np.map(p=>p.n).join('・')}」をおぼえた！`:'HP 全回復！'}</small>Lv.${a} UP!`,'qdmg lv',1800);
-    questHUD()},700);
+    questBanner(`Lv.${a} UP!`,np.length?`特技「${np.map(s=>s.n).join('・')}」をおぼえた！`:'HP 全回復！','level','🌟',1800);
+    questHUD();
+    const st=qNeedPick(a);if(st)setTimeout(()=>{if(!G||view!=='game')return;qPick(st,k=>{qLearn(k,a);questHUD();questSkills();if(G.last)G.last=performance.now()})},1300)},700);
 }
+/* 進化したとき、その道の特技（今のレベルまで）をおぼえる */
+function qLearn(k,lv){const ns=QSK.filter(s=>s.c===k&&s.lv<=lv);ns.forEach(s=>s.f(G));G.cls=qCls(lv);
+  if(ns.length)setTimeout(()=>{if(!G||view!=='game')return;questBanner(`${QCLS[k].n}に進化！`,`${ns.map(s=>s.n).join('・')} をおぼえた！`,'evolve',QCLS[k].i,1800)},200)}
 function questHUD(){const hb=document.getElementById('hhpb'),ht=document.getElementById('hhp'),hl=document.getElementById('hlv');
   if(hb)hb.style.width=bar(G.hp,G.max);if(ht)ht.textContent=`HP ${G.hp} / ${G.max}`;if(hl)hl.textContent=`Lv.${G.lv} ${qTitle(G.lv)}`}
 function qdex(){const g=S.quest||(S.quest={best:0,plays:0,kills:0});if(!g.seen)g.seen={};return g}
@@ -2340,13 +2518,21 @@ function questTitle(){
     <div class="gbest"><span>最高 ${g.best||0}階</span><span>たおした数 ${g.kills||0}</span></div>
     <button class="btn primary" id="gstart" ${n?'':'disabled'}>冒険に出る ›</button>
   </section>
-  ${(()=>{const L=levelOf(S.xp||0),lv=L.lv,nx=QPERKS.find(p=>p.lv>lv);return `<section class="card qhero">
-    <div class="row between" style="align-items:baseline"><h2 style="font-size:17px;margin:0">あなたの強さ</h2><span class="qlv">Lv.${lv} ${qTitle(lv)}</span></div>
-    <div class="lv-bar" aria-hidden="true"><i style="width:${L.rest/L.need*100}%"></i></div>
-    <p class="small muted" style="margin:0">次のレベルまで あと ${L.need-L.rest} XP（ふだんの勉強でもゲームでもたまる）</p>
-    <div class="gstats"><div><b class="num">${qHPof(lv)}</b><span>最大HP</span></div><div><b class="num">×${qATKof(lv).toFixed(2)}</b><span>攻撃力</span></div><div><b class="num">${QPERKS.filter(p=>p.lv<=lv).length}/${QPERKS.length}</b><span>特技</span></div></div>
-    <ul class="qperks">${QPERKS.map(p=>`<li class="${p.lv<=lv?'on':''}"><span class="pi">${p.lv<=lv?p.i:'🔒'}</span><span><b>Lv.${p.lv} ${p.n}</b><span>${p.d}</span></span></li>`).join('')}</ul>
+  ${(()=>{const L=levelOf(S.xp||0),lv=L.lv,p=qPath(),k=qCls(lv),mine=QSK.filter(s=>!s.c||p.includes(s.c)),nx=mine.filter(s=>s.lv>lv).sort((a,b)=>a.lv-b.lv)[0],need=qNeedPick(lv);return `<section class="card qhero">
+    <div class="qh-top"><span class="qh-hero" aria-hidden="true">${heroSprite(k,qTier(lv))}</span><div style="flex:1;min-width:0">
+      <div class="row between" style="align-items:baseline"><h2 style="font-size:17px;margin:0">あなたの強さ</h2><span class="qlv">Lv.${lv} ${qTitle(lv)}</span></div>
+      <div class="lv-bar" aria-hidden="true"><i style="width:${L.rest/L.need*100}%"></i></div>
+      <p class="small muted" style="margin:0">次のレベルまで あと ${L.need-L.rest} XP（ふだんの勉強でもゲームでもたまる）</p></div></div>
+    <div class="gstats"><div><b class="num">${qHPof(lv)}</b><span>最大HP</span></div><div><b class="num">×${qATKof(lv).toFixed(2)}</b><span>攻撃力</span></div><div><b class="num">${mine.filter(s=>s.lv<=lv).length}</b><span>特技</span></div></div>
+    ${need?`<button class="btn primary" id="gpick">${need===1?'Lv.3 になった！ 進化の道をえらぶ ›':'Lv.8 になった！ 2回目の進化をえらぶ ›'}</button>`:''}
+    <h3 class="qh-h">進化の道</h3>
+    <div class="qtree">${['war','mage','cleric'].map(c1=>`<div class="qt-col${p[0]===c1?' on':p[0]?' off':''}"><b>${QCLS[c1].i} ${QCLS[c1].n}</b>${Object.keys(QCLS).filter(x=>QCLS[x].up===c1).map(c2=>`<span class="${p[1]===c2?'on':''}">${QCLS[c2].i} ${QCLS[c2].n}</span>`).join('')}</div>`).join('')}</div>
+    <p class="small muted" style="margin:0">Lv.3 で1回目、Lv.8 で2回目の進化。Lv.12・Lv.16 で名前と見た目が強くなる。</p>
+    <h3 class="qh-h">特技</h3>
+    <ul class="qperks">${mine.map(s=>`<li class="${s.lv<=lv?'on':''}"><span class="pi">${s.lv<=lv?s.i:'🔒'}</span><span><b>Lv.${s.lv} ${s.n}${s.c?` <em class="qp-only">${QCLS[s.c].n}だけ</em>`:''}</b><span>${s.d}</span></span></li>`).join('')}</ul>
+    ${!p.length?`<p class="small" style="margin:0">Lv.3 で道をえらぶと、その道だけの特技がここに出ます。</p>`:''}
     ${nx?`<p class="small" style="margin:0">あと <b>${nx.lv-lv}</b> レベルで特技「${nx.n}」！</p>`:''}
+    ${p.length?`<button class="btn" id="grepick" style="align-self:flex-start">進化をえらびなおす</button>`:''}
   </section>`})()}
   <section class="card">
     <h2 style="font-size:17px;margin:0 0 8px">あそびかた</h2>
@@ -2367,16 +2553,22 @@ function questTitle(){
   ${questDex()}`;
   app.querySelectorAll('[data-gc]').forEach(b=>b.onclick=()=>{S.gcat=+b.dataset.gc;save();questTitle()});
   document.getElementById('gstart').onclick=questStart;
+  const gp=document.getElementById('gpick');if(gp)gp.onclick=()=>qPick(qNeedPick(levelOf(S.xp||0).lv),()=>{questTitle();const n=qNeedPick(levelOf(S.xp||0).lv);if(n)qPick(n,()=>questTitle())});
+  const rp=document.getElementById('grepick');if(rp)rp.onclick=()=>modal(`<h2>進化をえらびなおしますか？</h2><p class="muted">今の道を消して、Lv.3 の分かれ道からえらびなおします。レベルや記録はそのままです。</p><div class="row end"><button class="btn" id="rpn">やめる</button><button class="btn primary" id="rpy">えらびなおす</button></div>`,()=>{
+    document.getElementById('rpn').onclick=closeModal;
+    document.getElementById('rpy').onclick=()=>{const d=qdex();delete d.c1;delete d.c2;save();closeModal();const lv=levelOf(S.xp||0).lv;if(qNeedPick(lv))qPick(1,()=>{if(qNeedPick(lv))qPick(2,()=>questTitle());else questTitle()});else questTitle()};
+  });
 }
 function questStart(){
   const pool=shuffle(gamePool());if(!pool.length)return;
-  const lv=levelOf(S.xp||0).lv;
-  G={phase:'play',pool,pi:0,floor:0,lv,lv0:lv,hp:qHPof(lv),max:qHPof(lv),atk:qATKof(lv),def:0,qt:QTIME,luck:.15,choices:3,revive:0,combo:0,maxCombo:0,ok:0,ng:0,kills:0,xp:0,miss:[],got:[]};
-  QPERKS.filter(p=>p.lv<=lv).forEach(p=>p.f(G));
+  const lv=levelOf(S.xp||0).lv,need=qNeedPick(lv);
+  if(need)return qPick(need,()=>questStart());
+  G={phase:'play',pool,pi:0,floor:0,lv,lv0:lv,hp:qHPof(lv),max:qHPof(lv),atk:qATKof(lv),def:0,qt:QTIME,luck:.15,choices:3,revive:0,combo:0,maxCombo:0,ok:0,ng:0,kills:0,xp:0,miss:[],got:[],ap:{},au:{},cls:qCls(lv)};
+  {const p=qPath();QSK.filter(s=>qHas(s,lv,p)).forEach(s=>s.f(G))}
   sfx('start');questFloor();
 }
 function questFloor(){
-  G.floor++;const f=G.floor,boss=f%5===0;
+  G.floor++;G.au={};G.shUsed=0;const f=G.floor,boss=f%5===0;
   let m;
   if(boss){const bi=f/5-1,b=BOSSES[bi%BOSSES.length];m={n:b.n,f:b.f,h:b.h,boss:true,kai:bi>=BOSSES.length}}
   else{const b=MONS[(f-1-Math.floor(f/5))%MONS.length];m={n:b.n,f:b.f,h:b.h}}
@@ -2396,7 +2588,7 @@ function questNext(){
 function questTick(){
   if(view!=='game'||!G||G.phase!=='play'||G.cur.done){if(G)clearInterval(G.iv);return}
   const now=performance.now(),dt=Math.min(now-G.last,250)/1000;G.last=now;
-  if(document.hidden||document.querySelector('.ov')||G.hold)return;
+  if(document.hidden||document.querySelector('.ov')||G.hold||G.cur.stop)return;
   G.left=Math.max(0,G.left-dt);
   const s=Math.ceil(G.left);if(s<=5&&s>0&&s!==G.warned){G.warned=s;sfx('warn')}
   questTimeBar();
@@ -2410,7 +2602,7 @@ function questDraw(){
   <section class="qscene${m.boss?' boss':''}${G.intro?'':' qmini'}" id="qscene" aria-label="バトル">
     <div class="qs-top"><span class="qs-floor">${G.floor}階</span><span class="qs-name">${esc(m.n)}</span></div>
     <div class="qs-mhp" aria-label="モンスターの HP"><i id="mhp" style="width:${bar(m.hp,m.max)}"></i></div>
-    <div class="qs-stage"><div class="qmon" id="qmon">${sprite(m.f,m.h)}</div><div id="qfx"></div>
+    <div class="qs-stage"><div class="qhero-battle" id="qhero" aria-hidden="true">${heroSprite(qCls(G.lv),qTier(G.lv))}</div><div class="qmon" id="qmon">${sprite(m.f,m.h)}</div><div id="qfx"></div>
       ${G.intro?`<div class="qs-intro">${esc(G.intro)}</div>`:''}</div>
     <div class="qs-me">
       <div class="qs-row"><b id="hlv">Lv.${G.lv} ${qTitle(G.lv)}</b><span class="num" id="hhp">HP ${G.hp} / ${G.max}</span>${G.combo>=2?`<span class="combo">🔥 ${G.combo}連続</span>`:''}</div>
@@ -2420,7 +2612,7 @@ function questDraw(){
   </section>
   <div id="qafter"></div>
   <section class="card gq" id="gq">
-    <div class="row"><span class="pill">${q.k==='g'?'用語':esc(catName(q.c))}</span></div>
+    <div class="row gq-top"><span class="pill">${q.k==='g'?'用語':esc(catName(q.c))}</span><span class="qacts" id="qacts"></span></div>
     <div class="qtext">${qHTML(q.q)}</div>
     ${q.code?`<pre class="code">${esc(q.code).replace(/___/g,'<span class="blank">？</span>')}</pre>`:''}
     <div class="opts" id="qopts">${c.order.map((oi,j)=>`<button class="opt" data-go="${oi}" data-nosnd><span class="k">${'アイウエオカ'[j]}</span><span>${optHTML(q.o[oi])}</span></button>`).join('')}</div>
@@ -2428,26 +2620,93 @@ function questDraw(){
   if(G.intro){G.hold=true;setTimeout(()=>{if(!G||G.cur!==c||c.done){if(G)G.hold=false;return}const s=document.getElementById('qscene');if(s)s.classList.add('qmini');G.hold=false;questFit()},RM()?400:1100)}
   G.intro='';questTimeBar();
   app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>questAnswer(+b.dataset.go));
+  questSkills();
 }
+/* 【わざ】ボタン（その道の特技をおぼえているときだけ出る） */
+function questSkills(){const w=document.getElementById('qacts');if(!w||!G||!G.cur)return;
+  w.innerHTML=Object.keys(G.ap).filter(a=>G.ap[a]>0).map(a=>{const left=G.ap[a]-(G.au[a]||0),on=a==='smash'&&G.smashOn,stop=a==='stop'&&G.cur.stop;
+    return `<button type="button" class="qact${on||stop?' on':''}" data-act="${a}" ${left<=0||G.cur.done||on||stop?'disabled':''} data-nosnd>${QSK.find(s=>s.a===a).i} ${QACT[a]}<b class="num">${on?'ため中':stop?'停止中':left}</b></button>`}).join('');
+  w.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>questAct(b.dataset.act))}
+function questAct(a){const c=G.cur;if(!c||c.done||G.lock)return;if((G.au[a]||0)>=G.ap[a])return;
+  if(a==='peek'){const bs=[...document.querySelectorAll('#qopts [data-go]')].filter(b=>+b.dataset.go>=c.q.n&&!b.disabled);if(!bs.length)return;
+    shuffle(bs).slice(0,G.peekAll?bs.length:2).forEach(b=>{b.disabled=true;b.classList.add('gone')});sfx('on');questBanner('見やぶり！','まちがいの選択肢を消した','peek','👁️',1100)}
+  else if(a==='heal'){if(G.hp>=G.max)return;const v=Math.min(G.max-G.hp,Math.round(G.max*.4));G.hp+=v;sfx('heal');questBanner('ヒール！',`HP が ${v} 回復した`,'heal','💚',1100);questHUD()}
+  else if(a==='smash'){G.smashOn=true;sfx('on');questBanner('強打の力をためた！','次の正解で大きな一撃','smash','💥',1000)}
+  else if(a==='stop'){c.stop=true;sfx('on');questBanner('時よ止まれ！','考える時間が止まった','stop','⏱️',1000);const t=document.getElementById('qtime');if(t)t.classList.add('stop')}
+  G.au[a]=(G.au[a]||0)+1;questSkills()}
 function questFit(){const s=document.getElementById('qscene'),g=document.getElementById('gq'),o=document.getElementById('qopts');if(!s||!g||!o)return;const hd=document.querySelector('header'),hb=Math.max(0,hd?hd.getBoundingClientRect().bottom:0);s.style.top=(hb+6)+'px';window.scrollTo(0,0);const over=o.getBoundingClientRect().bottom+12-innerHeight;if(over<=0)return;const max=g.getBoundingClientRect().top-(hb+6+s.getBoundingClientRect().height)-8;window.scrollTo(0,Math.max(0,Math.min(over,max)))}
 function questBig(){const s=document.getElementById('qscene');if(!s||!s.classList.contains('qmini'))return 0;s.classList.remove('qmini');s.style.top='';replay(document.getElementById('qmon'),'grow');window.scrollTo({top:0,behavior:RM()?'auto':'smooth'});return RM()?0:320}
 function fx(html,cls,ms){const w=document.getElementById('qfx');if(!w)return;const e=document.createElement('div');e.className=cls;e.innerHTML=html;w.appendChild(e);setTimeout(()=>e.remove(),ms||900)}
 function replay(el,cls){if(!el)return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)}
+function questHeroAction(action){if(RM())return;replay(document.getElementById('qhero'),action)}
+function questBanner(title,detail,kind,icon,ms){
+  const scene=document.getElementById('qscene');if(!scene)return;
+  scene.querySelectorAll('.qbanner').forEach(e=>e.remove());
+  const e=document.createElement('div');e.className=`qbanner ${kind||''}${RM()?' still':''}`;e.setAttribute('role','status');e.setAttribute('aria-live','polite');
+  e.innerHTML=`<span class="qbanner-icon" aria-hidden="true">${esc(icon||'✨')}</span><span class="qbanner-copy"><strong>${esc(title)}</strong><small>${esc(detail||'')}</small></span>`;scene.appendChild(e);
+  setTimeout(()=>{if(!e.isConnected)return;if(RM()){e.remove();return}e.classList.add('out');setTimeout(()=>e.remove(),180)},ms||1100);
+}
+function qfxArt(cls,smash){
+  const art={
+    base:`<path class="cut" d="M26 34 91 91"/><path class="cut cut2" d="M89 30 37 91"/>`,
+    war:`<path class="cut" d="M18 48 100 77"/><path class="cut cut2" d="m24 40 64 47"/><path class="ray" d="m29 93 14-12"/>`,
+    sword:`<path class="cut" d="M14 37 82 86"/><path class="cut cut2" d="M103 30 40 90"/><path class="cut" d="M27 28 98 91"/>`,
+    berserk:`<path class="cut" d="M20 28q58 8 76 61"/><path class="cut cut2" d="M27 23q8-22 28-7 7 10-11 27"/><path class="beam" d="M15 99q45-22 90 0"/>`,
+    mage:`<circle class="ring" cx="60" cy="64" r="36"/><circle class="orb" cx="60" cy="60" r="12"/><path class="ray" d="M60 17v22m0 46v20M15 63h22m46 0h22M29 31l16 16m30 30 16 16m0-62L75 47M45 79 29 95"/>`,
+    sage:`<circle class="ring" cx="60" cy="62" r="31"/><circle class="ring" cx="60" cy="62" r="18"/><circle class="orb" cx="60" cy="62" r="9"/><path class="ray" d="m60 15 4 12m30 4-11 6m22 27-14 2m-4 30-8-10m-30 13 2-14m-34-7 13-5m-3-31 12 8"/>`,
+    chrono:`<circle class="ring" cx="60" cy="62" r="40"/><circle class="ring" cx="60" cy="62" r="26"/><path class="cut" d="M60 34v28l18 11m-18-42v8m28 23h-8m-20 27v-8m-28-19h8"/>`,
+    cleric:`<path class="beam" d="M60 19v84M20 61h80"/><path class="ray" d="m34 35 52 52m0-52L34 87"/><circle class="orb" cx="60" cy="61" r="13"/>`,
+    paladin:`<path class="cut" d="m60 21 31 12v29q-2 22-31 39Q31 84 29 62V33z"/><path class="ray" d="M60 36v42m-15-21h30"/><path class="beam" d="m16 92 26-15m62 15L78 77"/>`,
+    priest:`<path class="pillar" d="M53 9h14v39l13 59H40l13-59z"/><path class="beam" d="M42 27h36L69 48H51z"/><path class="ray" d="M25 42 43 53m52-11L77 53M21 77l25-4m53 4-25-4"/><circle class="orb" cx="60" cy="66" r="13"/>`
+  }[cls]||`<path class="cut" d="M26 34 91 91"/>`;
+  const ring=smash?'<ellipse class="ring" cx="60" cy="83" rx="43" ry="12"/>':'';
+  const sparks='<path class="spark" d="m22 25 5 8-9-2z"/><path class="spark" d="m94 27 7-5-2 10z"/><path class="spark" d="m27 91 7-3-4 9z"/><path class="spark" d="m94 90 8 4-9 2z"/>';
+  return `<svg viewBox="0 0 120 120" aria-hidden="true">${ring}${art}${sparks}</svg>`;
+}
+function qfxHit({crit,smash,cls,dmg}){
+  const k=['base','war','mage','cleric','sword','berserk','sage','chrono','paladin','priest'].includes(cls)?cls:'base';
+  const scene=document.getElementById('qscene');
+  if(!RM()){
+    if(scene&&(crit||smash))replay(scene,crit?'crit':'smash');
+    fx(qfxArt(k,smash),`qfx-vfx qfx-${k}${crit?' crit':''}${smash?' smash':''}`,smash?760:650);
+  }
+  const labels=[crit?'会心の一撃！':'',smash?'強打！':''].filter(Boolean).join('・');
+  fx(`${labels?`<small>${labels}</small>`:''}${dmg}`,`qdmg${crit?' crit':''}${smash?' smash':''}${RM()?' still':''}`,1050);
+}
+function qfxCharge(){if(RM())return;fx('<span>力をためる…</span>','qfx-charge',420)}
+function qfxHurt({shield,dmg}){
+  if(!RM()){
+    if(shield)fx('<svg viewBox="0 0 120 120"><path class="ring" d="M60 15 96 30v30q-3 28-36 45Q27 88 24 60V30z"/><path class="ray" d="M60 34v38m-13-19h26"/></svg>','qfx-vfx qfx-shield',720);
+    else fx('<svg viewBox="0 0 120 120"><path class="cut" d="m17 42 38 18-35 3m85-21L67 60l35 4"/><path class="cut cut2" d="m25 81 28-10m42 10L68 71"/></svg>','qfx-vfx qfx-claw',620);
+  }
+  if(shield)questBanner('聖なる盾！','攻撃を防いだ','shield','🛡️',850);
+  fx(`${shield?'<small>聖なる盾！</small>':''}${dmg}`,`qdmg me${RM()?' still':''}`,950);
+}
+function qfxKill(boss){
+  if(RM())return;
+  const shards='<path class="cut" d="m60 15 5 26m33-13-20 22m28 29-27-8m-38 31 9-29m-40-15 29 2m-9-39 21 19"/><circle class="orb" cx="60" cy="62" r="16"/>';
+  const bossArt='<circle class="ring" cx="60" cy="62" r="49"/><circle class="ring" cx="60" cy="62" r="34"/><path class="ray" d="M60 5v28m0 58v24M3 62h27m60 0h27M20 22l20 20m40 40 20 20m0-80L80 42M40 82l-20 20"/>';
+  fx(`<svg viewBox="0 0 120 120">${boss?bossArt:shards}</svg>`,`qfx-vfx qfx-kill${boss?' boss':''}`,boss?1050:820);
+}
 function questAnswer(oi){
   if(G.lock||G.phase!=='play')return;G.lock=true;
   const c=G.cur,q=c.q,m=G.mon,ok=oi>=0&&oi<q.n;c.pick=oi;c.done=true;clearInterval(G.iv);
   record(q,ok);markToday();G.hold=false;
   const wait=questBig();
+  document.querySelectorAll('#qscene .qbanner').forEach(e=>e.remove());
   app.querySelectorAll('[data-go]').forEach(b=>{const v=+b.dataset.go;b.disabled=true;if(v<q.n)b.classList.add('right');else if(v===oi)b.classList.add('wrong','anim')});
   if(ok){
     G.ok++;G.combo++;G.maxCombo=Math.max(G.maxCombo,G.combo);
-    const crit=G.combo>=3&&Math.random()<G.luck+(G.combo>=6?.15:0);
-    let d=Math.round((26+Math.min(G.combo-1,6)*4)*G.atk*(crit?1.7:1)*(.9+Math.random()*.2));
+    const crit=G.combo>=3&&Math.random()<G.luck+(G.combo>=6?.15:0),smash=!!G.smashOn;G.smashOn=false;
+    if(smash)qfxCharge();
+    const rage=G.rage&&G.hp<=G.max/2?G.rage:1;
+    let d=Math.round((26+Math.min(G.combo-1,G.comboCap||6)*4)*G.atk*rage*(crit?(G.critX||1.7):1)*(smash?(G.smashX||2):1)*(.9+Math.random()*.2));
+    if(G.regen&&G.hp<G.max){G.hp=Math.min(G.max,G.hp+G.regen);setTimeout(()=>{if(G&&view==='game')questHUD()},wait+300)}
     m.hp=Math.max(0,m.hp-d);
     setTimeout(()=>{if(!G||view!=='game')return;
     sfx(crit?'crit':'hit');
-    fx('<svg viewBox="0 0 120 120"><path d="M18 22 102 98"/><path d="M98 18 30 100"/></svg>','qslash'+(crit?' crit':''),500);
-    fx(`${crit?'<small>会心の一撃！</small>':''}${d}`,'qdmg',1000);
+    questHeroAction('atk');
+    qfxHit({crit,smash,cls:G.cls||qCls(G.lv),dmg:d});
     replay(document.getElementById('qmon'),'hit');
     const mb=document.getElementById('mhp');if(mb)mb.style.width=bar(m.hp,m.max)},wait);
     if(G.combo===5||G.combo%10===0){const n=G.combo;setTimeout(()=>sfx('combo',n),300)}
@@ -2456,12 +2715,14 @@ function questAnswer(oi){
     else setTimeout(()=>{if(view==='game'&&G&&G.phase==='play')questNext()},1050+wait);
   }else{
     G.ng++;G.combo=0;G.miss.push(q);
-    const d=Math.round(m.atk*(1-G.def)*(.9+Math.random()*.2));G.hp=Math.max(0,G.hp-d);
+    const shield=G.shield&&!G.shUsed;if(shield)G.shUsed=1;
+    const d=shield?0:Math.round(m.atk*(1-G.def)*(.9+Math.random()*.2));G.hp=Math.max(0,G.hp-d);
     const rev=G.hp<=0&&G.revive>0;if(rev){G.revive--;G.hp=Math.round(G.max/2)}
     sfx(oi<0?'warn':'ng');
     setTimeout(()=>{if(!G||view!=='game')return;sfx('hurt');
+      questHeroAction('hurt');
       replay(document.getElementById('qmon'),'atk');replay(document.getElementById('qscene'),'hurt');
-      fx(`-${d}`,'qdmg me',1000);
+      qfxHurt({shield,dmg:shield?0:-d});
       const hb=document.getElementById('hhpb'),ht=document.getElementById('hhp');const hv=rev?0:G.hp;if(hb)hb.style.width=bar(hv,G.max);if(ht)ht.textContent=`HP ${hv} / ${G.max}`;
       if(rev)setTimeout(()=>{if(!G||view!=='game')return;sfx('heal');fx('<small>特技「ふっかつ」！</small>立ち上がった！','qdmg lv',1600);questHUD()},900)},250+wait);
     const a=document.getElementById('qafter'),dead=G.hp<=0;
@@ -2474,7 +2735,7 @@ function questKill(){
   if(!G||view!=='game')return;const m=G.mon;
   G.kills++;{const d=qdex(),k=m.n.replace(/ 改$/,'');d.seen[k]=(d.seen[k]||0)+1}
   const xp=m.boss?40:10;
-  replay(document.getElementById('qmon'),'die');sfx(m.boss?'done':'win');
+  replay(document.getElementById('qmon'),'die');qfxKill(!!m.boss);sfx(m.boss?'done':'win');
   fx(`<small>${esc(m.n)}を たおした！</small>+${xp} XP`,'qdmg win',1400);
   if(m.boss&&!RM())setTimeout(confetti,200);
   G.hp=Math.min(G.max,G.hp+10);questGain(xp);
@@ -2485,7 +2746,7 @@ function questReward(){
   <section class="qscene calm"><div class="qs-clear"><span>${G.floor}階 クリア！</span><small>HP ${G.hp} / ${G.max} ・ 次は ${G.floor+1}階${(G.floor+1)%5===0?'（ボス！）':''}</small></div></section>
   <p class="sec-t">パワーアップを1つえらぼう</p>
   <section class="qrw">${G.offer.map((r,i)=>`<button class="qrw-b" data-rw="${i}"><span class="ri">${r.i}</span><span class="tx"><b>${r.n}</b><span>${r.d}</span></span></button>`).join('')}</section>
-  <p class="small muted">Lv.${G.lv} ・ 攻撃力 ×${G.atk.toFixed(2)} ・ 盾 ${Math.round(G.def*100)}% ・ 考える時間 ${G.qt}秒</p>`;
+  <p class="small muted">Lv.${G.lv} ${qTitle(G.lv)} ・ 攻撃力 ×${G.atk.toFixed(2)} ・ 盾 ${Math.round(G.def*100)}% ・ 考える時間 ${G.qt}秒</p>`;
   app.querySelectorAll('[data-rw]').forEach(b=>b.onclick=()=>{const r=G.offer[+b.dataset.rw];r.f();G.got.push(r.i);sfx(r.id==='heal'||r.id==='life'?'heal':'on');questFloor()});
 }
 function gameQuit(){
@@ -2521,7 +2782,7 @@ function questEnd(){
 }
 /* PC ではキーボードの 1〜4 でも答えられる。Enter で「つづける」 */
 document.addEventListener('keydown',e=>{if(view!=='game'||!G||G.phase!=='play'||document.querySelector('.ov'))return;
-  if(!G.cur.done){const k=+e.key;if(k>=1&&k<=G.cur.order.length){e.preventDefault();questAnswer(G.cur.order[k-1])}}});
+  if(!G.cur.done){const k=+e.key;if(k>=1&&k<=G.cur.order.length){e.preventDefault();const b=document.querySelector(`#qopts [data-go="${G.cur.order[k-1]}"]`);if(b&&!b.disabled)questAnswer(G.cur.order[k-1])}}});
 
 /* ===== たのしい演出：XP・レベル・コンボ・連続学習日数・バッジ・紙吹雪 =====
   文字の読みやすさを優先し、動きは短く、文字の上には重ねない。
